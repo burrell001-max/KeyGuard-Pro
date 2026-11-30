@@ -21,7 +21,7 @@ pages/                the static pages, composed into dist/ by the build — edi
   privacy-policy.html, privacy.html (redirect), terms.html, 404.html
   passphrase-generator.html, breach-check.html
   guides/*.html       the eight password-security guides
-  es/                 the Spanish pages written so far: about.html, faq.html, guides.html
+  es/                 the Spanish pages written so far: about.html, contact.html, faq.html, guides.html
 src/partials/         site-nav.html and site-footer.html — shared by every page
 scripts/              pages.mjs composes partials; build-pages.mjs and build-sitemap.mjs write dist/; check-links.mjs verifies the cross-language marks
 public/               copied as-is into dist/: ads.txt, robots.txt, og-image.png

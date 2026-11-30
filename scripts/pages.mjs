@@ -1,16 +1,23 @@
-// Single source for the markup every static page repeats (site nav, footer).
+// Single source for the markup every static page repeats (site nav, footer),
+// plus the small i18n layer that sits on top of it.
 //
-// Partial files live in src/partials/<name>.html. A page uses one by putting
-// this on a line of its own, at the indentation the partial should be placed:
+// Partial files live in src/partials/<name>.html and may be translated per
+// locale in src/partials/<locale>/<name>.html. A page uses one by putting this
+// on a line of its own, at the indentation the partial should be placed:
 //
 //   <!-- @include site-nav -->
 //   <!-- @include site-nav class="crumb" -->
 //
-// A partial may use {{attrs}} inside its opening tag; the include line fills
-// it in with a space plus the attribute (or nothing when it has none), so
-// site-nav can sit at <nav{{attrs}} aria-label="Main"> for every page. Partials are stored with LF
-// endings and rewritten to match each page's own line endings, so composing a
-// page never changes bytes that the partial did not replace.
+// A page under pages/<locale>/ automatically uses that locale's partials and
+// falls back to the English ones it does not have yet.
+//
+// A partial may use two tokens:
+//   {{attrs}}            the include's attribute, with a leading space ("" when absent)
+//   {{languageSwitcher}} links to this page in every other locale that has it
+//
+// Partials are stored with LF endings and rewritten to match each page's own
+// line endings, so composing a page never changes bytes the partial did not
+// replace.
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,23 +26,187 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const pagesDir = path.join(root, "pages");
 export const partialsDir = path.join(root, "src", "partials");
+export const localesDir = path.join(root, "src", "locales");
+export const defaultLocale = "en";
+
+// Absolute origin for the hreflang alternates, which must be fully qualified.
+export const siteOrigin = "https://keyguard-pro.xyz";
 
 const includeLine = /^([ \t]*)<!--\s*@include\s+([a-z0-9][a-z0-9-]*)(?:\s+(class="[^"\r\n]*"))?\s*-->/;
 
-export async function loadPartials() {
-  const names = (await readdir(partialsDir)).filter((name) => name.endsWith(".html"));
-  const partials = new Map();
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+export async function loadLocales() {
+  const names = (await readdir(localesDir)).filter((name) => name.endsWith(".json"));
+  const locales = new Map();
+
   for (const name of names) {
-    partials.set(name.slice(0, -".html".length), await readFile(path.join(partialsDir, name), "utf8"));
+    const locale = JSON.parse(await readFile(path.join(localesDir, name), "utf8"));
+    const code = name.slice(0, -".json".length);
+
+    if (locale.code !== code) {
+      throw new Error(`src/locales/${name}: code "${locale.code}" must match the file name`);
+    }
+    for (const field of ["htmlLang", "dir", "path", "name"]) {
+      if (typeof locale[field] !== "string" || locale[field] === "") {
+        throw new Error(`src/locales/${name}: missing "${field}"`);
+      }
+    }
+    if (!/^\/(?:[a-z0-9-]+\/)?$/.test(locale.path)) {
+      throw new Error(`src/locales/${name}: path must be "/" or end with a slash, e.g. "/es/"`);
+    }
+    if (locale[locale.code] || locales.has(code)) throw new Error(`src/locales/${name}: duplicate code`);
+
+    locales.set(code, locale);
   }
+
+  if (!locales.has(defaultLocale)) {
+    throw new Error(`src/locales/${defaultLocale}.json is required`);
+  }
+  if (locales.get(defaultLocale).path !== "/") {
+    throw new Error(`the default locale (${defaultLocale}) must sit at "/"`);
+  }
+
+  return locales;
+}
+
+// Default locale first (it is the x-default), then alphabetically by path.
+export function orderedLocales(locales) {
+  return [...locales.values()].sort((a, b) => {
+    if (a.path === b.path) return 0;
+    if (a.path === "/") return -1;
+    if (b.path === "/") return 1;
+    return a.path.localeCompare(b.path);
+  });
+}
+
+// "es/about.html" -> { locale: es, pagePath: "about.html" }; anything else is English.
+export function pageFor(file, locales) {
+  const normalized = file.split(path.sep).join("/");
+
+  for (const locale of locales.values()) {
+    if (locale.code === defaultLocale) continue;
+    const dir = locale.path.replace(/\//g, "");
+    if (dir && normalized.startsWith(`${dir}/`)) {
+      return { locale, pagePath: normalized.slice(dir.length + 1) };
+    }
+  }
+
+  return { locale: locales.get(defaultLocale), pagePath: normalized };
+}
+
+export const linkFor = (locale, pagePath) => `${locale.path}${pagePath}`;
+
+async function htmlFiles(dir, prefix = "") {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    const relative = path.posix.join(prefix, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await htmlFiles(path.join(dir, entry.name), relative)));
+    } else if (entry.name.endsWith(".html")) {
+      files.push(relative);
+    }
+  }
+
+  return files.sort();
+}
+
+// Which pages exist in which locale, so the switcher and hreflang only ever
+// point at pages that are actually built.
+export async function loadSite() {
+  const locales = await loadLocales();
+  const pages = new Map([...locales.keys()].map((code) => [code, new Set()]));
+
+  for (const file of await htmlFiles(pagesDir)) {
+    const { locale, pagePath } = pageFor(file, locales);
+    pages.get(locale.code).add(pagePath);
+  }
+
+  return { locales, pages };
+}
+
+async function loadPartialsFrom(dir, prefix = "", partials = new Map()) {
+  const entries = await readdir(dir, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const relative = path.posix.join(prefix, entry.name);
+    if (entry.isDirectory()) {
+      await loadPartialsFrom(path.join(dir, entry.name), relative, partials);
+    } else if (entry.name.endsWith(".html")) {
+      partials.set(relative.slice(0, -".html".length), await readFile(path.join(dir, entry.name), "utf8"));
+    }
+  }
+
   return partials;
 }
 
-export function compose(html, partials, file = "(page)") {
+export async function loadPartials() {
+  return loadPartialsFrom(partialsDir);
+}
+
+function resolvePartial(name, locale, partials, where) {
+  if (locale && locale.code !== defaultLocale) {
+    const translated = partials.get(`${locale.code}/${name}`);
+    if (translated) return translated;
+  }
+
+  const partial = partials.get(name);
+  if (!partial) throw new Error(`${where} includes unknown partial "${name}"`);
+  return partial;
+}
+
+function languageSwitcher(page, site) {
+  const links = [];
+
+  for (const locale of orderedLocales(site.locales)) {
+    if (locale.code === page.locale.code) continue;
+    if (!site.pages.get(locale.code)?.has(page.pagePath)) continue;
+    links.push(
+      `<a href="${linkFor(locale, page.pagePath)}" hreflang="${locale.htmlLang}" lang="${locale.htmlLang}">${escapeHtml(locale.name)}</a>`
+    );
+  }
+
+  return links.join("");
+}
+
+// Reciprocal <link rel="alternate"> for every locale that has this page.
+function alternates(page, site, newline) {
+  const available = orderedLocales(site.locales).filter((locale) =>
+    site.pages.get(locale.code)?.has(page.pagePath)
+  );
+  if (available.length < 2) return "";
+
+  const lines = available.map(
+    (locale) =>
+      `<link rel="alternate" hreflang="${locale.htmlLang}" href="${siteOrigin}${linkFor(locale, page.pagePath)}">`
+  );
+
+  const fallback = site.locales.get(defaultLocale);
+  if (fallback) {
+    lines.push(`<link rel="alternate" hreflang="x-default" href="${siteOrigin}${linkFor(fallback, page.pagePath)}">`);
+  }
+
+  return `${lines.join(newline)}${newline}`;
+}
+
+export function compose(html, partials, file = "(page)", site = { locales: new Map(), pages: new Map() }) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
+  const page = site.locales.size > 0 ? pageFor(file, site.locales) : null;
+
+  let source = html;
+  if (page) {
+    const block = alternates(page, site, newline);
+    if (block) source = source.replace("</head>", `${block}</head>`);
+  }
+
+  const switcher = page ? languageSwitcher(page, site) : "";
   const out = [];
 
-  for (const [index, line] of html.split(/\r?\n/).entries()) {
+  for (const [index, line] of source.split(/\r?\n/).entries()) {
     const match = includeLine.exec(line);
     if (!match) {
       out.push(line);
@@ -44,20 +215,17 @@ export function compose(html, partials, file = "(page)") {
 
     const [, indent, name, attrs = ""] = match;
     const where = `${file}:${index + 1}`;
-    const partial = partials.get(name);
-    if (!partial) {
-      throw new Error(`${where} includes unknown partial "${name}"`);
-    }
+    const partial = resolvePartial(name, page?.locale, partials, where);
+
     if (line.slice(match[0].length).trim() !== "") {
       throw new Error(`${where} has text after the @include ${name} marker`);
     }
-
-    const usesAttrs = partial.includes("{{attrs}}");
-    if (attrs && !usesAttrs) {
+    if (attrs && !partial.includes("{{attrs}}")) {
       throw new Error(`${where} passes ${attrs} but ${name} has no {{attrs}} slot`);
     }
 
     const body = partial
+      .replace(/\{\{languageSwitcher\}\}/g, switcher)
       .replace("{{attrs}}", attrs ? ` ${attrs}` : "")
       .replace(/\r\n/g, "\n")
       .replace(/\n+$/, "")
@@ -79,8 +247,11 @@ export function pagesPlugin() {
     apply: "serve",
     configureServer(server) {
       server.watcher.add(partialsDir);
+      server.watcher.add(localesDir);
       server.watcher.on("change", (file) => {
-        if (file.startsWith(partialsDir)) server.ws.send({ type: "full-reload" });
+        if (file.startsWith(partialsDir) || file.startsWith(localesDir)) {
+          server.ws.send({ type: "full-reload" });
+        }
       });
 
       server.middlewares.use(async (req, res, next) => {
@@ -99,9 +270,11 @@ export function pagesPlugin() {
           return next();
         }
 
+        const [partials, site] = await Promise.all([loadPartials(), loadSite()]);
+
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         res.setHeader("Cache-Control", "no-cache");
-        res.end(compose(source, await loadPartials(), url));
+        res.end(compose(source, partials, url.replace(/^\//, ""), site));
       });
     },
   };

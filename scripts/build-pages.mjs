@@ -5,7 +5,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { compose, loadPartials, pagesDir } from "./pages.mjs";
+import { compose, loadPartials, loadSite, pagesDir } from "./pages.mjs";
 
 const outDir = path.resolve(pagesDir, "..", "dist");
 
@@ -24,13 +24,14 @@ async function htmlFiles(dir, prefix = "") {
 }
 
 const partials = await loadPartials();
+const site = await loadSite();
 const files = await htmlFiles(pagesDir);
 
 for (const relative of files) {
   const source = await readFile(path.join(pagesDir, relative), "utf8");
   const target = path.join(outDir, relative);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, compose(source, partials, relative));
+  await writeFile(target, compose(source, partials, relative, site));
 }
 
-console.log(`pages: wrote ${files.length} files to dist/`);
+console.log(`pages: wrote ${files.length} files to dist/ across ${site.locales.size} locales`);

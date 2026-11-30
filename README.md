@@ -41,6 +41,18 @@ The nav and footer every static page repeats live once, in `src/partials/`. A pa
 
 The FAQ page adds `class="crumb"` to the nav include; `404.html` uses `site-footer-compact.html`, its shorter footer. Change a partial and every page follows. `npm run dev` composes pages on the fly from `pages/`, so there is nothing to rebuild; a page with no include line, such as the Search Console verification file or the `privacy.html` redirect, is passed through untouched.
 
+### Translations
+
+`src/locales/*.json` registers each language: `code` (also its directory name), `htmlLang`, `dir`, `path` (`/` for English, `/es/` and so on for the rest) and `name`, which the switcher shows. English is the default and stays at the site root.
+
+A translated page is a copy of the English page in `pages/<code>/`, with the same file name: `pages/es/about.html` builds to `/es/about.html`. Nothing else has to be wired up:
+
+- The nav and footer come from `src/partials/<code>/`, falling back to the English partials for anything not translated yet. The switcher is the `{{languageSwitcher}}` token in the nav partial, and it lists only the locales that actually have that page.
+- Reciprocal `<link rel="alternate" hreflang>` tags are added to both language versions, with English as `x-default`.
+- `<html lang>`, the title, the description, the canonical URL and the `og:*` values are set in the translated page itself.
+
+Add the new URL to `public/sitemap.xml` with `xhtml:link` alternates, and link only to pages that exist: the Spanish nav points at the English pages for anything not translated yet.
+
 ## Local development
 
 ```bash

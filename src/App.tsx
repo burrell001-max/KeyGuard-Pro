@@ -391,7 +391,7 @@ const KeyGuardPro: React.FC = () => {
               <option value="/">English</option>
               {/* No /es/ home page exists yet, so this stays disabled rather than
                   sending the visitor to an unrelated Spanish page. */}
-              <option value="/es/" disabled lang="es">Español — aún sin traducir</option>
+              <option value="/es/" disabled lang="es" title="aún sin traducir">Español</option>
             </select>
 
             {/* Mobile Menu Button */}

@@ -48,7 +48,7 @@ The FAQ page adds `class="crumb"` to the nav include; `404.html` uses `site-foot
 
 A translated page is a copy of the English page in `pages/<code>/`, with the same file name: `pages/es/about.html` builds to `/es/about.html`. Nothing else has to be wired up:
 
-- The nav and footer come from `src/partials/<code>/`, falling back to the English partials for anything not translated yet. The nav ends with the language dropdown, which the `{{languageMenu}}` token renders in every page. Each option points at this exact page in its own locale, so switching language never lands on a different page; a locale that has some pages but not this one is shown disabled with its `notTranslated` label, and a locale with no pages at all stays out of the menu until it starts. The React home page carries its own copy in `src/App.tsx`.
+- The nav and footer come from `src/partials/<code>/`, falling back to the English partials for anything not translated yet. The nav ends with the language dropdown, which the `{{languageMenu}}` token renders in every page. Each option points at this exact page in its own locale, so switching language never lands on a different page; a locale that has some pages but not this one is shown disabled, with its `notTranslated` text as the option's title, and a locale with no pages at all stays out of the menu until it starts. The React home page carries its own copy in `src/App.tsx`.
 - Reciprocal `<link rel="alternate" hreflang>` tags are added to both language versions, with English as `x-default`.
 - `<html lang>`, the title, the description, the canonical URL and the `og:*` values are set in the translated page itself.
 

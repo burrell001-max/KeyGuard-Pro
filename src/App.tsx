@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { STRINGS, getLang, rich, type Strings } from './i18n';
 
 // Types
 interface PasswordOptions {
@@ -31,6 +32,9 @@ interface GeneratedHistory {
 }
 
 const KeyGuardPro: React.FC = () => {
+  const lang = getLang();
+  const t: Strings = STRINGS[lang];
+
   // Navigation state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('generator');
@@ -103,11 +107,11 @@ const KeyGuardPro: React.FC = () => {
     if (!pwd) {
       return {
         score: 0,
-        label: 'No Password',
+        label: t.strengthNoPassword,
         color: '#64748b',
         crackTime: '—',
         entropy: 0,
-        feedback: ['Enter a password to analyze'],
+        feedback: [t.enterPassword],
         variety: { uppercase: false, lowercase: false, numbers: false, symbols: false },
       };
     }
@@ -161,13 +165,13 @@ const KeyGuardPro: React.FC = () => {
     score = Math.max(5, Math.min(100, Math.floor(score - patternPenalty)));
 
     // Determine label + color
-    let label = 'Very Weak';
+    let label = t.strengthVeryWeak;
     let color = '#ef4444';
 
-    if (score >= 85) { label = 'Excellent'; color = '#10b981'; }
-    else if (score >= 70) { label = 'Strong'; color = '#22c55e'; }
-    else if (score >= 50) { label = 'Good'; color = '#eab308'; }
-    else if (score >= 30) { label = 'Fair'; color = '#f97316'; }
+    if (score >= 85) { label = t.strengthExcellent; color = '#10b981'; }
+    else if (score >= 70) { label = t.strengthStrong; color = '#22c55e'; }
+    else if (score >= 50) { label = t.strengthGood; color = '#eab308'; }
+    else if (score >= 30) { label = t.strengthFair; color = '#f97316'; }
 
     // Crack time estimation (very conservative)
     const guessesPerSecond = 1e10; // 10 billion guesses/sec (offline, GPU cluster)
@@ -175,28 +179,28 @@ const KeyGuardPro: React.FC = () => {
     const seconds = combinations / guessesPerSecond;
     
     let crackTime = '';
-    if (seconds < 1) crackTime = 'Instant';
-    else if (seconds < 60) crackTime = '< 1 minute';
-    else if (seconds < 3600) crackTime = `${Math.floor(seconds / 60)} minutes`;
-    else if (seconds < 86400) crackTime = `${Math.floor(seconds / 3600)} hours`;
-    else if (seconds < 31536000) crackTime = `${Math.floor(seconds / 86400)} days`;
-    else if (seconds < 315360000) crackTime = `${Math.floor(seconds / 31536000)} years`;
-    else crackTime = 'Centuries';
+    if (seconds < 1) crackTime = t.crackInstant;
+    else if (seconds < 60) crackTime = t.crackMinute;
+    else if (seconds < 3600) crackTime = t.crackMinutes(Math.floor(seconds / 60));
+    else if (seconds < 86400) crackTime = t.crackHours(Math.floor(seconds / 3600));
+    else if (seconds < 31536000) crackTime = t.crackDays(Math.floor(seconds / 86400));
+    else if (seconds < 315360000) crackTime = t.crackYears(Math.floor(seconds / 31536000));
+    else crackTime = t.crackCenturies;
 
     // Generate feedback
     const feedback: string[] = [];
-    if (len < 12) feedback.push('Use at least 12 characters for better security');
-    if (!hasUpper) feedback.push('Add uppercase letters');
-    if (!hasLower) feedback.push('Add lowercase letters');
-    if (!hasNumber) feedback.push('Include numbers');
-    if (!hasSymbol) feedback.push('Add symbols for higher entropy');
-    if (repeated) feedback.push('Avoid repeated characters like "aaa"');
-    if (sequential) feedback.push('Avoid sequential patterns (abc, 123)');
-    if (patternPenalty > 0) feedback.push('Avoid common dictionary words');
+    if (len < 12) feedback.push(t.fbLength);
+    if (!hasUpper) feedback.push(t.fbUpper);
+    if (!hasLower) feedback.push(t.fbLower);
+    if (!hasNumber) feedback.push(t.fbNumber);
+    if (!hasSymbol) feedback.push(t.fbSymbol);
+    if (repeated) feedback.push(t.fbRepeated);
+    if (sequential) feedback.push(t.fbSequential);
+    if (patternPenalty > 0) feedback.push(t.fbDictionary);
     if (len >= 14 && varietyCount >= 3 && score >= 70) {
-      feedback.push('Excellent password! Consider a password manager');
+      feedback.push(t.fbExcellent);
     }
-    if (feedback.length === 0) feedback.push('Strong password — good job!');
+    if (feedback.length === 0) feedback.push(t.fbStrong);
 
     return {
       score,
@@ -320,12 +324,15 @@ const KeyGuardPro: React.FC = () => {
   }, [updateGeneratedPassword]);
 
   // Navigation items
+  // Static pages that exist in both languages keep the visitor in their language.
+  const pageHref = (href: string) => (lang === 'es' ? `/es${href}` : href);
+
   const navItems = [
-    { label: 'Generator', id: 'generator' },
-    { label: 'Strength Checker', id: 'checker' },
-    { label: 'About', id: 'about' },
-    { label: 'FAQ', id: 'faq' },
-    { label: 'Contact', id: 'contact' },
+    { label: t.navGenerator, id: 'generator' },
+    { label: t.navChecker, id: 'checker' },
+    { label: t.navAbout, id: 'about' },
+    { label: t.navFaq, id: 'faq' },
+    { label: t.navContact, id: 'contact' },
   ];
 
   return (
@@ -346,7 +353,7 @@ const KeyGuardPro: React.FC = () => {
               </div>
               <div>
                 <div className="font-semibold text-2xl tracking-tighter">KeyGuard Pro</div>
-                <div className="text-[10px] text-emerald-500 -mt-1 font-medium tracking-[2px]">SECURE • PRIVATE</div>
+                <div className="text-[10px] text-emerald-500 -mt-1 font-medium tracking-[2px]">{t.tagline}</div>
               </div>
             </div>
 
@@ -365,7 +372,7 @@ const KeyGuardPro: React.FC = () => {
                 onClick={() => setShowPrivacy(true)}
                 className="text-slate-400 hover:text-emerald-400 transition-colors"
               >
-                Privacy
+                {t.navPrivacy}
               </button>
             </div>
 
@@ -375,13 +382,21 @@ const KeyGuardPro: React.FC = () => {
                 onClick={() => scrollToSection('generator')}
                 className="px-5 py-2 text-sm rounded-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition font-medium text-white"
               >
-                Generate Password
+                {t.ctaGenerate}
               </button>
             </div>
 
-            {/* Language: the home page has no translated copy yet, so it shows
-                no control rather than a menu whose only enabled option is the
-                page the visitor is already on. */}
+            {/* Language: the page declares its own language in <html lang>, so the
+                control always has two real destinations: this home and its partner. */}
+            <select
+              aria-label={t.menuLabel}
+              value={lang === 'es' ? '/es/' : '/'}
+              onChange={(e) => { window.location.href = e.target.value; }}
+              className="lang-select shrink-0 bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer"
+            >
+              <option value="/" lang="en">English</option>
+              <option value="/es/" lang="es">Español</option>
+            </select>
 
             {/* Mobile Menu Button */}
             <button 
@@ -413,13 +428,13 @@ const KeyGuardPro: React.FC = () => {
                   </button>
                 ))}
                 <button onClick={() => setShowPrivacy(true)} className="text-left px-4 py-3 text-base text-slate-400 hover:bg-slate-900 rounded-lg">
-                  Privacy Policy
+                  {t.mobilePrivacy}
                 </button>
                 <button 
                   onClick={() => scrollToSection('generator')} 
                   className="mt-3 mx-4 py-3 rounded-full bg-emerald-500 text-center text-sm font-medium"
                 >
-                  Generate Secure Password
+                  {t.mobileGenerate}
                 </button>
               </div>
             </div>
@@ -430,30 +445,29 @@ const KeyGuardPro: React.FC = () => {
       {/* HERO */}
       <div className="max-w-5xl mx-auto px-6 pt-16 pb-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs tracking-widest text-emerald-400 mb-6">
-          100% CLIENT-SIDE • PASSWORDS STAY IN YOUR BROWSER
+          {t.heroBadge}
         </div>
         <h1 className="text-6xl md:text-7xl font-semibold tracking-tighter leading-none mb-4">
-          Generate passwords.<br />Stay protected.
+          {t.heroTitle1}<br />{t.heroTitle2}
         </h1>
         <p className="max-w-xl mx-auto text-xl text-slate-400 mb-9">
-          Professional-grade password generator and analyzer. Everything runs locally in your browser — 
-          the passwords you generate or check are never sent to us.
+          {t.heroSub}
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <button 
             onClick={() => scrollToSection('generator')}
             className="px-8 py-4 bg-white text-slate-950 rounded-2xl font-semibold text-lg hover:bg-slate-100 active:scale-[0.985] transition flex items-center justify-center gap-3"
           >
-            Start Generating <span className="text-xl">→</span>
+            {t.heroStart} <span className="text-xl">→</span>
           </button>
           <button 
             onClick={() => scrollToSection('checker')}
             className="px-8 py-4 border border-slate-700 hover:border-slate-500 rounded-2xl font-medium text-lg transition"
           >
-            Check Password Strength
+            {t.heroCheck}
           </button>
         </div>
-        <div className="mt-6 text-xs text-slate-500">Uses secure <span className="font-mono">window.crypto.getRandomValues()</span></div>
+        <div className="mt-6 text-xs text-slate-500">{t.heroCrypto} <span className="font-mono">window.crypto.getRandomValues()</span></div>
       </div>
 
 
@@ -465,11 +479,11 @@ const KeyGuardPro: React.FC = () => {
           <div id="generator" className="lg:col-span-3 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
             <div className="flex items-start justify-between mb-8">
               <div>
-                <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">TOOL 01</div>
-                <h2 className="text-4xl font-semibold tracking-tighter">Password Generator</h2>
+                <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool1}</div>
+                <h2 className="text-4xl font-semibold tracking-tighter">{t.genTitle}</h2>
               </div>
               <div className="hidden md:block px-4 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-emerald-400 font-medium self-start mt-1">
-                CRYPTO SECURE
+                {t.genBadge}
               </div>
             </div>
 
@@ -487,7 +501,7 @@ const KeyGuardPro: React.FC = () => {
                 <button 
                   onClick={() => setShowPassword(!showPassword)}
                   className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white transition"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? t.hidePassword : t.showPassword}
                 >
                   {showPassword ? (
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
@@ -501,11 +515,11 @@ const KeyGuardPro: React.FC = () => {
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${copied ? 'bg-emerald-500 text-white' : 'bg-white text-slate-900 hover:bg-emerald-50'}`}
                 >
                   {copied ? (
-                    <>✓ COPIED</>
+                    <>{t.copied}</>
                   ) : (
                     <>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 16v-4m4 4v4m4-8v8m4-4v-4m-16 8h16a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2" /></svg>
-                      COPY
+                      {t.copy}
                     </>
                   )}
                 </button>
@@ -515,7 +529,7 @@ const KeyGuardPro: React.FC = () => {
             {/* Strength Indicator (Generator) */}
             <div className="mb-8">
               <div className="flex justify-between items-center text-xs mb-2 px-1">
-                <span className="text-slate-400">PASSWORD STRENGTH</span>
+                <span className="text-slate-400">{t.strengthLabel}</span>
                 <span style={{ color: generatorStrength.color }} className="font-semibold tracking-wider">
                   {generatorStrength.label} — {generatorStrength.score}%
                 </span>
@@ -527,7 +541,7 @@ const KeyGuardPro: React.FC = () => {
                 />
               </div>
               <div className="text-xs text-emerald-400 mt-1.5 px-1 tracking-wide font-mono">
-                CRACK TIME: {generatorStrength.crackTime} • {generatorStrength.entropy} BITS ENTROPY
+                {t.crackTimeLine(generatorStrength.crackTime, generatorStrength.entropy)}
               </div>
             </div>
 
@@ -536,7 +550,7 @@ const KeyGuardPro: React.FC = () => {
               {/* Length Slider */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-sm font-medium text-slate-300">PASSWORD LENGTH</label>
+                  <label className="text-sm font-medium text-slate-300">{t.lengthLabel}</label>
                   <div className="flex items-center gap-3">
                     <input
                       type="number"
@@ -545,7 +559,7 @@ const KeyGuardPro: React.FC = () => {
                       className="w-16 bg-slate-950 text-center border border-slate-700 text-lg font-mono rounded-xl py-1 focus:outline-none focus:border-emerald-500"
                       min="8" max="64"
                     />
-                    <span className="font-mono text-xs text-slate-500">CHARS</span>
+                    <span className="font-mono text-xs text-slate-500">{t.chars}</span>
                   </div>
                 </div>
                 <input 
@@ -563,13 +577,13 @@ const KeyGuardPro: React.FC = () => {
 
               {/* Character Type Checkboxes */}
               <div>
-                <div className="text-sm font-medium text-slate-300 mb-3">CHARACTER TYPES</div>
+                <div className="text-sm font-medium text-slate-300 mb-3">{t.typesLabel}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
-                    { key: 'uppercase' as const, label: 'Uppercase (A–Z)', desc: 'ABC' },
-                    { key: 'lowercase' as const, label: 'Lowercase (a–z)', desc: 'abc' },
-                    { key: 'numbers' as const, label: 'Numbers (0–9)', desc: '123' },
-                    { key: 'symbols' as const, label: 'Symbols (!@#$)', desc: '@#$' },
+                    { key: 'uppercase' as const, label: t.typeUpper, desc: 'ABC' },
+                    { key: 'lowercase' as const, label: t.typeLower, desc: 'abc' },
+                    { key: 'numbers' as const, label: t.typeNumbers, desc: '123' },
+                    { key: 'symbols' as const, label: t.typeSymbols, desc: '@#$' },
                   ].map((item) => (
                     <label key={item.key} className="flex items-center gap-3 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-2xl px-5 py-3.5 cursor-pointer transition group">
                       <input
@@ -597,8 +611,8 @@ const KeyGuardPro: React.FC = () => {
                     className="w-4 h-4 accent-emerald-500"
                   />
                   <div className="flex-1">
-                    <div className="text-sm font-medium">Exclude Similar Characters</div>
-                    <div className="text-xs text-slate-500">Removes i, l, 1, L, o, 0, O to avoid confusion</div>
+                    <div className="text-sm font-medium">{t.excludeTitle}</div>
+                    <div className="text-xs text-slate-500">{t.excludeDesc}</div>
                   </div>
                 </label>
               </div>
@@ -610,14 +624,14 @@ const KeyGuardPro: React.FC = () => {
               className="mt-8 w-full py-4 text-lg font-semibold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition rounded-2xl text-white flex items-center justify-center gap-3"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7-7 7m-4 0l7-7-7-7" /></svg>
-              GENERATE NEW PASSWORD
+              {t.generateBtn}
             </button>
-            <div className="text-center text-[10px] text-slate-500 mt-3">Press Cmd/Ctrl + G to regenerate</div>
+            <div className="text-center text-[10px] text-slate-500 mt-3">{t.generateHint}</div>
 
             {/* History */}
             {history.length > 0 && (
               <div className="mt-8 pt-6 border-t border-slate-800">
-                <div className="text-xs uppercase tracking-widest text-slate-500 mb-3 px-1">RECENTLY GENERATED</div>
+                <div className="text-xs uppercase tracking-widest text-slate-500 mb-3 px-1">{t.recent}</div>
                 <div className="space-y-1.5">
                   {history.map((item, index) => (
                     <div key={index} className="flex items-center justify-between px-4 py-2 bg-slate-950 rounded-xl text-sm font-mono group">
@@ -628,7 +642,7 @@ const KeyGuardPro: React.FC = () => {
                           onClick={() => copyToClipboard(item.password, true)} 
                           className="opacity-60 hover:opacity-100 px-2 py-1 transition hover:text-emerald-400"
                         >
-                          COPY
+                          {t.copy}
                         </button>
                       </div>
                     </div>
@@ -641,9 +655,9 @@ const KeyGuardPro: React.FC = () => {
           {/* PASSWORD STRENGTH CHECKER — CORE TOOL 2 */}
           <div id="checker" className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-9 flex flex-col">
             <div className="mb-7">
-              <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">TOOL 02</div>
-              <h2 className="text-3xl font-semibold tracking-tighter">Strength Checker</h2>
-              <p className="text-slate-400 text-sm mt-1">Instant real-time analysis. Your password is never sent anywhere.</p>
+              <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool2}</div>
+              <h2 className="text-3xl font-semibold tracking-tighter">{t.checkTitle}</h2>
+              <p className="text-slate-400 text-sm mt-1">{t.checkSub}</p>
             </div>
 
             {/* Input Field */}
@@ -652,16 +666,16 @@ const KeyGuardPro: React.FC = () => {
                 type={showCheckPassword ? "text" : "password"}
                 value={checkPassword}
                 onChange={(e) => setCheckPassword(e.target.value)}
-                placeholder="Paste or type a password to analyze..."
+                placeholder={t.checkPlaceholder}
                 className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 placeholder:text-slate-600 text-lg rounded-2xl py-4 px-5 font-mono pr-12 focus:outline-none transition"
-                aria-label="Password to analyze"
+                aria-label={t.checkAria}
               />
               <button
                 onClick={() => setShowCheckPassword(!showCheckPassword)}
                 className="absolute right-4 top-4 text-slate-400 hover:text-white p-1"
-                aria-label="Toggle password visibility"
+                aria-label={t.checkAria}
               >
-                {showCheckPassword ? 'HIDE' : 'SHOW'}
+                {showCheckPassword ? t.hide : t.show}
               </button>
             </div>
 
@@ -687,18 +701,18 @@ const KeyGuardPro: React.FC = () => {
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
-                    <div className="text-xs text-slate-500">EST. CRACK TIME</div>
+                    <div className="text-xs text-slate-500">{t.estCrack}</div>
                     <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px">{analysis.crackTime}</div>
                   </div>
                   <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
-                    <div className="text-xs text-slate-500">ENTROPY</div>
-                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px">{analysis.entropy} <span className="text-sm">bits</span></div>
+                    <div className="text-xs text-slate-500">{t.entropy}</div>
+                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px">{analysis.entropy} <span className="text-sm">{t.bits}</span></div>
                   </div>
                 </div>
 
                 {/* Character Variety */}
                 <div className="mb-5">
-                  <div className="text-xs font-medium tracking-widest text-slate-500 mb-2.5 px-1">CHARACTER VARIETY</div>
+                  <div className="text-xs font-medium tracking-widest text-slate-500 mb-2.5 px-1">{t.variety}</div>
                   <div className="grid grid-cols-4 gap-2 text-center">
                     {[
                       { label: 'A-Z', active: analysis.variety.uppercase },
@@ -715,7 +729,7 @@ const KeyGuardPro: React.FC = () => {
 
                 {/* Feedback */}
                 <div className="flex-1">
-                  <div className="text-xs uppercase tracking-widest text-slate-500 mb-2 px-1">RECOMMENDATIONS</div>
+                  <div className="text-xs uppercase tracking-widest text-slate-500 mb-2 px-1">{t.recommendations}</div>
                   <ul className="space-y-[5px] text-sm">
                     {analysis.feedback.map((fb, i) => (
                       <li key={i} className="flex items-start gap-2 px-1 text-slate-300">
@@ -733,7 +747,7 @@ const KeyGuardPro: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 8.944 11.922" />
                   </svg>
                 </div>
-                <p className="text-slate-400 max-w-[220px]">Enter a password above to see a detailed breakdown</p>
+                <p className="text-slate-400 max-w-[220px]">{t.emptyState}</p>
               </div>
             )}
           </div>
@@ -744,40 +758,26 @@ const KeyGuardPro: React.FC = () => {
       {/* HOW TO USE / CONTENT */}
       <div className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-800">
         <div className="text-center mb-8">
-          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">GUIDE</div>
-          <h2 className="text-3xl tracking-tight font-semibold">How to get the most out of these tools</h2>
+          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">{t.guideLabel}</div>
+          <h2 className="text-3xl tracking-tight font-semibold">{t.guideTitle}</h2>
         </div>
         <div className="text-slate-300 space-y-4 leading-relaxed">
-          <p>Start with the generator above. A length of 16 characters with all four character types selected is a sensible default for most accounts, and 20 or more is worth the extra length for email, banking and anything that can reset your other accounts. If you have to type the password yourself rather than letting a password manager fill it in, use the <a href="/passphrase-generator.html" className="text-emerald-400 underline">passphrase generator</a> instead: six random words are easier to remember and about as strong as a twelve-character random string.</p>
-          <p>Copy the password straight into a password manager rather than a note, a document or a message to yourself. Because KeyGuard Pro does not store what it generates, the copy button is the only handover: once you close the tab, the password is gone unless you have saved it somewhere. Clear your clipboard afterwards if other people use the device.</p>
-          <p>The strength checker is for passwords you already have. It counts the character types present, estimates entropy from the length and the size of the character set, and then applies penalties for common words, repeated characters and sequences such as abc or 123. The crack time shown beside the score assumes a fast offline attack at ten billion guesses per second, so treat it as a rough guide rather than a promise. A long password built from predictable words can score higher than it deserves, which is why the site also offers the <a href="/breach-check.html" className="text-emerald-400 underline">breach check</a>: it tells you whether a password you already use has appeared in leaked data, while never sending the password itself anywhere.</p>
-          <p>If you want the reasoning behind any of this, the <a href="/guides.html" className="text-emerald-400 underline">password security guides</a> cover <a href="/guides/password-entropy-explained.html" className="text-emerald-400 underline">entropy</a>, <a href="/guides/passphrases-vs-random-passwords.html" className="text-emerald-400 underline">passphrases</a>, <a href="/guides/password-managers-explained.html" className="text-emerald-400 underline">password managers</a>, <a href="/guides/two-factor-authentication-setup.html" className="text-emerald-400 underline">two-factor authentication</a> and what to do <a href="/guides/what-to-do-after-a-data-breach.html" className="text-emerald-400 underline">after a data breach</a>. The <a href="/faq.html" className="text-emerald-400 underline">FAQ</a> answers the short questions, including whether the generator is really random and whether it is safe to type a password into the checker.</p>
-          <p>One limit worth stating plainly: no password strength score can tell you whether a particular account will be compromised. It cannot see the site's storage, your device or the people around you. What it can do is help you avoid the weaknesses that attackers try first, and pair a long unique password with a second factor wherever a service offers one.</p>
+          {t.guideParas.map((p, i) => (
+            <p key={i}>{rich(p)}</p>
+          ))}
         </div>
       </div>
 
       {/* ABOUT SECTION */}
       <div id="about" className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-800">
         <div className="text-center mb-8">
-          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">OUR MISSION</div>
-          <h2 className="text-4xl tracking-tight font-semibold">About KeyGuard Pro</h2>
+          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">{t.missionLabel}</div>
+          <h2 className="text-4xl tracking-tight font-semibold">{t.aboutTitle}</h2>
         </div>
         <div className="max-w-2xl mx-auto text-lg text-slate-300 space-y-6 leading-relaxed text-center">
-          <p>
-            KeyGuard Pro exists to make strong passwords the easy choice. The tools are free, they run in your 
-            browser, and they do not require an account, which means there is no profile to build and nothing to sign up for.
-          </p>
-          <p>
-            It is built and maintained by Kent Williams, who writes the guides and answers the email. The
-            <a href="/about.html" className="text-emerald-400 underline">About page</a> explains how the tools work and how the content is kept current.
-          </p>
-          <p>
-            Every password you generate and every strength analysis happens entirely within your browser. 
-            We never see, store, or transmit your passwords — not even to our servers.
-          </p>
-          <p className="text-sm text-slate-400 pt-1">
-            Built for everyday users, journalists, developers, and professionals who demand the highest standards of client-side security.
-          </p>
+          {t.aboutParas.map((p, i) => (
+            <p key={i} className={i === t.aboutParas.length - 1 ? "text-sm text-slate-400 pt-1" : undefined}>{rich(p)}</p>
+          ))}
         </div>
       </div>
 
@@ -785,33 +785,12 @@ const KeyGuardPro: React.FC = () => {
       <div id="faq" className="bg-slate-900 border-y border-slate-800">
         <div className="max-w-4xl mx-auto px-6 py-14">
           <div className="text-center mb-10">
-            <div className="uppercase tracking-[2px] text-xs text-emerald-400 mb-1">HELP CENTER</div>
-            <h3 className="font-semibold text-4xl tracking-tight">Frequently Asked Questions</h3>
+            <div className="uppercase tracking-[2px] text-xs text-emerald-400 mb-1">{t.faqLabel}</div>
+            <h3 className="font-semibold text-4xl tracking-tight">{t.faqTitle}</h3>
           </div>
 
           <div className="space-y-3 max-w-3xl mx-auto">
-            {[
-              {
-                q: "How do I create a secure password?",
-                a: "Use a minimum of 14 characters. Combine uppercase, lowercase, numbers, and symbols. Avoid dictionary words, personal info, or repeating characters. The generator on this page does all of this for you automatically."
-              },
-              {
-                q: "Is KeyGuard Pro really private?",
-                a: "Yes. Password generation and analysis happen in your browser using JavaScript, and the passwords you type are never sent to our servers. The page loads privacy-friendly aggregate analytics, which cannot see what you enter. The tools also work offline once the page has loaded."
-              },
-              {
-                q: "Why should I use the password generator?",
-                a: "Humans are terrible at creating random passwords. Our tool uses cryptographically secure random number generation (window.crypto) to create truly unpredictable passwords that resist brute-force attacks."
-              },
-              {
-                q: "How accurate is the strength checker?",
-                a: "It uses industry-standard entropy calculations and detects common patterns. While no estimator is perfect, it gives reliable guidance that aligns closely with modern password cracking techniques."
-              },
-              {
-                q: "Can I use these passwords for everything?",
-                a: "Yes — but we strongly recommend using a dedicated password manager (like Bitwarden, 1Password, etc.) so you never have to remember them. Use a unique password for every account."
-              }
-            ].map((faq, index) => (
+            {t.faq.map((faq, index) => (
               <details key={index} className="group bg-slate-950 border border-slate-800 rounded-2xl px-6 py-1 open:py-4 transition">
                 <summary className="cursor-pointer list-none py-4 font-medium flex justify-between items-center text-lg">
                   {faq.q}
@@ -835,28 +814,28 @@ const KeyGuardPro: React.FC = () => {
           >
             <div className="flex justify-between items-start mb-6">
               <div>
-                <h3 className="text-3xl font-semibold tracking-tight">Privacy Policy</h3>
-                <p className="text-emerald-400 text-xs tracking-[2px] mt-1">LAST UPDATED • NOVEMBER 26, 2026</p>
+                <h3 className="text-3xl font-semibold tracking-tight">{t.privacyTitle}</h3>
+                <p className="text-emerald-400 text-xs tracking-[2px] mt-1">{t.privacyUpdated}</p>
               </div>
               <button onClick={() => setShowPrivacy(false)} className="text-4xl text-slate-500 hover:text-white leading-none">&times;</button>
             </div>
 
             <div className="text-sm leading-relaxed text-slate-300 space-y-5">
-              <p><strong>Passwords are generated and checked in your browser.</strong> They are not sent to KeyGuard Pro and are not stored by us. The short list of recent passwords lives only in the memory of this open tab and disappears when you reload.</p>
+              <p>{rich(t.privacyParas[0])}</p>
 
-              <p>The one exception on the site is the <a href="/breach-check.html" className="underline">breach check</a>, which sends the first five characters of a locally computed hash to Have I Been Pwned and compares the result on your device. That page explains the method in full.</p>
+              <p>{rich(t.privacyParas[1])}</p>
 
               <div>
-                <div className="font-semibold text-slate-200 mb-1">Analytics and advertising</div>
-                <p>The site loads Google Analytics for aggregate page statistics and Google AdSense for advertising. Google and its partners may use cookies to serve ads based on your previous visits to this or other sites. These services do not receive what you type into the tools.</p>
+                <div className="font-semibold text-slate-200 mb-1">{t.privacyAnalyticsTitle}</div>
+                <p>{t.privacyAnalyticsBody}</p>
               </div>
 
-              <p>You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener" className="underline">Google Ads Settings</a>. The full <a href="/privacy-policy.html" className="underline">Privacy Policy</a> and <a href="/cookies.html" className="underline">Cookie Policy</a> cover consent, cookies and deletion requests.</p>
+              <p>{rich(t.privacyOptOut)}</p>
 
-              <p className="text-xs text-slate-400 pt-3">Last updated: November 26, 2026.</p>
+              <p className="text-xs text-slate-400 pt-3">{t.privacyFooterDate}</p>
             </div>
 
-            <button onClick={() => setShowPrivacy(false)} className="mt-8 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">Close</button>
+            <button onClick={() => setShowPrivacy(false)} className="mt-8 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">{t.close}</button>
           </div>
         </div>
       )}
@@ -864,16 +843,16 @@ const KeyGuardPro: React.FC = () => {
       {/* CONTACT SECTION */}
       <div id="contact" className="max-w-3xl mx-auto px-6 py-16">
         <div className="text-center mb-9">
-          <div className="text-emerald-400 text-sm tracking-[2px] mb-1">SUPPORT</div>
-          <h3 className="font-semibold text-4xl tracking-tight">Contact</h3>
-          <p className="text-slate-400 mt-2">KeyGuard Pro is run by Kent Williams, so email is the fastest way to reach him.</p>
+          <div className="text-emerald-400 text-sm tracking-[2px] mb-1">{t.supportLabel}</div>
+          <h3 className="font-semibold text-4xl tracking-tight">{t.contactTitle}</h3>
+          <p className="text-slate-400 mt-2">{t.contactSub}</p>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10 text-center">
-          <p className="text-slate-300 mb-3">Questions, bug reports, corrections, and privacy or advertising requests:</p>
+          <p className="text-slate-300 mb-3">{t.contactLead}</p>
           <a href="mailto:keyguard-pro@outlook.com" className="text-emerald-400 text-lg font-medium underline break-all">keyguard-pro@outlook.com</a>
-          <p className="text-slate-400 text-sm mt-5 max-w-xl mx-auto">We aim to reply within two business days. Please never send a real password: we do not need one to help, and we cannot recover a password because the site does not store it.</p>
-          <p className="text-slate-500 text-xs mt-4 max-w-xl mx-auto">There is no contact form on this page, so nothing you write is collected here. The <a href="/privacy-policy.html" className="underline">Privacy Policy</a> explains how data is handled.</p>
+          <p className="text-slate-400 text-sm mt-5 max-w-xl mx-auto">{t.contactReply}</p>
+          <p className="text-slate-500 text-xs mt-4 max-w-xl mx-auto">{rich(t.contactNoForm)}</p>
         </div>
       </div>
 
@@ -890,26 +869,26 @@ const KeyGuardPro: React.FC = () => {
                 </div>
                 <span className="font-semibold tracking-tight text-xl">KeyGuard Pro</span>
               </div>
-              <p className="text-sm text-slate-400 max-w-xs">Free, private, client-side password tools. Built to protect you.</p>
+              <p className="text-sm text-slate-400 max-w-xs">{t.footerBlurb}</p>
             </div>
 
             <div className="flex flex-col md:items-end text-sm">
               <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400">
-                <a href="/about.html" className="hover:text-white">About</a>
-                <a href="/faq.html" className="hover:text-white">FAQ</a>
-                <a href="/contact.html" className="hover:text-white">Contact</a>
-                <a href="/privacy-policy.html" className="hover:text-white">Privacy Policy</a>
-                <a href="/cookies.html" className="hover:text-white">Cookie Policy</a>
-                <a href="/terms.html" className="hover:text-white">Terms</a>
-                <button onClick={() => setShowPrivacy(true)} className="hover:text-white">Privacy summary</button>
+                <a href={pageHref('/about.html')} className="hover:text-white">{t.footerAbout}</a>
+                <a href={pageHref('/faq.html')} className="hover:text-white">{t.footerFaq}</a>
+                <a href={pageHref('/contact.html')} className="hover:text-white">{t.footerContact}</a>
+                <a href={pageHref('/privacy-policy.html')} className="hover:text-white">{t.footerPrivacy}</a>
+                <a href={pageHref('/cookies.html')} className="hover:text-white">{t.footerCookie}</a>
+                <a href={pageHref('/terms.html')} className="hover:text-white">{t.footerTerms}</a>
+                <button onClick={() => setShowPrivacy(true)} className="hover:text-white">{t.footerSummary}</button>
               </div>
-              <div className="mt-auto pt-6 md:pt-8 text-xs text-slate-600">© {new Date().getFullYear()} KeyGuard Pro. All rights reserved.</div>
+              <div className="mt-auto pt-6 md:pt-8 text-xs text-slate-600">© {new Date().getFullYear()} KeyGuard Pro. {t.copyright}</div>
             </div>
           </div>
 
           {/* Educational Footer Block — SEO + Value */}
           <div className="mt-12 pt-7 border-t border-slate-900 text-xs leading-relaxed text-slate-400 max-w-3xl">
-            <strong className="text-slate-300">Cybersecurity best practice:</strong> Use a password manager. Never reuse passwords across sites. Enable two-factor authentication wherever possible. A strong, unique password is your first line of defense against account takeovers.
+            {rich(t.footerBestPractice)}
           </div>
         </div>
       </footer>

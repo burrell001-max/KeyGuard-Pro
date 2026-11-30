@@ -159,28 +159,41 @@ function resolvePartial(name, locale, partials, where) {
   return partial;
 }
 
-// The language dropdown, rendered into the nav of every page. It lists only the
-// locales that actually have this page, so every option navigates to the exact
-// same page in another language and no option is a dead end or a redirect to an
-// unrelated page. A page with a single language has nothing to switch to, so it
-// gets no control at all.
+// The language dropdown, rendered into the nav of every page.
+//
+// Two rules that used to fight each other: every page needs the control, and
+// every option must land on a page that exists. So a locale is listed whenever
+// it has any page at all, and its option points at this page when that page is
+// translated, otherwise at the nearest page the locale does have: the guides
+// index for a guide, the home for anything else. The menu is never empty and no
+// option is a dead end.
+function languageTarget(locale, pagePath, site) {
+  const pages = site.pages.get(locale.code);
+  if (!pages) return null;
+
+  if (pages.has(pagePath)) return pagePath;
+  if (pagePath.startsWith("guides/") && pages.has("guides.html")) return "guides.html";
+  if (pages.has("index.html")) return "index.html";
+
+  return null;
+}
+
 function languageMenu(page, site) {
   const options = [];
 
   for (const locale of orderedLocales(site.locales)) {
-    const pages = site.pages.get(locale.code);
-    const available = pages?.has(page.pagePath) ?? false;
+    const target = languageTarget(locale, page.pagePath, site);
+    if (!target) continue;
+
     const current = locale.code === page.locale.code;
     const lang = `lang="${escapeHtml(locale.htmlLang)}"`;
 
-    if (!available) continue;
-
     options.push(
-      `<option value="${linkFor(locale, page.pagePath)}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`
+      `<option value="${linkFor(locale, target)}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`
     );
   }
 
-  if (options.length < 2) return "";
+  if (options.length === 0) return "";
 
   return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#111c33;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle">${options.join("")}</select>`;
 }

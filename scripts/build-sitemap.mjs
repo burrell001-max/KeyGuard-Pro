@@ -49,6 +49,15 @@ if (await exists(path.join(root, "index.html"))) {
   site.pages.get(defaultLocale).add("index.html");
 }
 
+// Translated homes are built from that same entry, so they are listed only once
+// scripts/build-pages.mjs has actually produced one.
+for (const locale of site.locales.values()) {
+  if (locale.code === defaultLocale) continue;
+  if (await exists(path.join(root, "dist", locale.path, "index.html"))) {
+    site.pages.get(locale.code).add("index.html");
+  }
+}
+
 const entries = [];
 
 for (const locale of orderedLocales(site.locales)) {

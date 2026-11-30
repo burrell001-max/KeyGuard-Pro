@@ -8,7 +8,7 @@ Built and maintained by Kent Williams. See `/about.html` for how the tools and g
 
 ## How the site is built
 
-The home page is a React app (`src/`) compiled by Vite into a single self-contained HTML file. Every other page is static HTML in `public/`, which Vite copies into `dist/` unchanged. GitHub Actions (`.github/workflows/main.yml`) runs `npm ci` and `npm run build` on every push to `main`, then publishes `dist/` to GitHub Pages.
+The home page is a React app (`src/`) compiled by Vite into a single self-contained HTML file. Every other page is static HTML in `pages/`, composed with the shared partials in `src/partials/` and written into `dist/` by `scripts/build-pages.mjs`, which runs as part of `npm run build`. GitHub Actions (`.github/workflows/main.yml`) runs `npm ci` and `npm run build` on every push to `main`, then publishes `dist/` to GitHub Pages.
 
 ```
 index.html            Vite entry point (do not edit content here; the app lives in src/)
@@ -16,16 +16,30 @@ src/
   App.tsx             the generator, strength checker, FAQ and contact UI
   main.tsx            React mount
   index.css           Tailwind import and small custom styles
-public/               static pages copied as-is into dist/ — edit content here
+pages/                the static pages, composed into dist/ by the build — edit content here
   about.html, contact.html, faq.html, guides.html, cookies.html,
   privacy-policy.html, privacy.html (redirect), terms.html, 404.html
   passphrase-generator.html, breach-check.html
   guides/*.html       the eight password-security guides
-  ads.txt, robots.txt, sitemap.xml
+src/partials/         site-nav.html and site-footer.html — shared by every page
+scripts/              pages.mjs composes partials; build-pages.mjs writes pages/ into dist/
+public/               copied as-is into dist/: ads.txt, robots.txt, sitemap.xml, og-image.png
 CNAME                 custom domain
 ```
 
-Only `public/` and the Vite entry are deployed. Old duplicate pages used to sit at the repository root; they have been removed, so editing a root-level `about.html` no longer does anything.
+Only `pages/`, `public/` and the Vite entry are deployed. Old duplicate pages used to sit at the repository root; they have been removed, so editing a root-level `about.html` no longer does anything.
+
+### Shared navigation and footer
+
+The nav and footer every static page repeats live once, in `src/partials/`. A page pulls them in with a line of its own:
+
+```html
+<!-- @include site-nav -->
+...
+<!-- @include site-footer -->
+```
+
+The FAQ page adds `class="crumb"` to the nav include; `404.html` uses `site-footer-compact.html`, its shorter footer. Change a partial and every page follows. `npm run dev` composes pages on the fly from `pages/`, so there is nothing to rebuild; a page with no include line, such as the Search Console verification file or the `privacy.html` redirect, is passed through untouched.
 
 ## Local development
 
@@ -40,12 +54,12 @@ Node 20 or newer is expected, matching the Actions workflow.
 
 ## Adding a guide
 
-1. Copy an existing file in `public/guides/`, for example `passkeys-vs-passwords.html`.
+1. Copy an existing file in `pages/guides/`, for example `passkeys-vs-passwords.html`.
 2. Give it a unique `<title>` under 60 characters and a unique description of 110–155 characters.
 3. Update the byline (`By <a href="/about.html">Kent Williams</a>`), the `datePublished` / `dateModified` values in the Article JSON-LD, and the visible date.
 4. Add three or more internal links and a related-guides block.
 5. Add the URL to `public/sitemap.xml` with today's `lastmod`.
-6. Add a card to `public/guides.html`.
+6. Add a card to `pages/guides.html`.
 
 ## Analytics, ads and consent
 
@@ -59,7 +73,7 @@ Node 20 or newer is expected, matching the Actions workflow.
 ## Search engines
 
 - `public/robots.txt` allows every crawler and names `AdsBot-Google` and `Mediapartners-Google` explicitly so ad review is never blocked. `public/sitemap.xml` lists every public page except `404.html` and the `privacy.html` redirect.
-- Search Console is verified with `public/googled689e5fb78af45db.html`.
+- Search Console is verified with `pages/googled689e5fb78af45db.html`.
 - Bing and Yahoo are reached through IndexNow. The key file `public/a1126b2d861f2bfba2b44df14eeeb81b.txt` must stay committed and publicly readable. After a deploy, submit the sitemap URLs:
 
 ```bash

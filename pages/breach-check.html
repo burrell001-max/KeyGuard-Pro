@@ -61,7 +61,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
 </head>
 <body>
 <main>
-<nav aria-label="Main"><a href="/">&larr; KeyGuard Pro</a><a href="/passphrase-generator.html">Passphrase</a><a href="/breach-check.html">Breach check</a><a href="/guides.html">Guides</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<!-- @include site-nav -->
 <h1>Password Breach Check</h1>
 <p class="lede">Find out whether a password has appeared in a known data breach. Your password is never sent anywhere: your browser sends only the first five characters of a one-way hash to the Have I Been Pwned "Pwned Passwords" service and does the final comparison itself. Have I Been Pwned sees your IP address, but never your password or the full hash.</p>
 <label for="pw">Password to check</label>
@@ -113,10 +113,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
 <a class="card" href="/guides/how-passwords-get-cracked.html"><strong>How Passwords Get Cracked</strong><span>Why leaked passwords are tested first, and the attacks that follow.</span></a>
 <a class="card" href="/guides/password-managers-explained.html"><strong>Password Managers Explained</strong><span>How to keep a unique password for every account without memorising them.</span></a>
 
-<footer>
-  <nav aria-label="Site"><a href="/">Generator</a><a href="/passphrase-generator.html">Passphrase generator</a><a href="/breach-check.html">Breach check</a><a href="/guides.html">Guides</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/cookies.html">Cookie Policy</a><a href="/terms.html">Terms of Service</a></nav>
-  <div style="margin-top:8px">&copy; 2026 KeyGuard Pro</div>
-</footer>
+<!-- @include site-footer -->
 </main>
 <script>
 

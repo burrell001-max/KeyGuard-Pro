@@ -21,7 +21,7 @@ pages/                the static pages, composed into dist/ by the build — edi
   privacy-policy.html, privacy.html (redirect), terms.html, 404.html
   passphrase-generator.html, breach-check.html
   guides/*.html       the eight password-security guides
-  es/                 the Spanish pages written so far: about.html, guides.html
+  es/                 the Spanish pages written so far: about.html, faq.html, guides.html
 src/partials/         site-nav.html and site-footer.html — shared by every page
 scripts/              pages.mjs composes partials; build-pages.mjs and build-sitemap.mjs write dist/; check-links.mjs verifies the cross-language marks
 public/               copied as-is into dist/: ads.txt, robots.txt, og-image.png
@@ -52,7 +52,7 @@ A translated page is a copy of the English page in `pages/<code>/`, with the sam
 - Reciprocal `<link rel="alternate" hreflang>` tags are added to both language versions, with English as `x-default`.
 - `<html lang>`, the title, the description, the canonical URL and the `og:*` values are set in the translated page itself.
 
-The sitemap picks the new page up on its own. Link only to pages that exist, and mark every link that leaves the language of the page: the Spanish nav and footer carry `hreflang="en"`, a `(en)` marker and the title `Contenido en inglés` on the pages that are not translated yet, and the bodies of `pages/es/about.html` and `pages/es/guides.html` do the same for the links inside their paragraphs.
+The sitemap picks the new page up on its own. Link only to pages that exist, and mark every link that leaves the language of the page: the Spanish nav and footer carry `hreflang="en"`, a `(en)` marker and the title `Contenido en inglés` on the pages that are not translated yet, and the bodies of the translated pages do the same for the links inside their paragraphs.
 
 `scripts/check-links.mjs` runs as part of `npm run build` and fails it, naming the page and line, when those marks stop being true: a link that leaves a translated page without `hreflang="en"` and `(en)`, or a link that still carries them for a page that now has a translation (add `pages/es/<page>.html`, point the link at `/es/<page>.html`, drop the mark). So translating a page never leaves a stale `(en)` behind, and no link promises Spanish that is not there. The language switcher is exempt because it declares the other language with `lang` and is meant to leave the page.
 

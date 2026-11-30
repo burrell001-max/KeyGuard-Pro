@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310b981'/><path d='M32 18a8 8 0 0 0-8 8v4h-1a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3h-1v-4a8 8 0 0 0-8-8zm-4 12v-4a4 4 0 0 1 8 0v4h-8z' fill='white'/></svg>">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+});
+gtag('consent', 'default', {
+  'ad_storage': 'granted',
+  'ad_user_data': 'granted',
+  'ad_personalization': 'granted',
+  'analytics_storage': 'granted'
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<title>Comprobación de filtraciones | KeyGuard Pro</title>
+<meta name="description" content="Comprueba si una contraseña ha aparecido en una filtración de datos conocida sin enviar la contraseña a ningún sitio, con el método de k-anonimato de Pwned Passwords.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://keyguard-pro.xyz/es/breach-check.html">
+<meta property="og:site_name" content="KeyGuard Pro">
+<meta property="og:title" content="Comprobación de filtraciones | KeyGuard Pro">
+<meta property="og:description" content="Comprueba si una contraseña ha aparecido en una filtración conocida sin enviarla a ningún sitio, con el método de k-anonimato de Pwned Passwords.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keyguard-pro.xyz/es/breach-check.html">
+<meta property="og:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KeyGuard Pro — generador de contraseñas y comprobador de fortaleza gratuitos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+a{color:#7dd3fc}h1{font-size:1.9rem;color:#fff;line-height:1.25}h2{font-size:1.3rem;color:#fff;margin-top:32px}h3{font-size:1.05rem;color:#f1f5f9;margin-top:22px}
+.lede{font-size:1.08rem;color:#cbd5e1}.muted{color:#94a3b8;font-size:.9rem}nav a{margin-right:14px;font-size:.9rem}
+li{margin-bottom:6px}.card{display:block;background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;margin:12px 0;text-decoration:none;color:#e2e8f0}.card span{display:block;color:#94a3b8;font-size:.9rem;margin-top:4px}.card strong{color:#fff}
+.cta{background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:18px;margin:32px 0;text-align:center}
+footer{border-top:1px solid #1e293b;margin-top:36px;padding-top:16px;font-size:.88rem;color:#94a3b8}footer a{margin-right:12px}
+label{display:block;margin:14px 0 6px;color:#e2e8f0;font-size:.95rem}
+input[type=text],input[type=password],input[type=number],select{background:#111c33;color:#fff;border:1px solid #334155;border-radius:8px;padding:10px 12px;font-size:1rem;width:100%;box-sizing:border-box}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+button{background:#38bdf8;color:#0f172a;border:0;border-radius:8px;padding:11px 18px;font-size:1rem;font-weight:600;cursor:pointer;margin:14px 10px 0 0}
+button.secondary{background:#1e293b;color:#e2e8f0}
+.out{background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:16px;margin-top:18px;font-size:1.25rem;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;color:#fff}
+.meter{margin-top:8px;font-size:.95rem;color:#cbd5e1}.result{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px solid #334155;background:#111c33}
+.bad{border-color:#f87171}.good{border-color:#4ade80}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0}.chk input{width:auto}</style>
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://keyguardpro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<!-- @include site-nav -->
+<h1>Comprobación de filtraciones</h1>
+<p class="lede">Averigua si una contraseña ha aparecido en una filtración de datos conocida. Tu contraseña no se envía a ningún sitio: tu navegador envía solo los cinco primeros caracteres de un hash unidireccional al servicio «Pwned Passwords» de Have I Been Pwned y hace la comparación final por su cuenta. Have I Been Pwned ve tu dirección IP, pero nunca tu contraseña ni el hash completo.</p>
+<label for="pw">Contraseña que quieres comprobar</label>
+<input type="password" id="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="chk"><input type="checkbox" id="show"><label for="show" style="margin:0">Mostrar contraseña</label></div>
+<button id="go">Comprobar contraseña</button>
+<p class="muted">Solo se envía un prefijo SHA-1 de cinco caracteres a Have I Been Pwned, que ve tu dirección IP. Tu contraseña y su hash completo se quedan en este navegador.</p>
+<div id="res" class="result" style="display:none" aria-live="polite"></div>
+
+<h2>Cómo protege tu privacidad esta comprobación</h2>
+<ol>
+<li>Tu navegador convierte la contraseña en un hash SHA-1, una huella de longitud fija que no se puede revertir.</li>
+<li>Envía solo los cinco primeros caracteres de ese hash al servicio Pwned Passwords (gestionado por Have I Been Pwned), junto con una petición de que la respuesta venga con relleno para que su tamaño no delate el resultado.</li>
+<li>El servicio devuelve los finales de todos los hashes filtrados conocidos que empiezan por esos cinco caracteres, con un recuento para cada uno.</li>
+<li>Tu navegador busca el resto de tu hash en esa lista. La coincidencia se calcula en tu dispositivo.</li>
+</ol>
+<p>Este diseño se llama k-anonimato. Ni tu contraseña ni su hash completo salen de tu dispositivo, y KeyGuard Pro no recibe ni guarda nada de lo que escribes. La petición va directamente de tu navegador a Have I Been Pwned, que tiene su propia <a href="https://haveibeenpwned.com/Privacy">política de privacidad</a> y, como cualquier servicio web, puede ver tu dirección IP.</p>
+
+<h2>Qué significa el resultado</h2>
+<ul>
+<li><strong>Encontrada:</strong> la contraseña ha aparecido en datos filtrados y los atacantes prueban esas contraseñas primero. Deja de usarla en todos los sitios y sustitúyela por una aleatoria de nuestro <a href="/" hreflang="en" title="Contenido en inglés">generador (en)</a>.</li>
+<li><strong>No encontrada:</strong> no aparece en los datos conocidos. Eso no la hace fuerte, porque puede que una contraseña débil simplemente no se haya filtrado todavía. Usa una contraseña larga y aleatoria y un <a href="/guides/password-managers-explained.html" hreflang="en" title="Contenido en inglés">gestor de contraseñas (en)</a>.</li>
+</ul>
+<p>Si aparece una contraseña que usas, lee <a href="/guides/what-to-do-after-a-data-breach.html" hreflang="en" title="Contenido en inglés">qué hacer después de una filtración de datos (en)</a>. Como precaución, evita probar tus contraseñas más importantes en cualquier sitio web; prueba una antigua o parecida, o cambia directamente la importante.</p>
+
+<h2>Cuándo resulta útil esta comprobación</h2>
+<p>La comprobación es más útil para una contraseña antigua que sigues usando en algún sitio o para una que sospechas que quedó expuesta en una filtración anunciada sin decir exactamente qué se llevaron. También es una forma rápida de zanjar la duda sobre una contraseña que inventaste hace años y llevas tiempo queriendo cambiar. Probarla cuesta una petición y te dice algo concreto en lugar de dejarte con la duda.</p>
+<p>Es menos útil para comprobar una contraseña que acabas de generar. Una contraseña aleatoria creada por el generador no puede estar en una lista filtrada, y la comprobación se limitará a confirmarlo. Úsala con las contraseñas que ya tienes y sustituye las importantes por generadas.</p>
+
+<h2>Qué no puede decirte esta página</h2>
+<p>Que no aparezca no es un certificado de buena salud. El servicio solo conoce las filtraciones que se han recopilado y añadido a su base de datos. Una contraseña puede haberse filtrado en un incidente que nunca se divulgó o cuyos datos no se hicieron públicos. También puede ser débil por motivos que nada tienen que ver con las filtraciones, como ser corta o basarse en una palabra conocida.</p>
+<p>La comprobación tampoco dice nada sobre la cuenta asociada a la contraseña, el sitio que la guardaba ni si alguien la ha usado. Para eso, consulta el aviso del servicio filtrado, revisa la actividad reciente y el historial de accesos de la cuenta y sigue los pasos de la <a href="/guides/what-to-do-after-a-data-breach.html" hreflang="en" title="Contenido en inglés">guía sobre filtraciones (en)</a>. Si la cuenta admite autenticación en dos pasos, actívala ahora y no después.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Esta página envía mi contraseña a KeyGuard Pro?</h3>
+<p>No. La página no tiene ninguna parte en servidor. La única petición de red es la que hace tu navegador directamente a api.pwnedpasswords.com, y contiene cinco caracteres de un hash, no la contraseña.</p>
+
+<h3>¿Por qué SHA-1 y no un hash moderno?</h3>
+<p>Porque es el formato que usa la base de datos de Pwned Passwords, así que ambos lados comparan el mismo valor. Aquí SHA-1 no protege ningún secreto guardado; el hash se calcula, se usa para una consulta y se descarta, y el hash completo nunca sale del navegador.</p>
+
+<h3>¿Qué significa el número del resultado?</h3>
+<p>Es el número de veces que esa contraseña aparece en los datos que ha recopilado el servicio, no el número de cuentas que ha comprometido. Un número alto suele significar que la contraseña es habitual o que se ha reutilizado en muchos sitios filtrados, lo que la convierte en una mala elección allí donde siga en uso.</p>
+
+<h3>¿Puedo usar esta página sin conexión?</h3>
+<p>No. La comparación necesita la lista de Have I Been Pwned, así que requiere conexión. El <a href="/" hreflang="en" title="Contenido en inglés">generador de contraseñas (en)</a> y el <a href="/passphrase-generator.html" hreflang="en" title="Contenido en inglés">generador de frases de contraseña (en)</a> sí funcionan sin conexión una vez cargados.</p>
+
+<h2>Más guías</h2>
+<a class="card" href="/guides/what-to-do-after-a-data-breach.html" hreflang="en" title="Contenido en inglés"><strong>Qué hacer después de una filtración de datos (en)</strong><span>El orden que importa cuando una contraseña que usas aparece en datos filtrados.</span></a>
+<a class="card" href="/guides/how-passwords-get-cracked.html" hreflang="en" title="Contenido en inglés"><strong>Cómo se descifran las contraseñas (en)</strong><span>Por qué se prueban primero las contraseñas filtradas y qué ataques vienen después.</span></a>
+<a class="card" href="/guides/password-managers-explained.html" hreflang="en" title="Contenido en inglés"><strong>Los gestores de contraseñas explicados (en)</strong><span>Cómo tener una contraseña distinta para cada cuenta sin memorizarlas.</span></a>
+
+<!-- @include site-footer -->
+</main>
+<script>
+
+async function sha1Hex(s){
+  var buf=await crypto.subtle.digest("SHA-1",new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("").toUpperCase();
+}
+async function pwnedCount(pw){
+  var h=await sha1Hex(pw),prefix=h.slice(0,5),suffix=h.slice(5);
+  var r=await fetch("https://api.pwnedpasswords.com/range/"+prefix,{headers:{"Add-Padding":"true"}});
+  if(!r.ok)throw new Error("La consulta falló ("+r.status+")");
+  var text=await r.text(),lines=text.split("\n");
+  for(var i=0;i<lines.length;i++){
+    var p=lines[i].trim().split(":");
+    if(p[0]===suffix){return parseInt(p[1],10)||0;}
+  }
+  return 0;
+}
+(function(){
+  var pw=document.getElementById("pw"),res=document.getElementById("res");
+  document.getElementById("show").addEventListener("change",function(){pw.type=this.checked?"text":"password";});
+  async function run(){
+    var v=pw.value;
+    if(!v){return;}
+    res.style.display="block";res.className="result";res.textContent="Comprobando\u2026";
+    try{
+      var c=await pwnedCount(v);
+      if(c>0){res.className="result bad";res.textContent="Esta contraseña ha aparecido en filtraciones de datos conocidas "+c.toLocaleString()+" veces. No la uses.";}
+      else{res.className="result good";res.textContent="Esta contraseña no aparece en los datos de filtraciones conocidos. Es buena señal, pero no demuestra que la contraseña sea fuerte.";}
+    }catch(e){
+      res.className="result";res.textContent="No se pudo completar la comprobación. Revisa tu conexión e inténtalo de nuevo.";
+    }
+  }
+  document.getElementById("go").addEventListener("click",run);
+  pw.addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 // Generates dist/sitemap.xml from what the build actually produces: every page
 // in pages/, in every locale from src/locales/, plus the React home page.
 // Adding a page needs no sitemap edit; adding a new kind of page needs a rule.
-import { execFileSync } from "node:child_process";
 import { access, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -26,6 +25,10 @@ const rules = [
   { test: /^(?:privacy-policy|cookies|terms)\.html$/, priority: "0.3", changefreq: "yearly" },
 ];
 
+// No <lastmod>. The deploy checks out a shallow clone, where the boundary commit
+// makes every file look last touched on the deploy date, so a date here would be
+// invented; a full local clone would then disagree with the deployed file. The
+// same output everywhere is worth more than a date that may be wrong.
 const exists = (file) => access(file).then(() => true, () => false);
 
 function ruleFor(pagePath) {
@@ -34,24 +37,6 @@ function ruleFor(pagePath) {
     throw new Error(`scripts/build-sitemap.mjs: no rule for "${pagePath}"; add one to rules[]`);
   }
   return rule;
-}
-
-// The date of the last commit that touched the source. A shallow clone cannot
-// answer this: its boundary commit has no parent, so every path looks touched by
-// it and every page would carry the deploy date. A guessed date is worse than no
-// date, so <lastmod> is left out rather than invented.
-function lastModified(source) {
-  const git = (args) =>
-    execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-
-  try {
-    if (git(["rev-parse", "--is-shallow-repository"]) === "true") return null;
-    const date = git(["log", "-1", "--format=%cs", "--", source]);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
-  } catch {
-    // git missing or not a repository.
-  }
-  return null;
 }
 
 const urlFor = (locale, pagePath) =>
@@ -67,7 +52,6 @@ if (await exists(path.join(root, "index.html"))) {
 const entries = [];
 
 for (const locale of orderedLocales(site.locales)) {
-  const dir = locale.code === defaultLocale ? "" : `${locale.code}/`;
   const pagePaths = [...site.pages.get(locale.code)].sort((a, b) =>
     a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)
   );
@@ -79,7 +63,6 @@ for (const locale of orderedLocales(site.locales)) {
       locale,
       pagePath,
       url: urlFor(locale, pagePath),
-      source: (await exists(path.join(pagesDir, dir, pagePath))) ? `pages/${dir}${pagePath}` : pagePath,
       rule: ruleFor(pagePath),
       alternates: orderedLocales(site.locales).filter((other) => site.pages.get(other.code)?.has(pagePath)),
     });
@@ -92,8 +75,7 @@ const lines = [
 ];
 
 for (const entry of entries) {
-  const lastmod = lastModified(entry.source);
-  const open = `  <url><loc>${entry.url}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>${entry.rule.changefreq}</changefreq><priority>${entry.rule.priority}</priority>`;
+  const open = `  <url><loc>${entry.url}</loc><changefreq>${entry.rule.changefreq}</changefreq><priority>${entry.rule.priority}</priority>`;
 
   if (entry.alternates.length < 2) {
     lines.push(`${open}</url>`);

@@ -49,7 +49,7 @@ export async function loadLocales() {
     if (locale.code !== code) {
       throw new Error(`src/locales/${name}: code "${locale.code}" must match the file name`);
     }
-    for (const field of ["htmlLang", "dir", "path", "name", "languageLabel"]) {
+    for (const field of ["htmlLang", "dir", "path", "name", "languageLabel", "notTranslated"]) {
       if (typeof locale[field] !== "string" || locale[field] === "") {
         throw new Error(`src/locales/${name}: missing "${field}"`);
       }
@@ -159,35 +159,30 @@ function resolvePartial(name, locale, partials, where) {
   return partial;
 }
 
-// Where a language option points when this page has no copy in that locale:
-// the locale's about page, else its first page. Never its home, because the
-// home page is the Vite entry and has no translated copy.
-function landingFor(locale, site) {
-  const pages = site.pages.get(locale.code);
-  if (!pages || pages.size === 0) return null;
-
-  if (pages.has("about.html")) return linkFor(locale, "about.html");
-
-  const [first] = [...pages].sort();
-  return first ? linkFor(locale, first) : null;
-}
-
 // The language dropdown, rendered into the nav of every page so the control is
-// always in the same place. An option points at this page in each locale that
-// has a translation and at that locale's landing page otherwise, so the menu is
-// present and useful on pages that are still English only.
+// always in the same place. Every option points at this exact page in its own
+// locale, so switching language never lands on a different page. A locale that
+// has started but has no copy of this page is shown disabled rather than sent
+// somewhere else; a locale with no pages at all is left out until it starts.
 function languageMenu(page, site) {
   const options = [];
 
   for (const locale of orderedLocales(site.locales)) {
-    const href = site.pages.get(locale.code)?.has(page.pagePath)
-      ? linkFor(locale, page.pagePath)
-      : landingFor(locale, site);
-    if (!href) continue;
+    const pages = site.pages.get(locale.code);
+    const available = pages?.has(page.pagePath) ?? false;
+    const current = locale.code === page.locale.code;
+    const lang = `lang="${escapeHtml(locale.htmlLang)}"`;
 
-    const selected = locale.code === page.locale.code ? " selected" : "";
+    if (!available) {
+      if (!pages || pages.size === 0) continue;
+      options.push(
+        `<option value="" disabled ${lang}>${escapeHtml(locale.name)} — ${escapeHtml(locale.notTranslated)}</option>`
+      );
+      continue;
+    }
+
     options.push(
-      `<option value="${href}" lang="${escapeHtml(locale.htmlLang)}"${selected}>${escapeHtml(locale.name)}</option>`
+      `<option value="${linkFor(locale, page.pagePath)}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`
     );
   }
 

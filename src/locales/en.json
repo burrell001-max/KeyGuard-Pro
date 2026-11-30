@@ -4,5 +4,6 @@
   "dir": "ltr",
   "path": "/",
   "name": "English",
-  "languageLabel": "Language"
+  "languageLabel": "Language",
+  "notTranslated": "not translated yet"
 }

@@ -384,12 +384,14 @@ const KeyGuardPro: React.FC = () => {
               aria-label="Language"
               defaultValue="en"
               onChange={(event) => {
-                window.location.href = event.target.value === 'es' ? '/es/about.html' : '/';
+                window.location.href = event.target.value;
               }}
               className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
             >
-              <option value="en">English</option>
-              <option value="es">Español</option>
+              <option value="/">English</option>
+              {/* No /es/ home page exists yet, so this stays disabled rather than
+                  sending the visitor to an unrelated Spanish page. */}
+              <option value="/es/" disabled lang="es">Español — aún sin traducir</option>
             </select>
 
             {/* Mobile Menu Button */}

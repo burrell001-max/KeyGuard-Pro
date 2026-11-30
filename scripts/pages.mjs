@@ -159,11 +159,11 @@ function resolvePartial(name, locale, partials, where) {
   return partial;
 }
 
-// The language dropdown, rendered into the nav of every page so the control is
-// always in the same place and lists every locale the site registers. Each
-// option points at this exact page in its own locale, so switching language
-// never lands on a different page; a locale that has no copy of this page yet is
-// shown disabled with the reason in its title rather than being sent elsewhere.
+// The language dropdown, rendered into the nav of every page. It lists only the
+// locales that actually have this page, so every option navigates to the exact
+// same page in another language and no option is a dead end or a redirect to an
+// unrelated page. A page with a single language has nothing to switch to, so it
+// gets no control at all.
 function languageMenu(page, site) {
   const options = [];
 
@@ -173,14 +173,7 @@ function languageMenu(page, site) {
     const current = locale.code === page.locale.code;
     const lang = `lang="${escapeHtml(locale.htmlLang)}"`;
 
-    if (!available) {
-      // The label stays short so the control never grows wider than the nav
-      // can hold at 360px; the reason sits in the option's title instead.
-      options.push(
-        `<option value="" disabled ${lang} title="${escapeHtml(locale.notTranslated)}">${escapeHtml(locale.name)}</option>`
-      );
-      continue;
-    }
+    if (!available) continue;
 
     options.push(
       `<option value="${linkFor(locale, page.pagePath)}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`

@@ -21,7 +21,7 @@ pages/                the static pages, composed into dist/ by the build — edi
   privacy-policy.html, privacy.html (redirect), terms.html, 404.html
   passphrase-generator.html, breach-check.html
   guides/*.html       the eight password-security guides
-  es/                 the Spanish pages written so far: about.html, contact.html, faq.html, guides.html
+  es/                 the Spanish pages written so far: about, contact, faq, guides, 404, privacy-policy, terms
 src/partials/         site-nav.html and site-footer.html — shared by every page
 scripts/              pages.mjs composes partials; build-pages.mjs and build-sitemap.mjs write dist/; check-links.mjs verifies the cross-language marks
 public/               copied as-is into dist/: ads.txt, robots.txt, og-image.png
@@ -48,7 +48,7 @@ The FAQ page adds `class="crumb"` to the nav include; `404.html` uses `site-foot
 
 A translated page is a copy of the English page in `pages/<code>/`, with the same file name: `pages/es/about.html` builds to `/es/about.html`. Nothing else has to be wired up:
 
-- The nav and footer come from `src/partials/<code>/`, falling back to the English partials for anything not translated yet. The nav ends with the language dropdown, which the `{{languageMenu}}` token renders in every page. Each option points at this exact page in its own locale, so switching language never lands on a different page; a locale with no copy of this page yet is shown disabled, with its `notTranslated` text as the option's title. Every locale in `src/locales/` therefore appears in the menu on every page, and only a page that exists can be selected. The React home page carries its own copy in `src/App.tsx`.
+- The nav and footer come from `src/partials/<code>/`, falling back to the English partials for anything not translated yet. The nav ends with the language dropdown, which the `{{languageMenu}}` token renders in every page. Each option points at this exact page in its own locale, so switching language never lands on a different page. Only locales that actually have the page are listed, so every option works and a page that exists in one language shows no control at all. The React home page carries its own copy in `src/App.tsx`.
 - Reciprocal `<link rel="alternate" hreflang>` tags are added to both language versions, with English as `x-default`.
 - `<html lang>`, the title, the description, the canonical URL and the `og:*` values are set in the translated page itself.
 

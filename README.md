@@ -52,7 +52,30 @@ Node 20 or newer is expected, matching the Actions workflow.
 - One Google AdSense tag, `ca-pub-5783852883880667`, appears once per page in the `<head>`, after the Consent Mode defaults.
 - Consent defaults are set before every Google script: denied for the EEA, UK and Switzerland, granted elsewhere; Google's own consent message collects the choice.
 - Google Analytics 4 is loaded through `gtag.js` (`G-N473YVT4LP`). Google Tag Manager was removed to avoid duplicate pageviews.
-- Do not add `<ins class="adsbygoogle">` units until the AdSense account is approved.
+- GoatCounter (`keyguardpro.goatcounter.com`) counts page views on every page and sets no cookies. It is the last tag in the `<head>`, after the Google scripts, so it never delays consent defaults. Both the Privacy Policy and the Cookie Policy disclose it; update them together if the account changes.
+- Do not add `<ins class="adsbygoogle">` units until the AdSense account is approved. When units are added, give each container a fixed `min-height` so the ad slot does not shift the copy as it loads.
+- Social sharing uses `public/og-image.png` (1200×630). Every page points at it with `og:image` and `twitter:image`; replace that one file to restyle link previews.
+
+## Search engines
+
+- `public/robots.txt` allows every crawler and names `AdsBot-Google` and `Mediapartners-Google` explicitly so ad review is never blocked. `public/sitemap.xml` lists every public page except `404.html` and the `privacy.html` redirect.
+- Search Console is verified with `public/googled689e5fb78af45db.html`.
+- Bing and Yahoo are reached through IndexNow. The key file `public/a1126b2d861f2bfba2b44df14eeeb81b.txt` must stay committed and publicly readable. After a deploy, submit the sitemap URLs:
+
+```bash
+KEY=a1126b2d861f2bfba2b44df14eeeb81b
+curl -sS -X POST https://api.indexnow.org/indexnow \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  -d "{\"host\":\"keyguard-pro.xyz\",\"key\":\"$KEY\",\"keyLocation\":\"https://keyguard-pro.xyz/$KEY.txt\",\"urlList\":[\"https://keyguard-pro.xyz/\",\"https://keyguard-pro.xyz/guides.html\"]}"
+```
+
+  Send only the URLs that changed. A `200` or `202` means the engines accepted the batch.
+
+## Manual steps outside the repository
+
+- Google Search Console: confirm the property and submit `https://keyguard-pro.xyz/sitemap.xml`.
+- Bing Webmaster Tools: add the site (importing from Search Console is fastest), submit the sitemap, and confirm the IndexNow key is accepted.
+- Google AdSense: publish the GDPR message for the EEA/UK/CH and the US state message in Privacy & messaging, confirm `ads.txt` reads `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`, then review the Policy Center after the first crawl.
 
 ## Third-party material
 

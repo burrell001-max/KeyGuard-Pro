@@ -2,4 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
 Sitemap: https://keyguard-pro.xyz/sitemap.xml

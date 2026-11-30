@@ -3,5 +3,6 @@
   "htmlLang": "es",
   "dir": "ltr",
   "path": "/es/",
-  "name": "Español"
+  "name": "Español",
+  "languageLabel": "Idioma"
 }

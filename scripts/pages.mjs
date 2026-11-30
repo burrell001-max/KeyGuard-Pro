@@ -13,7 +13,7 @@
 //
 // A partial may use two tokens:
 //   {{attrs}}            the include's attribute, with a leading space ("" when absent)
-//   {{languageSwitcher}} links to this page in every other locale that has it
+//   {{languageMenu}}    the language dropdown, identical on every page
 //
 // Partials are stored with LF endings and rewritten to match each page's own
 // line endings, so composing a page never changes bytes the partial did not
@@ -49,7 +49,7 @@ export async function loadLocales() {
     if (locale.code !== code) {
       throw new Error(`src/locales/${name}: code "${locale.code}" must match the file name`);
     }
-    for (const field of ["htmlLang", "dir", "path", "name"]) {
+    for (const field of ["htmlLang", "dir", "path", "name", "languageLabel"]) {
       if (typeof locale[field] !== "string" || locale[field] === "") {
         throw new Error(`src/locales/${name}: missing "${field}"`);
       }
@@ -159,18 +159,41 @@ function resolvePartial(name, locale, partials, where) {
   return partial;
 }
 
-function languageSwitcher(page, site) {
-  const links = [];
+// Where a language option points when this page has no copy in that locale:
+// the locale's about page, else its first page. Never its home, because the
+// home page is the Vite entry and has no translated copy.
+function landingFor(locale, site) {
+  const pages = site.pages.get(locale.code);
+  if (!pages || pages.size === 0) return null;
+
+  if (pages.has("about.html")) return linkFor(locale, "about.html");
+
+  const [first] = [...pages].sort();
+  return first ? linkFor(locale, first) : null;
+}
+
+// The language dropdown, rendered into the nav of every page so the control is
+// always in the same place. An option points at this page in each locale that
+// has a translation and at that locale's landing page otherwise, so the menu is
+// present and useful on pages that are still English only.
+function languageMenu(page, site) {
+  const options = [];
 
   for (const locale of orderedLocales(site.locales)) {
-    if (locale.code === page.locale.code) continue;
-    if (!site.pages.get(locale.code)?.has(page.pagePath)) continue;
-    links.push(
-      `<a href="${linkFor(locale, page.pagePath)}" hreflang="${locale.htmlLang}" lang="${locale.htmlLang}">${escapeHtml(locale.name)}</a>`
+    const href = site.pages.get(locale.code)?.has(page.pagePath)
+      ? linkFor(locale, page.pagePath)
+      : landingFor(locale, site);
+    if (!href) continue;
+
+    const selected = locale.code === page.locale.code ? " selected" : "";
+    options.push(
+      `<option value="${href}" lang="${escapeHtml(locale.htmlLang)}"${selected}>${escapeHtml(locale.name)}</option>`
     );
   }
 
-  return links.join("");
+  if (options.length < 2) return "";
+
+  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="margin-left:8px;background:#111c33;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:100%;vertical-align:middle">${options.join("")}</select>`;
 }
 
 // Reciprocal <link rel="alternate"> for every locale that has this page.
@@ -203,7 +226,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
     if (block) source = source.replace("</head>", `${block}</head>`);
   }
 
-  const switcher = page ? languageSwitcher(page, site) : "";
+  const menu = page ? languageMenu(page, site) : "";
   const out = [];
 
   for (const [index, line] of source.split(/\r?\n/).entries()) {
@@ -225,7 +248,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
     }
 
     const body = partial
-      .replace(/\{\{languageSwitcher\}\}/g, switcher)
+      .replace(/\{\{languageMenu\}\}/g, menu)
       .replace("{{attrs}}", attrs ? ` ${attrs}` : "")
       .replace(/\r\n/g, "\n")
       .replace(/\n+$/, "")
@@ -236,7 +259,8 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
     out.push(body);
   }
 
-  return out.join(newline);
+  // Pages without a nav include, such as 404.html, can carry the token too.
+  return out.join(newline).replace(/\{\{languageMenu\}\}/g, menu);
 }
 
 // Serves pages/ during `vite dev`, which otherwise only serves public/.

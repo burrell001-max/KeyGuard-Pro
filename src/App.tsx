@@ -379,6 +379,19 @@ const KeyGuardPro: React.FC = () => {
               </button>
             </div>
 
+            {/* Language */}
+            <select
+              aria-label="Language"
+              defaultValue="en"
+              onChange={(event) => {
+                window.location.href = event.target.value === 'es' ? '/es/about.html' : '/';
+              }}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+            >
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+
             {/* Mobile Menu Button */}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 

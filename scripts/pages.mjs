@@ -160,10 +160,10 @@ function resolvePartial(name, locale, partials, where) {
 }
 
 // The language dropdown, rendered into the nav of every page so the control is
-// always in the same place. Every option points at this exact page in its own
-// locale, so switching language never lands on a different page. A locale that
-// has started but has no copy of this page is shown disabled rather than sent
-// somewhere else; a locale with no pages at all is left out until it starts.
+// always in the same place and lists every locale the site registers. Each
+// option points at this exact page in its own locale, so switching language
+// never lands on a different page; a locale that has no copy of this page yet is
+// shown disabled with the reason in its title rather than being sent elsewhere.
 function languageMenu(page, site) {
   const options = [];
 
@@ -174,7 +174,6 @@ function languageMenu(page, site) {
     const lang = `lang="${escapeHtml(locale.htmlLang)}"`;
 
     if (!available) {
-      if (!pages || pages.size === 0) continue;
       // The label stays short so the control never grows wider than the nav
       // can hold at 360px; the reason sits in the option's title instead.
       options.push(
@@ -190,7 +189,7 @@ function languageMenu(page, site) {
 
   if (options.length < 2) return "";
 
-  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#111c33;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:100%;vertical-align:middle">${options.join("")}</select>`;
+  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#111c33;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle">${options.join("")}</select>`;
 }
 
 // Reciprocal <link rel="alternate"> for every locale that has this page.

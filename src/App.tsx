@@ -389,9 +389,18 @@ const KeyGuardPro: React.FC = () => {
               className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
             >
               <option value="/">English</option>
-              {/* No /es/ home page exists yet, so this stays disabled rather than
-                  sending the visitor to an unrelated Spanish page. */}
+              {/* No translated home pages exist yet, so each locale stays disabled
+                  rather than sending the visitor to an unrelated page. */}
+              <option value="/ar/" disabled lang="ar" title="لم تُترجم بعد">العربية</option>
+              <option value="/de/" disabled lang="de" title="noch nicht übersetzt">Deutsch</option>
               <option value="/es/" disabled lang="es" title="aún sin traducir">Español</option>
+              <option value="/fr/" disabled lang="fr" title="pas encore traduit">Français</option>
+              <option value="/it/" disabled lang="it" title="non ancora tradotto">Italiano</option>
+              <option value="/ja/" disabled lang="ja" title="未翻訳">日本語</option>
+              <option value="/ko/" disabled lang="ko" title="아직 번역되지 않음">한국어</option>
+              <option value="/nl/" disabled lang="nl" title="nog niet vertaald">Nederlands</option>
+              <option value="/pt/" disabled lang="pt" title="ainda não traduzido">Português</option>
+              <option value="/zh/" disabled lang="zh" title="尚未翻译">中文</option>
             </select>
 
             {/* Mobile Menu Button */}

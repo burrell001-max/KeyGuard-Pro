@@ -1,10 +1,17 @@
 import React from 'react';
 
-export type Lang = 'en' | 'es';
+export type Lang = 'en' | 'es' | 'de';
 
-/** The built page declares its own language, so the bundle reads it from the document. */
-export const getLang = (): Lang =>
-  typeof document !== 'undefined' && document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'en';
+/**
+ * The built page declares its own language, so the bundle reads it from the
+ * document. Any language without a dictionary here falls back to English
+ * rather than rendering undefined strings.
+ */
+export const getLang = (): Lang => {
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.lang.toLowerCase().split('-')[0];
+  return code in STRINGS ? (code as Lang) : 'en';
+};
 
 export interface Strings {
   tagline: string;
@@ -460,7 +467,172 @@ const es: Strings = {
   crackCenturies: 'Siglos',
 };
 
-export const STRINGS: Record<Lang, Strings> = { en, es };
+const de: Strings = {
+  tagline: 'SICHER • PRIVAT',
+  navGenerator: 'Generator',
+  navChecker: 'Stärke prüfen',
+  navAbout: 'Über uns',
+  navFaq: 'FAQ',
+  navContact: 'Kontakt',
+  navPrivacy: 'Datenschutz',
+  ctaGenerate: 'Passwort erzeugen',
+  mobilePrivacy: 'Datenschutzerklärung',
+  mobileGenerate: 'Sicheres Passwort erzeugen',
+  menuLabel: 'Menü',
+
+  heroBadge: '100 % IM BROWSER • PASSWÖRTER BLEIBEN BEI DIR',
+  heroTitle1: 'Passwörter erzeugen.',
+  heroTitle2: 'Geschützt bleiben.',
+  heroSub:
+    'Passwortgenerator und Passwortanalyse auf professionellem Niveau. Alles läuft lokal in deinem Browser – die Passwörter, die du erzeugst oder prüfst, werden nie an uns gesendet.',
+  heroStart: 'Jetzt erzeugen',
+  heroCheck: 'Passwortstärke prüfen',
+  heroCrypto: 'Nutzt sichere',
+
+  tool1: 'WERKZEUG 01',
+  genTitle: 'Passwortgenerator',
+  genBadge: 'KRYPTOGRAFISCH SICHER',
+  showPassword: 'Passwort anzeigen',
+  hidePassword: 'Passwort verbergen',
+  copy: 'KOPIEREN',
+  copied: '✓ KOPIERT',
+  strengthLabel: 'PASSWORTSTÄRKE',
+  crackTimeLine: (time, bits) => `KNACKZEIT: ${time} • ${bits} BITS ENTROPIE`,
+  lengthLabel: 'PASSWORTLÄNGE',
+  chars: 'ZEICHEN',
+  typesLabel: 'ZEICHENTYPEN',
+  typeUpper: 'Großbuchstaben (A–Z)',
+  typeLower: 'Kleinbuchstaben (a–z)',
+  typeNumbers: 'Zahlen (0–9)',
+  typeSymbols: 'Sonderzeichen (!@#$)',
+  excludeTitle: 'Ähnliche Zeichen ausschließen',
+  excludeDesc: 'Entfernt i, l, 1, L, o, 0 und O, um Verwechslungen zu vermeiden',
+  generateBtn: 'NEUES PASSWORT ERZEUGEN',
+  generateHint: 'Mit Cmd/Strg + G neu erzeugen',
+  recent: 'ZULETZT ERZEUGT',
+
+  tool2: 'WERKZEUG 02',
+  checkTitle: 'Stärkeprüfung',
+  checkSub: 'Sofortige Analyse in Echtzeit. Dein Passwort wird nirgendwohin gesendet.',
+  checkPlaceholder: 'Passwort einfügen oder eingeben …',
+  checkAria: 'Zu analysierendes Passwort',
+  hide: 'VERBERGEN',
+  show: 'ANZEIGEN',
+  estCrack: 'GESCHÄTZTE KNACKZEIT',
+  entropy: 'ENTROPIE',
+  bits: 'Bits',
+  variety: 'ZEICHENVIELFALT',
+  recommendations: 'EMPFEHLUNGEN',
+  emptyState: 'Gib oben ein Passwort ein, um eine ausführliche Auswertung zu sehen',
+
+  guideLabel: 'RATGEBER',
+  guideTitle: 'So holst du das Meiste aus diesen Werkzeugen heraus',
+  guideParas: [
+    'Beginne mit dem Generator oben. Eine Länge von 16 Zeichen mit allen vier Zeichentypen ist für die meisten Konten eine vernünftige Vorgabe; für E-Mail, Banking und alles, womit sich deine anderen Konten zurücksetzen lassen, lohnen 20 Zeichen oder mehr. Wenn du das Passwort selbst tippen musst, statt es von einem Passwortmanager einsetzen zu lassen, nimm lieber den [Passphrasen-Generator](/de/passphrase-generator.html): sechs zufällige Wörter sind leichter zu merken und etwa so stark wie eine zufällige Zeichenkette aus zwölf Zeichen.',
+    'Kopiere das Passwort direkt in einen Passwortmanager und nicht in eine Notiz, ein Dokument oder eine Nachricht an dich selbst. Weil KeyGuard Pro nicht speichert, was es erzeugt, ist die Kopiertaste die einzige Übergabe: Sobald du den Tab schließt, ist das Passwort weg, wenn du es nicht woanders gesichert hast. Leere die Zwischenablage anschließend, wenn andere das Gerät mitbenutzen.',
+    'Die Stärkeprüfung ist für Passwörter gedacht, die du schon hast. Sie zählt die vorhandenen Zeichentypen, schätzt die Entropie aus Länge und Größe des Zeichensatzes und zieht dann Punkte ab für gängige Wörter, wiederholte Zeichen und Folgen wie abc oder 123. Die angezeigte Knackzeit geht von einem schnellen Offline-Angriff mit zehn Milliarden Versuchen pro Sekunde aus – betrachte sie als grobe Orientierung und nicht als Versprechen. Ein langes Passwort aus vorhersehbaren Wörtern kann besser abschneiden, als es verdient; deshalb bietet die Seite zusätzlich die [Datenleck-Prüfung](/de/breach-check.html): Sie zeigt, ob ein bereits verwendetes Passwort in geleakten Daten aufgetaucht ist, ohne das Passwort selbst irgendwohin zu senden.',
+    'Wenn du die Begründung dahinter nachlesen willst, behandeln die [Ratgeber zur Passwortsicherheit](/de/guides.html) [Entropie](/de/guides/password-entropy-explained.html), [Passphrasen](/de/guides/passphrases-vs-random-passwords.html), [Passwortmanager](/de/guides/password-managers-explained.html), [Zwei-Faktor-Authentifizierung](/de/guides/two-factor-authentication-setup.html) und was nach einem [Datenleck zu tun ist](/de/guides/what-to-do-after-a-data-breach.html). Die [FAQ](/de/faq.html) beantworten die kurzen Fragen, etwa ob der Generator wirklich zufällig ist und ob es sicher ist, ein Passwort in die Prüfung einzugeben.',
+    'Eine Grenze sollte klar sein: Keine Stärkebewertung kann dir sagen, ob ein bestimmtes Konto kompromittiert wird. Sie sieht weder die Speicherung der Website noch dein Gerät oder die Menschen um dich herum. Was sie kann: dir helfen, die Schwächen zu vermeiden, die Angreifer zuerst ausprobieren, und ein langes, einzigartiges Passwort mit einem zweiten Faktor zu kombinieren, wo immer ein Dienst ihn anbietet.',
+  ],
+
+  missionLabel: 'UNSERE AUFGABE',
+  aboutTitle: 'Über KeyGuard Pro',
+  aboutParas: [
+    'KeyGuard Pro gibt es, damit starke Passwörter die einfache Wahl sind. Die Werkzeuge sind kostenlos, laufen in deinem Browser und brauchen kein Konto – es gibt also kein Profil, das aufgebaut würde, und keine Anmeldung.',
+    'Entwickelt und gepflegt wird die Seite von Kent Williams, der die Ratgeber schreibt und die E-Mails beantwortet. Die [Seite Über uns](/de/about.html) erklärt, wie die Werkzeuge funktionieren und wie die Inhalte aktuell gehalten werden.',
+    'Jedes erzeugte Passwort und jede Stärkeanalyse findet vollständig in deinem Browser statt. Wir sehen, speichern und übertragen deine Passwörter nie – auch nicht an unsere Server.',
+    'Gemacht für Alltagsnutzer, Journalisten, Entwickler und Fachleute, die höchste Ansprüche an Sicherheit im Browser stellen.',
+  ],
+
+  faqLabel: 'HILFE',
+  faqTitle: 'Häufige Fragen',
+  faq: [
+    {
+      q: 'Wie erstelle ich ein sicheres Passwort?',
+      a: 'Nutze mindestens 14 Zeichen. Kombiniere Groß- und Kleinbuchstaben, Zahlen und Sonderzeichen. Vermeide Wörterbuchwörter, persönliche Angaben und wiederholte Zeichen. Der Generator auf dieser Seite erledigt das automatisch für dich.',
+    },
+    {
+      q: 'Ist KeyGuard Pro wirklich privat?',
+      a: 'Ja. Erzeugung und Analyse der Passwörter laufen in deinem Browser mit JavaScript, und die Passwörter, die du eingibst, werden nie an unsere Server gesendet. Die Seite lädt datenschutzfreundliche aggregierte Statistiken, die nicht sehen können, was du eingibst. Nach dem Laden funktionieren die Werkzeuge auch offline.',
+    },
+    {
+      q: 'Warum sollte ich den Passwortgenerator nutzen?',
+      a: 'Menschen sind schlecht darin, zufällige Passwörter zu erfinden. Unser Werkzeug nutzt kryptografisch sichere Zufallszahlen (window.crypto), um wirklich unvorhersehbare Passwörter zu erzeugen, die Brute-Force-Angriffen standhalten.',
+    },
+    {
+      q: 'Wie genau ist die Stärkeprüfung?',
+      a: 'Sie verwendet branchenübliche Entropieberechnungen und erkennt gängige Muster. Kein Schätzer ist perfekt, aber sie liefert eine verlässliche Orientierung, die modernen Knackmethoden nahekommt.',
+    },
+    {
+      q: 'Kann ich diese Passwörter überall verwenden?',
+      a: 'Ja – aber wir empfehlen dringend einen eigenen Passwortmanager (etwa Bitwarden, 1Password und ähnliche), damit du sie nie merken musst. Nutze für jedes Konto ein eigenes Passwort.',
+    },
+  ],
+
+  privacyTitle: 'Datenschutzerklärung',
+  privacyUpdated: 'ZULETZT AKTUALISIERT • 26. NOVEMBER 2026',
+  privacyParas: [
+    '**Passwörter werden in deinem Browser erzeugt und geprüft.** Sie werden nicht an KeyGuard Pro gesendet und nicht von uns gespeichert. Die kurze Liste der zuletzt erzeugten Passwörter liegt nur im Speicher dieses offenen Tabs und verschwindet beim Neuladen.',
+    'Die einzige Ausnahme auf der Seite ist die [Datenleck-Prüfung](/de/breach-check.html): Sie sendet die ersten fünf Zeichen eines lokal berechneten Hashes an Have I Been Pwned und vergleicht das Ergebnis auf deinem Gerät. Diese Seite erklärt das Verfahren vollständig.',
+  ],
+  privacyAnalyticsTitle: 'Analyse und Werbung',
+  privacyAnalyticsBody:
+    'Die Seite lädt Google Analytics für aggregierte Seitenstatistiken und Google AdSense für Werbung. Google und seine Partner können Cookies verwenden, um Anzeigen auf Grundlage deiner früheren Besuche dieser oder anderer Websites auszuspielen. Diese Dienste erhalten nicht, was du in die Werkzeuge eingibst.',
+  privacyOptOut:
+    'Du kannst personalisierte Werbung in den [Google-Anzeigeneinstellungen](https://adssettings.google.com) deaktivieren. Die vollständige [Datenschutzerklärung](/de/privacy-policy.html) und die [Cookie-Richtlinie](/de/cookies.html) behandeln Einwilligung, Cookies und Löschanträge.',
+  privacyFooterDate: 'Zuletzt aktualisiert: 26. November 2026.',
+  close: 'Schließen',
+
+  supportLabel: 'SUPPORT',
+  contactTitle: 'Kontakt',
+  contactSub: 'KeyGuard Pro wird von Kent Williams betrieben – E-Mail ist der schnellste Weg zu ihm.',
+  contactLead: 'Fragen, Fehlerberichte, Korrekturen sowie Datenschutz- oder Werbeanliegen:',
+  contactReply:
+    'Wir antworten in der Regel innerhalb von zwei Werktagen. Sende nie ein echtes Passwort: Wir brauchen keines, um zu helfen, und wir können keines wiederherstellen, weil die Seite es nicht speichert.',
+  contactNoForm:
+    'Diese Seite hat kein Kontaktformular, es wird hier also nichts von dem gesammelt, was du schreibst. Die [Datenschutzerklärung](/de/privacy-policy.html) erklärt, wie Daten behandelt werden.',
+
+  footerBlurb: 'Kostenlose, private Passwortwerkzeuge im Browser. Gebaut, um dich zu schützen.',
+  footerAbout: 'Über uns',
+  footerFaq: 'FAQ',
+  footerContact: 'Kontakt',
+  footerPrivacy: 'Datenschutz',
+  footerCookie: 'Cookie-Richtlinie',
+  footerTerms: 'AGB',
+  footerSummary: 'Datenschutz-Überblick',
+  copyright: 'Alle Rechte vorbehalten.',
+  footerBestPractice:
+    '**Best Practices für Sicherheit:** Nutze einen Passwortmanager. Verwende Passwörter nicht mehrfach. Aktiviere Zwei-Faktor-Authentifizierung, wo immer es möglich ist. Ein starkes, einzigartiges Passwort ist deine erste Verteidigung gegen die Übernahme von Konten.',
+
+  strengthNoPassword: 'Kein Passwort',
+  strengthExcellent: 'Ausgezeichnet',
+  strengthStrong: 'Stark',
+  strengthGood: 'Gut',
+  strengthFair: 'Mittel',
+  strengthVeryWeak: 'Sehr schwach',
+
+  enterPassword: 'Gib ein Passwort zur Analyse ein',
+  fbLength: 'Nutze mindestens 12 Zeichen für mehr Sicherheit',
+  fbUpper: 'Großbuchstaben hinzufügen',
+  fbLower: 'Kleinbuchstaben hinzufügen',
+  fbNumber: 'Zahlen einbeziehen',
+  fbSymbol: 'Sonderzeichen für mehr Entropie hinzufügen',
+  fbRepeated: 'Wiederholte Zeichen wie „aaa“ vermeiden',
+  fbSequential: 'Folgen wie abc oder 123 vermeiden',
+  fbDictionary: 'Gängige Wörterbuchwörter vermeiden',
+  fbExcellent: 'Ausgezeichnetes Passwort! Denk über einen Passwortmanager nach',
+  fbStrong: 'Starkes Passwort – gut gemacht!',
+
+  crackInstant: 'Sofort',
+  crackMinute: '< 1 Minute',
+  crackMinutes: (n) => `${n} Minuten`,
+  crackHours: (n) => `${n} Stunden`,
+  crackDays: (n) => `${n} Tage`,
+  crackYears: (n) => `${n} Jahre`,
+  crackCenturies: 'Jahrhunderte',
+};
+
+export const STRINGS: Record<Lang, Strings> = { en, es, de };
 
 /** Turns "text with [a link](/path)" into React nodes, so links survive translation. */
 export function rich(text: string): React.ReactNode[] {

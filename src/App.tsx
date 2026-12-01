@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { STRINGS, getLang, rich, type Strings } from './i18n';
+import { SITE_LOCALES, homeLocales } from './site-locales';
 
 // Types
 interface PasswordOptions {
@@ -325,7 +326,11 @@ const KeyGuardPro: React.FC = () => {
 
   // Navigation items
   // Static pages that exist in both languages keep the visitor in their language.
-  const pageHref = (href: string) => (lang === 'es' ? `/es${href}` : href);
+  // Beginning of the current locale, without the trailing slash: "" for
+  // English, "/es" or "/de" for a translated home.
+  const currentLocale = SITE_LOCALES.find((locale) => locale.code === lang) ?? SITE_LOCALES[0];
+  const localeBase = currentLocale.path === '/' ? '' : currentLocale.path.replace(/\/$/, '');
+  const pageHref = (href: string) => `${localeBase}${href}`;
 
   const navItems = [
     { label: t.navGenerator, id: 'generator' },
@@ -390,12 +395,18 @@ const KeyGuardPro: React.FC = () => {
                 control always has two real destinations: this home and its partner. */}
             <select
               aria-label={t.menuLabel}
-              value={lang === 'es' ? '/es/' : '/'}
-              onChange={(e) => { window.location.href = e.target.value; }}
+              value={currentLocale.code}
+              onChange={(e) => {
+                const next = homeLocales().find((locale) => locale.code === e.target.value);
+                if (next) window.location.href = `${next.path}?lang=${next.code}`;
+              }}
               className="lang-select shrink-0 bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer"
             >
-              <option value="/" lang="en">English</option>
-              <option value="/es/" lang="es">Español</option>
+              {homeLocales().map((locale) => (
+                <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
+                  {locale.name}
+                </option>
+              ))}
             </select>
 
             {/* Mobile Menu Button */}

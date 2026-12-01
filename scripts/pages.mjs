@@ -189,7 +189,7 @@ function languageMenu(page, site) {
     const lang = `lang="${escapeHtml(locale.htmlLang)}"`;
 
     options.push(
-      `<option value="${linkFor(locale, target)}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`
+      `<option value="${linkFor(locale, target)}?lang=${locale.code}" ${lang}${current ? " selected" : ""}>${escapeHtml(locale.name)}</option>`
     );
   }
 
@@ -218,13 +218,35 @@ function alternates(page, site, newline) {
   return `${lines.join(newline)}${newline}`;
 }
 
+// ?lang=<code> on any page sends the visitor to the version of it that language
+// has, using the same destination the switcher would pick, so a shared link
+// never lands on a translation that does not exist yet. The current language
+// keeps the parameter rather than redirecting, so a switch always leaves the
+// chosen code in the address bar.
+function languageEntry(page, site, newline) {
+  const map = {};
+  for (const locale of orderedLocales(site.locales)) {
+    const target = languageTarget(locale, page.pagePath, site);
+    if (target) map[locale.code] = linkFor(locale, target);
+  }
+
+  if (Object.keys(map).length < 2) return "";
+
+  const script =
+    `<script>(function(){try{var m=/[?&]lang=([a-z]{2}(?:-[a-z]{2})?)/i.exec(location.search);if(!m)return;` +
+    `var code=m[1].toLowerCase(),map=${JSON.stringify(map)},mine=${JSON.stringify(page.locale.code)};` +
+    `if(!map[code]||code===mine)return;location.replace(map[code]+"?lang="+code);}catch(e){}})();</script>`;
+
+  return `${script}${newline}`;
+}
+
 export function compose(html, partials, file = "(page)", site = { locales: new Map(), pages: new Map() }) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
   const page = site.locales.size > 0 ? pageFor(file, site.locales) : null;
 
   let source = html;
   if (page) {
-    const block = alternates(page, site, newline);
+    const block = `${alternates(page, site, newline)}${languageEntry(page, site, newline)}`;
     if (block) source = source.replace("</head>", `${block}</head>`);
   }
 

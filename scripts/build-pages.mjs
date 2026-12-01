@@ -66,8 +66,9 @@ const homes = [
           <a href="/es/terms.html">Términos</a>
         </nav>
         <select aria-label="Idioma" onchange="location.href=this.value" style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;">
-          <option value="/" lang="en">English</option>
-          <option value="/es/" lang="es" selected>Español</option>
+          <option value="/?lang=en" lang="en">English</option>
+          <option value="/es/?lang=es" lang="es" selected>Español</option>
+          <option value="/de/?lang=de" lang="de">Deutsch</option>
         </select>
         <header>
           <h1>KeyGuard Pro: generador de contraseñas aleatorias y comprobador de fortaleza</h1>
@@ -179,13 +180,151 @@ const homes = [
       </main>
     </div>`,
   },
+  {
+    dir: "de",
+    lang: "de",
+    htmlDir: "ltr",
+    title: "Starker Passwortgenerator, kostenlos | KeyGuard Pro",
+    description:
+      "Kostenloser Zufallsgenerator für Passwörter mit Stärkeprüfung: Erstelle starke Passwörter und miss ihre Entropie live im Browser, ohne Speichern.",
+    social:
+      "Starke Passwörter und Passphrasen sofort erzeugen und ihre Stärke live prüfen. Alles läuft im Browser, nichts wird gespeichert.",
+    structured:
+      "Kostenloser Zufallsgenerator für Passwörter mit Echtzeit-Stärkeprüfung, der starke, sichere Passwörter vollständig in deinem Browser erstellt.",
+    fallback: `    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#0f172a;">
+        <nav aria-label="Hauptnavigation" style="display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;margin-bottom:16px;">
+          <a href="/de/">Generator</a>
+          <a href="/de/breach-check.html">Leck-Prüfung</a>
+          <a href="/de/guides.html">Ratgeber</a>
+          <a href="/de/faq.html">Häufige Fragen</a>
+          <a href="/de/about.html">Über uns</a>
+          <a href="/de/contact.html">Kontakt</a>
+          <a href="/de/privacy-policy.html">Datenschutz</a>
+          <a href="/de/terms.html">AGB</a>
+        </nav>
+        <select aria-label="Sprache" onchange="location.href=this.value" style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;">
+          <option value="/?lang=en" lang="en">English</option>
+          <option value="/es/?lang=es" lang="es">Español</option>
+          <option value="/de/?lang=de" lang="de" selected>Deutsch</option>
+        </select>
+        <header>
+          <h1>KeyGuard Pro: Zufallsgenerator für Passwörter und Stärkeprüfung</h1>
+          <p>Erzeuge starke Passwörter in deinem Browser und prüfe in Echtzeit die Entropie derer, die du schon nutzt. Alles läuft auf deinem Gerät: Weder erzeugte noch geprüfte Passwörter werden an einen Server gesendet.</p>
+        </header>
+
+        <section>
+          <h2>Was du mit diesem kostenlosen Passwortgenerator machen kannst</h2>
+          <p>Das sind die vier Dinge, für die die Seite da ist – und keines davon sendet etwas von deinem Gerät weg.</p>
+          <ul>
+            <li><strong>Erzeuge starke, zufällige Passwörter</strong> in der Länge, die du wählst, mit Großbuchstaben, Kleinbuchstaben, Zahlen und Symbolen.</li>
+            <li><strong>Prüfe die Stärke in Echtzeit</strong> mit der eingebauten Prüfung und sieh eine Entropieschätzung, während du tippst.</li>
+            <li><strong>Bleib privat.</strong> Die gesamte Verarbeitung findet auf deinem Gerät mit dem kryptografischen Zufallsgenerator des Browsers statt.</li>
+            <li><strong>Nutze alles kostenlos</strong>, ohne Konto und ohne Registrierung.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Wie du ein starkes Passwort erstellst</h2>
+          <p>Die Stärke eines Passworts hängt vor allem von seiner Länge und davon ab, wie unvorhersehbar es ist. Längere Passwörter sind exponentiell schwerer zu erraten, und zufällig erzeugte vermeiden die Muster, nach denen Angreifer suchen.</p>
+          <ul>
+            <li>Nutze mindestens 14 bis 16 Zeichen für wichtige Konten.</li>
+            <li>Kombiniere Großbuchstaben, Kleinbuchstaben, Zahlen und Symbole.</li>
+            <li>Meide Namen, Geburtsdaten, Tastaturmuster und gängige Wörter.</li>
+            <li>Verwende für jedes Konto ein anderes Passwort.</li>
+            <li>Bewahre Passwörter in einem vertrauenswürdigen Passwortmanager auf, statt sie wiederzuverwenden.</li>
+            <li>Aktiviere die Zwei-Faktor-Authentifizierung, wo sie angeboten wird.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Häufige Fragen</h2>
+
+          <h3>Ist KeyGuard Pro sicher?</h3>
+          <p>Ja. Passwörter werden vollständig in deinem Browser erzeugt und bewertet. KeyGuard Pro überträgt und speichert nichts von dem, was du eingibst oder erzeugst. Die einzige Ausnahme ist die optionale Seite zur <a href="/de/breach-check.html">Leck-Prüfung</a>: Sie sendet nur die ersten fünf Zeichen eines Einweg-Hashes an den Dienst Have I Been Pwned und vergleicht das Ergebnis auf deinem Gerät.</p>
+
+          <h3>Ist dieser Passwortgenerator wirklich zufällig?</h3>
+          <p>Ja. KeyGuard Pro nutzt den kryptografischen Zufallsgenerator des Browsers (window.crypto.getRandomValues), dieselbe Quelle, die Browser für ihre Sicherheitsfunktionen verwenden, statt eines vorhersehbaren Aufrufs von Math.random().</p>
+
+          <h3>Was ist die Entropie eines Passworts?</h3>
+          <p>Die Entropie misst, wie unvorhersehbar ein Passwort ist, ausgedrückt in Bit. Je mehr Bit Entropie es hat, desto mehr Versuche braucht ein Angreifer, um es zu knacken.</p>
+
+          <h3>Wie lang sollte mein Passwort sein?</h3>
+          <p>Für die meisten Konten sind 14 zufällige Zeichen oder mehr eine gute Grundlage. Nutze noch längere Passwörter für E-Mail, Banking und das Master-Passwort deines Passwortmanagers.</p>
+        </section>
+
+        <section>
+          <h2>Wie die Stärke eines Passworts gemessen wird</h2>
+          <p>KeyGuard Pro schätzt die Stärke als Entropie in Bit. Bei einem Passwort aus zufällig gewählten Zeichen ist die Entropie die Länge mal dem Logarithmus zur Basis 2 der Größe des Zeichenvorrats. Jedes zusätzliche Bit verdoppelt die Zahl der Versuche, die ein Angreifer braucht. Die Tabelle zeigt, wie schnell Länge und Vielfalt zusammenkommen.</p>
+          <table style="border-collapse:collapse;width:100%;font-size:.95rem;">
+            <thead>
+              <tr><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Passwort</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Entropie</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Mittlere Zeit bis zum Erraten</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:6px;">8-stellige PIN</td><td style="padding:6px;">26,6 Bit</td><td style="padding:6px;">Weniger als eine Sekunde</td></tr>
+              <tr><td style="padding:6px;">4 zufällige Wörter aus dem Wörterbuch</td><td style="padding:6px;">51,7 Bit</td><td style="padding:6px;">Etwa 2 Tage</td></tr>
+              <tr><td style="padding:6px;">12 zufällige Kleinbuchstaben</td><td style="padding:6px;">56,4 Bit</td><td style="padding:6px;">Etwa 55 Tage</td></tr>
+              <tr><td style="padding:6px;">12 zufällige Buchstaben und Ziffern</td><td style="padding:6px;">71,5 Bit</td><td style="padding:6px;">Etwa 5.000 Jahre</td></tr>
+              <tr><td style="padding:6px;">6 zufällige Wörter aus dem Wörterbuch</td><td style="padding:6px;">77,5 Bit</td><td style="padding:6px;">Etwa 350.000 Jahre</td></tr>
+              <tr><td style="padding:6px;">16 zufällige Zeichen aller Art</td><td style="padding:6px;">104,9 Bit</td><td style="padding:6px;">Zehntausende Billionen Jahre</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.9rem;">
+            Die Zeiten sind eine Veranschaulichung, keine Vorhersage. Sie setzen einen Angreifer voraus, der eine gestohlene Passwortdatenbank mit schnellem Hashing erbeutet hat und 10 Milliarden Versuche pro Sekunde schafft, und nehmen die Hälfte aller möglichen Kombinationen als Mittelwert. Gut gebaute Seiten nutzen langsames Hashing, was echte Angriffe viel langsamer macht, und von Menschen gewählte Passwörter sind deutlich schwächer als zufällige gleicher Länge.
+          </p>
+        </section>
+
+        <section>
+          <h2>Zufällige Passwörter oder Passphrasen</h2>
+          <p>Eine zufällige Zeichenkette wie <em>vK9#mQ2!xT7p</em> packt viel Entropie in wenige Zeichen, ist aber schwer zu tippen und zu merken. Eine Passphrase aus mehreren zufällig gewählten Wörtern ist länger, aber leichter zu behalten. Sechs zufällig aus einer Liste mit 7.776 Wörtern gewählte Wörter erreichen etwa 77 Bit und damit ungefähr ein Passwort aus 12 zufälligen Buchstaben und Ziffern.</p>
+          <p>Entscheidend ist, dass die Wahl zufällig ist. Eine selbst erfundene Phrase, eine Liedzeile oder ein Zitat folgen Mustern, die Angreifer zuerst probieren, und sind viel schwächer, als ihre Länge vermuten lässt.</p>
+        </section>
+
+        <section>
+          <h2>Wie Angreifer Passwörter erraten</h2>
+          <ul>
+            <li><strong>Credential Stuffing:</strong> Ein auf einer Seite geleaktes Passwort wird auf vielen Seiten probiert. Deshalb braucht jedes Konto sein eigenes Passwort.</li>
+            <li><strong>Wörterbuch- und Regelangriffe:</strong> Gängige Wörter mit vorhersehbaren Änderungen wie „P@ssw0rd“ oder einem „1!“ am Ende werden durchprobiert.</li>
+            <li><strong>Brute Force:</strong> Alle Kombinationen werden getestet. Nur lange, zufällige Passwörter halten das aus.</li>
+            <li><strong>Phishing:</strong> Du wirst dazu gebracht, ein Passwort auf einer gefälschten Seite einzugeben. Kein Passwort verhindert das, aber Zwei-Faktor-Authentifizierung und Passkeys helfen.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Was KeyGuard Pro nicht tut</h2>
+          <p>KeyGuard Pro speichert, synchronisiert und merkt sich deine Passwörter nicht, du musst jedes erzeugte Passwort also selbst sichern, am besten in einem Passwortmanager. Die Stärkebewertung ist eine Schätzung auf Basis von Länge und Zeichenvielfalt; sie kann nicht wissen, ob ein selbst gewähltes Passwort in einem Datenleck aufgetaucht ist. Bietet eine Seite Passkeys an, sind die meist sicherer als jedes Passwort.</p>
+        </section>
+
+        <section>
+          <h2>Wo du weiterlesen kannst</h2>
+          <p>Die <a href="/de/guides.html">Ratgeber zur Passwortsicherheit</a> erklären Entropie, Passphrasen, Passwortmanager, Zwei-Faktor-Authentifizierung und was nach einem Datenleck zu tun ist. Probiere den <a href="/de/passphrase-generator.html">Passphrasen-Generator</a>, wenn du ein Passwort brauchst, das du dir merken musst, oder die <a href="/de/breach-check.html">Leck-Prüfung</a> für eines, das du schon nutzt.</p>
+        </section>
+
+        <noscript>
+          <p><strong>KeyGuard Pro braucht JavaScript</strong>, um Passwörter zu erzeugen und ihre Stärke zu prüfen. Aktiviere es in deinem Browser und lade die Seite neu.</p>
+        </noscript>
+        <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:.9rem;">
+          <a href="/de/passphrase-generator.html">Passphrasen-Generator</a> &middot;
+          <a href="/de/breach-check.html">Leck-Prüfung</a> &middot;
+          <a href="/de/guides.html">Ratgeber</a> &middot;
+          <a href="/de/faq.html">Häufige Fragen</a> &middot;
+          <a href="/de/about.html">Über uns</a> &middot;
+          <a href="/de/contact.html">Kontakt</a> &middot;
+          <a href="/de/privacy-policy.html">Datenschutz</a> &middot;
+          <a href="/de/cookies.html">Cookies</a> &middot;
+          <a href="/de/terms.html">AGB</a>
+          <div style="margin-top:8px;">&copy; 2026 KeyGuard Pro &middot; Erstellt von Kent Williams</div>
+        </footer>
+      </main>
+    </div>`,
+  },
 ];
 
 const englishHome = await readFile(path.join(outDir, "index.html"), "utf8");
 
 for (const home of homes) {
   const swaps = [
-    ['<html lang="en">', `<html lang="${home.lang}">`],
+    ['<html lang="en">', `<html lang="${home.lang}"${home.htmlDir ? ` dir="${home.htmlDir}"` : ""}>`],
     ["<title>Free Strong Password Generator &amp; Checker | KeyGuard Pro</title>", `<title>${home.title}</title>`],
     ['<meta property="og:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta property="og:title" content="${home.title}" />`],
     ['<meta name="twitter:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta name="twitter:title" content="${home.title}" />`],

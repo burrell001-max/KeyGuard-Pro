@@ -450,6 +450,139 @@ const homes = [
       </main>
     </div>`,
   },
+  {
+    dir: "fr",
+    lang: "fr",
+    title: "Générateur de mot de passe fort, gratuit | KeyGuard Pro",
+    description:
+      "Générateur de mots de passe aléatoires et analyseur de force gratuits : créez des mots de passe solides et mesurez leur entropie dans votre navigateur.",
+    social:
+      "Générez des mots de passe et des phrases secrètes solides et vérifiez leur force en direct. Tout se passe dans votre navigateur, rien n'est enregistré.",
+    structured:
+      "Générateur de mots de passe aléatoires et analyseur de force en temps réel qui crée des mots de passe solides et sûrs entièrement dans votre navigateur.",
+    fallback: `    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#0f172a;">
+        <nav aria-label="Navigation principale" style="display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;margin-bottom:16px;">
+          <a href="/fr/">Générateur</a>
+          <a href="/fr/breach-check.html">Vérification de fuite</a>
+          <a href="/fr/guides.html">Guides</a>
+          <a href="/fr/faq.html">Questions fréquentes</a>
+          <a href="/fr/about.html">À propos</a>
+          <a href="/fr/contact.html">Contact</a>
+          <a href="/fr/privacy-policy.html">Confidentialité</a>
+          <a href="/fr/terms.html">Conditions</a>
+        </nav>
+        <select aria-label="Langue" onchange="location.href=this.value" style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;"></select>
+        <header>
+          <h1>KeyGuard Pro : générateur de mots de passe aléatoires et analyseur de force</h1>
+          <p>Générez des mots de passe solides dans votre navigateur et vérifiez en temps réel l'entropie de ceux que vous utilisez déjà. Tout s'exécute sur votre appareil : ni les mots de passe générés ni ceux que vous vérifiez ne sont envoyés à un serveur.</p>
+        </header>
+
+        <section>
+          <h2>Ce que vous pouvez faire avec ce générateur gratuit</h2>
+          <p>Voici les quatre choses à quoi sert cette page, et aucune d'elles n'envoie quoi que ce soit hors de votre appareil.</p>
+          <ul>
+            <li><strong>Générez des mots de passe solides et aléatoires</strong> avec la longueur que vous choisissez, majuscules, minuscules, chiffres et symboles.</li>
+            <li><strong>Vérifiez la force en temps réel</strong> avec l'analyseur intégré et voyez une estimation de l'entropie pendant que vous tapez.</li>
+            <li><strong>Restez privé.</strong> Tout le traitement a lieu sur votre appareil avec le générateur de nombres aléatoires cryptographiques du navigateur.</li>
+            <li><strong>Utilisez tout gratuitement</strong>, sans compte ni inscription.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Comment créer un mot de passe solide</h2>
+          <p>La force d'un mot de passe dépend surtout de sa longueur et de son imprévisibilité. Les mots de passe plus longs sont exponentiellement plus difficiles à deviner, et ceux générés au hasard évitent les schémas que recherchent les attaquants.</p>
+          <ul>
+            <li>Utilisez au moins 14 à 16 caractères pour les comptes importants.</li>
+            <li>Combinez majuscules, minuscules, chiffres et symboles.</li>
+            <li>Évitez les noms, les dates de naissance, les suites de touches et les mots courants.</li>
+            <li>Utilisez un mot de passe différent pour chaque compte.</li>
+            <li>Conservez les mots de passe dans un gestionnaire de confiance plutôt que de les réutiliser.</li>
+            <li>Activez la double authentification partout où elle est proposée.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Questions fréquentes</h2>
+
+          <h3>KeyGuard Pro est-il sûr ?</h3>
+          <p>Oui. Les mots de passe sont générés et analysés entièrement dans votre navigateur. KeyGuard Pro ne transmet et ne conserve rien de ce que vous saisissez ou générez. La seule exception est la page facultative de <a href="/fr/breach-check.html">vérification de fuite</a> : elle envoie seulement les cinq premiers caractères d'une empreinte à sens unique au service Have I Been Pwned et compare le résultat sur votre appareil.</p>
+
+          <h3>Ce générateur est-il vraiment aléatoire ?</h3>
+          <p>Oui. KeyGuard Pro utilise le générateur de nombres aléatoires cryptographiques du navigateur (window.crypto.getRandomValues), la même source que les navigateurs emploient pour leurs fonctions de sécurité, au lieu d'un appel prévisible à Math.random().</p>
+
+          <h3>Qu'est-ce que l'entropie d'un mot de passe ?</h3>
+          <p>L'entropie mesure l'imprévisibilité d'un mot de passe, exprimée en bits. Plus un mot de passe a de bits d'entropie, plus un attaquant a besoin d'essais pour le casser.</p>
+
+          <h3>Quelle longueur doit avoir mon mot de passe ?</h3>
+          <p>Pour la plupart des comptes, 14 caractères aléatoires ou plus constituent une bonne base. Utilisez des mots de passe encore plus longs pour le courriel, la banque et le mot de passe principal du gestionnaire de mots de passe.</p>
+        </section>
+
+        <section>
+          <h2>Comment la force d'un mot de passe est mesurée</h2>
+          <p>KeyGuard Pro estime la force sous forme d'entropie, en bits. Pour un mot de passe composé de caractères choisis au hasard, l'entropie est la longueur multipliée par le logarithme en base 2 de la taille de l'ensemble de caractères. Chaque bit supplémentaire double le nombre d'essais nécessaires à un attaquant. Le tableau montre à quelle vitesse la longueur et la variété s'accumulent.</p>
+          <table style="border-collapse:collapse;width:100%;font-size:.95rem;">
+            <thead>
+              <tr><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Mot de passe</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Entropie</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Temps moyen pour le deviner</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:6px;">Code PIN de 8 chiffres</td><td style="padding:6px;">26,6 bits</td><td style="padding:6px;">Moins d'une seconde</td></tr>
+              <tr><td style="padding:6px;">4 mots de dictionnaire aléatoires</td><td style="padding:6px;">51,7 bits</td><td style="padding:6px;">Environ 2 jours</td></tr>
+              <tr><td style="padding:6px;">12 minuscules aléatoires</td><td style="padding:6px;">56,4 bits</td><td style="padding:6px;">Environ 55 jours</td></tr>
+              <tr><td style="padding:6px;">12 lettres et chiffres aléatoires</td><td style="padding:6px;">71,5 bits</td><td style="padding:6px;">Environ 5 000 ans</td></tr>
+              <tr><td style="padding:6px;">6 mots de dictionnaire aléatoires</td><td style="padding:6px;">77,5 bits</td><td style="padding:6px;">Environ 350 000 ans</td></tr>
+              <tr><td style="padding:6px;">16 caractères aléatoires, tous types</td><td style="padding:6px;">104,9 bits</td><td style="padding:6px;">Des dizaines de milliers de milliards d'années</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.9rem;">
+            Les durées sont une illustration, pas une prévision. Elles supposent un attaquant qui a dérobé une base de mots de passe hachés rapidement et peut tester dix milliards d'essais par seconde, et prennent la moitié des combinaisons possibles comme moyenne. Les sites bien conçus utilisent un hachage lent, ce qui rend les attaques réelles bien plus lentes, et les mots de passe choisis par des humains sont nettement plus faibles que des mots de passe aléatoires de même longueur.
+          </p>
+        </section>
+
+        <section>
+          <h2>Mots de passe aléatoires ou phrases secrètes</h2>
+          <p>Une chaîne aléatoire comme <em>vK9#mQ2!xT7p</em> concentre beaucoup d'entropie dans peu de caractères, mais elle est difficile à taper et à retenir. Une phrase secrète faite de plusieurs mots choisis au hasard est plus longue mais plus facile à mémoriser. Six mots tirés au hasard d'une liste de 7 776 atteignent environ 77 bits, comparables à un mot de passe de 12 caractères aléatoires mêlant lettres et chiffres.</p>
+          <p>L'essentiel est que le choix soit aléatoire. Une phrase inventée par vous, les paroles d'une chanson ou une citation suivent des schémas que les attaquants essaient d'abord, et sont bien plus faibles que leur longueur ne le suggère.</p>
+        </section>
+
+        <section>
+          <h2>Comment les attaquants devinent les mots de passe</h2>
+          <ul>
+            <li><strong>Bourrage d'identifiants :</strong> essayer sur de nombreux sites un mot de passe divulgué sur un seul. C'est pourquoi chaque compte a besoin de son propre mot de passe.</li>
+            <li><strong>Attaques par dictionnaire et par règles :</strong> essayer des mots courants avec des modifications prévisibles comme « P@ssw0rd » ou un « 1! » à la fin.</li>
+            <li><strong>Force brute :</strong> essayer toutes les combinaisons. Seuls les mots de passe longs et aléatoires y résistent.</li>
+            <li><strong>Hameçonnage :</strong> vous amener à taper un mot de passe sur une fausse page. Aucun mot de passe ne l'empêche, mais la double authentification et les clés d'accès aident.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Ce que KeyGuard Pro ne fait pas</h2>
+          <p>KeyGuard Pro ne conserve, ne synchronise et ne mémorise pas vos mots de passe : vous devez donc conserver vous-même chaque mot de passe généré, de préférence dans un gestionnaire de mots de passe. La note de force est une estimation fondée sur la longueur et la variété des caractères ; elle ne peut pas savoir si un mot de passe que vous avez choisi est apparu dans une fuite de données. Si un site propose des clés d'accès, elles sont généralement plus sûres que n'importe quel mot de passe.</p>
+        </section>
+
+        <section>
+          <h2>Où en lire davantage</h2>
+          <p>Les <a href="/fr/guides.html">guides de sécurité des mots de passe</a> expliquent l'entropie, les phrases secrètes, les gestionnaires de mots de passe, la double authentification et ce qu'il faut faire après une fuite de données. Essayez le <a href="/fr/passphrase-generator.html">générateur de phrases secrètes</a> si vous avez besoin d'un mot de passe que vous devez retenir, ou la <a href="/fr/breach-check.html">vérification de fuite</a> pour un mot de passe que vous utilisez déjà.</p>
+        </section>
+
+        <noscript>
+          <p><strong>KeyGuard Pro a besoin de JavaScript</strong> pour générer des mots de passe et vérifier leur force. Activez-le dans votre navigateur et rechargez la page.</p>
+        </noscript>
+        <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:.9rem;">
+          <a href="/fr/passphrase-generator.html">Générateur de phrases secrètes</a> &middot;
+          <a href="/fr/breach-check.html">Vérification de fuite</a> &middot;
+          <a href="/fr/guides.html">Guides</a> &middot;
+          <a href="/fr/faq.html">Questions fréquentes</a> &middot;
+          <a href="/fr/about.html">À propos</a> &middot;
+          <a href="/fr/contact.html">Contact</a> &middot;
+          <a href="/fr/privacy-policy.html">Confidentialité</a> &middot;
+          <a href="/fr/cookies.html">Cookies</a> &middot;
+          <a href="/fr/terms.html">Conditions</a>
+          <div style="margin-top:8px;">&copy; 2026 KeyGuard Pro &middot; Créé par Kent Williams</div>
+        </footer>
+      </main>
+    </div>`,
+  },
 ];
 
 const englishHome = await readFile(path.join(outDir, "index.html"), "utf8");

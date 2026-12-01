@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type Lang = 'en' | 'es' | 'de' | 'nl';
+export type Lang = 'en' | 'es' | 'de' | 'nl' | 'fr';
 
 /**
  * The built page declares its own language, so the bundle reads it from the
@@ -797,7 +797,172 @@ const nl: Strings = {
   crackCenturies: 'Eeuwen',
 };
 
-export const STRINGS: Record<Lang, Strings> = { en, es, de, nl };
+const fr: Strings = {
+  tagline: 'SÉCURISÉ • PRIVÉ',
+  navGenerator: 'Générateur',
+  navChecker: 'Analyseur de force',
+  navAbout: 'À propos',
+  navFaq: 'FAQ',
+  navContact: 'Contact',
+  navPrivacy: 'Confidentialité',
+  ctaGenerate: 'Générer un mot de passe',
+  mobilePrivacy: 'Politique de confidentialité',
+  mobileGenerate: 'Générer un mot de passe sécurisé',
+  menuLabel: 'Menu',
+
+  heroBadge: '100 % DANS VOTRE NAVIGATEUR • LES MOTS DE PASSE RESTENT CHEZ VOUS',
+  heroTitle1: 'Générez des mots de passe.',
+  heroTitle2: 'Restez protégé.',
+  heroSub:
+    'Générateur et analyseur de mots de passe de qualité professionnelle. Tout s’exécute localement dans votre navigateur — les mots de passe que vous générez ou vérifiez ne nous sont jamais envoyés.',
+  heroStart: 'Commencer à générer',
+  heroCheck: 'Vérifier la force d’un mot de passe',
+  heroCrypto: 'Utilise',
+
+  tool1: 'OUTIL 01',
+  genTitle: 'Générateur de mots de passe',
+  genBadge: 'CRYPTO SÉCURISÉ',
+  showPassword: 'Afficher le mot de passe',
+  hidePassword: 'Masquer le mot de passe',
+  copy: 'COPIER',
+  copied: '✓ COPIÉ',
+  strengthLabel: 'FORCE DU MOT DE PASSE',
+  crackTimeLine: (time, bits) => `TEMPS DE CASSAGE : ${time} • ${bits} BITS D’ENTROPIE`,
+  lengthLabel: 'LONGUEUR DU MOT DE PASSE',
+  chars: 'CARACTÈRES',
+  typesLabel: 'TYPES DE CARACTÈRES',
+  typeUpper: 'Majuscules (A–Z)',
+  typeLower: 'Minuscules (a–z)',
+  typeNumbers: 'Chiffres (0–9)',
+  typeSymbols: 'Symboles (!@#$)',
+  excludeTitle: 'Exclure les caractères similaires',
+  excludeDesc: 'Supprime i, l, 1, L, o, 0 et O pour éviter les confusions',
+  generateBtn: 'GÉNÉRER UN NOUVEAU MOT DE PASSE',
+  generateHint: 'Appuyez sur Cmd/Ctrl + G pour régénérer',
+  recent: 'GÉNÉRÉS RÉCEMMENT',
+
+  tool2: 'OUTIL 02',
+  checkTitle: 'Analyseur de force',
+  checkSub: 'Analyse instantanée en temps réel. Votre mot de passe n’est jamais envoyé nulle part.',
+  checkPlaceholder: 'Collez ou tapez un mot de passe à analyser...',
+  checkAria: 'Mot de passe à analyser',
+  hide: 'MASQUER',
+  show: 'AFFICHER',
+  estCrack: 'TEMPS DE CASSAGE ESTIMÉ',
+  entropy: 'ENTROPIE',
+  bits: 'bits',
+  variety: 'VARIÉTÉ DE CARACTÈRES',
+  recommendations: 'RECOMMANDATIONS',
+  emptyState: 'Saisissez un mot de passe ci-dessus pour voir une analyse détaillée',
+
+  guideLabel: 'GUIDE',
+  guideTitle: 'Comment tirer le meilleur parti de ces outils',
+  guideParas: [
+    'Commencez par le générateur ci-dessus. Une longueur de 16 caractères avec les quatre types sélectionnés est un choix raisonnable pour la plupart des comptes, et 20 ou plus valent la longueur supplémentaire pour le courriel, la banque et tout ce qui peut réinitialiser vos autres comptes. Si vous devez taper le mot de passe vous-même plutôt que de laisser un gestionnaire le remplir, utilisez plutôt le [générateur de phrases secrètes](/fr/passphrase-generator.html) : six mots aléatoires sont plus faciles à retenir et à peu près aussi solides qu’une chaîne aléatoire de douze caractères.',
+    'Copiez le mot de passe directement dans un gestionnaire de mots de passe, et non dans une note, un document ou un message à vous-même. Comme KeyGuard Pro ne conserve pas ce qu’il génère, le bouton de copie est le seul transfert : une fois l’onglet fermé, le mot de passe a disparu si vous ne l’avez pas enregistré quelque part. Videz ensuite votre presse-papiers si d’autres personnes utilisent l’appareil.',
+    'L’analyseur de force sert aux mots de passe que vous possédez déjà. Il compte les types de caractères présents, estime l’entropie à partir de la longueur et de la taille de l’ensemble de caractères, puis applique des pénalités pour les mots courants, les caractères répétés et les séquences comme abc ou 123. Le temps de cassage affiché à côté de la note suppose une attaque hors ligne rapide à dix milliards d’essais par seconde : considérez-le comme un repère approximatif, pas comme une promesse. Un long mot de passe fait de mots prévisibles peut obtenir une meilleure note qu’il ne le mérite, et c’est pourquoi le site propose aussi la [vérification de fuite](/fr/breach-check.html) : elle vous dit si un mot de passe que vous utilisez déjà figure dans des données divulguées, sans jamais l’envoyer nulle part.',
+    'Si vous voulez le raisonnement derrière tout cela, les [guides de sécurité des mots de passe](/fr/guides.html) traitent de [l’entropie](/fr/guides/password-entropy-explained.html), des [phrases secrètes](/fr/guides/passphrases-vs-random-passwords.html), des [gestionnaires de mots de passe](/fr/guides/password-managers-explained.html), de la [double authentification](/fr/guides/two-factor-authentication-setup.html) et de ce qu’il faut faire [après une fuite de données](/fr/guides/what-to-do-after-a-data-breach.html). La [FAQ](/fr/faq.html) répond aux questions courtes, y compris si le générateur est vraiment aléatoire et s’il est sûr de taper un mot de passe dans l’analyseur.',
+    'Une limite qu’il faut dire clairement : aucune note de force ne peut vous dire si un compte donné sera compromis. Elle ne voit ni le stockage du site, ni votre appareil, ni les personnes autour de vous. Ce qu’elle peut faire, c’est vous aider à éviter les faiblesses que les attaquants essaient d’abord, et à associer un long mot de passe unique à un second facteur partout où un service le propose.',
+  ],
+
+  missionLabel: 'NOTRE MISSION',
+  aboutTitle: 'À propos de KeyGuard Pro',
+  aboutParas: [
+    'KeyGuard Pro existe pour que les mots de passe solides deviennent le choix facile. Les outils sont gratuits, fonctionnent dans votre navigateur et ne demandent aucun compte : il n’y a donc aucun profil à constituer et rien à quoi s’inscrire.',
+    'Le site est conçu et maintenu par Kent Williams, qui rédige les guides et répond aux courriels. La [page À propos](/fr/about.html) explique comment les outils fonctionnent et comment le contenu reste à jour.',
+    'Chaque mot de passe que vous générez et chaque analyse de force se déroulent entièrement dans votre navigateur. Nous ne voyons, ne conservons et ne transmettons jamais vos mots de passe — pas même à nos serveurs.',
+    'Conçu pour les utilisateurs du quotidien, les journalistes, les développeurs et les professionnels qui exigent le plus haut niveau de sécurité côté navigateur.',
+  ],
+
+  faqLabel: 'CENTRE D’AIDE',
+  faqTitle: 'Questions fréquentes',
+  faq: [
+    {
+      q: 'Comment créer un mot de passe sécurisé ?',
+      a: 'Utilisez au moins 14 caractères. Combinez majuscules, minuscules, chiffres et symboles. Évitez les mots du dictionnaire, les informations personnelles et les caractères répétés. Le générateur de cette page fait tout cela automatiquement pour vous.',
+    },
+    {
+      q: 'KeyGuard Pro est-il vraiment confidentiel ?',
+      a: 'Oui. La génération et l’analyse des mots de passe se font dans votre navigateur en JavaScript, et les mots de passe que vous tapez ne sont jamais envoyés à nos serveurs. La page charge une mesure d’audience agrégée respectueuse de la vie privée, qui ne peut pas voir ce que vous saisissez. Les outils fonctionnent aussi hors ligne une fois la page chargée.',
+    },
+    {
+      q: 'Pourquoi utiliser le générateur de mots de passe ?',
+      a: 'Les humains sont mauvais pour inventer des mots de passe aléatoires. Notre outil utilise un générateur de nombres aléatoires cryptographiquement sûr (window.crypto) pour créer des mots de passe réellement imprévisibles qui résistent aux attaques par force brute.',
+    },
+    {
+      q: 'Quelle est la précision de l’analyseur de force ?',
+      a: 'Il s’appuie sur des calculs d’entropie conformes au secteur et détecte les motifs courants. Aucun estimateur n’est parfait, mais il donne des indications fiables, proches des techniques modernes de cassage.',
+    },
+    {
+      q: 'Puis-je utiliser ces mots de passe partout ?',
+      a: 'Oui — mais nous recommandons vivement un gestionnaire de mots de passe dédié (comme Bitwarden, 1Password, etc.) pour ne jamais avoir à les retenir. Utilisez un mot de passe unique pour chaque compte.',
+    },
+  ],
+
+  privacyTitle: 'Politique de confidentialité',
+  privacyUpdated: 'DERNIÈRE MISE À JOUR • 26 NOVEMBRE 2026',
+  privacyParas: [
+    '**Les mots de passe sont générés et vérifiés dans votre navigateur.** Ils ne sont pas envoyés à KeyGuard Pro et ne sont pas conservés par nous. La courte liste des mots de passe récents ne vit que dans la mémoire de cet onglet ouvert et disparaît au rechargement.',
+    'La seule exception sur le site est la [vérification de fuite](/fr/breach-check.html), qui envoie les cinq premiers caractères d’une empreinte calculée localement à Have I Been Pwned et compare le résultat sur votre appareil. Cette page explique la méthode en détail.',
+  ],
+  privacyAnalyticsTitle: 'Mesure d’audience et publicité',
+  privacyAnalyticsBody:
+    'Le site charge Google Analytics pour des statistiques agrégées et Google AdSense pour la publicité. Google et ses partenaires peuvent utiliser des cookies pour diffuser des annonces d’après vos visites précédentes sur ce site ou sur d’autres. Ces services ne reçoivent pas ce que vous saisissez dans les outils.',
+  privacyOptOut:
+    'Vous pouvez refuser la publicité personnalisée dans les [paramètres des annonces Google](https://adssettings.google.com). La [politique de confidentialité](/fr/privacy-policy.html) et la [politique relative aux cookies](/fr/cookies.html) traitent du consentement, des cookies et des demandes de suppression.',
+  privacyFooterDate: 'Dernière mise à jour : 26 novembre 2026.',
+  close: 'Fermer',
+
+  supportLabel: 'ASSISTANCE',
+  contactTitle: 'Contact',
+  contactSub: 'KeyGuard Pro est géré par Kent Williams, le courriel est donc le moyen le plus rapide de le joindre.',
+  contactLead: 'Questions, signalements de bugs, corrections et demandes liées à la confidentialité ou à la publicité :',
+  contactReply:
+    'Nous visons une réponse sous deux jours ouvrés. N’envoyez jamais un vrai mot de passe : nous n’en avons pas besoin pour aider et nous ne pouvons pas en récupérer un, car le site ne le conserve pas.',
+  contactNoForm:
+    'Cette page n’a pas de formulaire de contact : rien de ce que vous écrivez ici n’est collecté. La [politique de confidentialité](/fr/privacy-policy.html) explique comment les données sont traitées.',
+
+  footerBlurb: 'Des outils de mots de passe gratuits, privés et côté navigateur. Conçus pour vous protéger.',
+  footerAbout: 'À propos',
+  footerFaq: 'FAQ',
+  footerContact: 'Contact',
+  footerPrivacy: 'Politique de confidentialité',
+  footerCookie: 'Politique relative aux cookies',
+  footerTerms: 'Conditions',
+  footerSummary: 'Résumé confidentialité',
+  copyright: 'Tous droits réservés.',
+  footerBestPractice:
+    '**Bonnes pratiques de cybersécurité :** utilisez un gestionnaire de mots de passe. Ne réutilisez jamais un mot de passe d’un site à l’autre. Activez la double authentification partout où c’est possible. Un mot de passe long et unique est votre première ligne de défense contre la prise de contrôle de comptes.',
+
+  strengthNoPassword: 'Aucun mot de passe',
+  strengthExcellent: 'Excellent',
+  strengthStrong: 'Fort',
+  strengthGood: 'Bon',
+  strengthFair: 'Moyen',
+  strengthVeryWeak: 'Très faible',
+
+  enterPassword: 'Saisissez un mot de passe à analyser',
+  fbLength: 'Utilisez au moins 12 caractères pour plus de sécurité',
+  fbUpper: 'Ajoutez des majuscules',
+  fbLower: 'Ajoutez des minuscules',
+  fbNumber: 'Incluez des chiffres',
+  fbSymbol: 'Ajoutez des symboles pour plus d’entropie',
+  fbRepeated: 'Évitez les caractères répétés comme « aaa »',
+  fbSequential: 'Évitez les séquences (abc, 123)',
+  fbDictionary: 'Évitez les mots courants du dictionnaire',
+  fbExcellent: 'Excellent mot de passe ! Pensez à un gestionnaire de mots de passe',
+  fbStrong: 'Mot de passe fort — bien joué !',
+
+  crackInstant: 'Instantané',
+  crackMinute: '< 1 minute',
+  crackMinutes: (n) => `${n} minutes`,
+  crackHours: (n) => `${n} heures`,
+  crackDays: (n) => `${n} jours`,
+  crackYears: (n) => `${n} ans`,
+  crackCenturies: 'Des siècles',
+};
+
+export const STRINGS: Record<Lang, Strings> = { en, es, de, nl, fr };
 
 /** Turns "text with [a link](/path)" into React nodes, so links survive translation. */
 export function rich(text: string): React.ReactNode[] {

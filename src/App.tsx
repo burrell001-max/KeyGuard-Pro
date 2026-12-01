@@ -487,11 +487,11 @@ const KeyGuardPro: React.FC = () => {
         <div className="grid lg:grid-cols-5 gap-6">
           
           {/* PASSWORD GENERATOR — CORE TOOL 1 */}
-          <div id="generator" className="lg:col-span-3 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
+          <div id="generator" className="lg:col-span-3 min-w-0 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
             <div className="flex items-start justify-between mb-8">
               <div>
                 <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool1}</div>
-                <h2 className="text-4xl font-semibold tracking-tighter">{t.genTitle}</h2>
+                <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter break-words">{t.genTitle}</h2>
               </div>
               <div className="hidden md:block px-4 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-emerald-400 font-medium self-start mt-1">
                 {t.genBadge}
@@ -664,7 +664,7 @@ const KeyGuardPro: React.FC = () => {
           </div>
 
           {/* PASSWORD STRENGTH CHECKER — CORE TOOL 2 */}
-          <div id="checker" className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-9 flex flex-col">
+          <div id="checker" className="lg:col-span-2 min-w-0 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-9 flex flex-col">
             <div className="mb-7">
               <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool2}</div>
               <h2 className="text-3xl font-semibold tracking-tighter">{t.checkTitle}</h2>

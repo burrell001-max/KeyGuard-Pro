@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310b981'/><path d='M32 18a8 8 0 0 0-8 8v4h-1a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3h-1v-4a8 8 0 0 0-8-8zm-4 12v-4a4 4 0 0 1 8 0v4h-8z' fill='white'/></svg>">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+});
+gtag('consent', 'default', {
+  'ad_storage': 'granted',
+  'ad_user_data': 'granted',
+  'ad_personalization': 'granted',
+  'analytics_storage': 'granted'
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<title>Mettre en place la double authentification | KeyGuard Pro</title>
+<meta name="description" content="Les principaux types de double authentification, comment ils se comparent, comment les activer et comment éviter de vous retrouver bloqué.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://keyguard-pro.xyz/fr/guides/two-factor-authentication-setup.html">
+<meta property="og:site_name" content="KeyGuard Pro">
+<meta property="og:title" content="Mettre en place la double authentification | KeyGuard Pro">
+<meta property="og:description" content="Les principaux types de double authentification, comment ils se comparent, comment les activer et comment éviter de vous retrouver bloqué.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keyguard-pro.xyz/fr/guides/two-factor-authentication-setup.html">
+<meta property="og:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KeyGuard Pro — générateur de mots de passe gratuit et analyseur de force">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Double authentification : types, mise en place et récupération",
+  "inLanguage": "fr",
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-26",
+  "author": {
+    "@type": "Person",
+    "name": "Kent Williams",
+    "url": "https://keyguard-pro.xyz/fr/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "KeyGuard Pro"
+  },
+  "mainEntityOfPage": "https://keyguard-pro.xyz/fr/guides/two-factor-authentication-setup.html"
+}
+</script>
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+a{color:#7dd3fc}h1{font-size:1.9rem;color:#fff;line-height:1.25}h2{font-size:1.3rem;color:#fff;margin-top:32px}h3{font-size:1.05rem;color:#f1f5f9;margin-top:22px}
+.lede{font-size:1.08rem;color:#cbd5e1}.muted{color:#94a3b8;font-size:.9rem}nav a{margin-right:14px;font-size:.9rem}
+li{margin-bottom:6px}.card{display:block;background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;margin:12px 0;text-decoration:none;color:#e2e8f0}.card span{display:block;color:#94a3b8;font-size:.9rem;margin-top:4px}.card strong{color:#fff}
+.cta{background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:18px;margin:32px 0;text-align:center}
+footer{border-top:1px solid #1e293b;margin-top:36px;padding-top:16px;font-size:.88rem;color:#94a3b8}footer a{margin-right:12px}</style>
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://keyguardpro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<!-- @include site-nav -->
+<article>
+<h1>Double authentification : types, mise en place et récupération</h1>
+<p class="muted">Publié le 8 novembre 2026 &middot; 7 min de lecture &middot; Par <a href="/fr/about.html">Kent Williams</a></p>
+
+<p class="lede">La double authentification (2FA) demande quelque chose de plus que votre mot de passe : un mot de passe volé ou deviné ne suffit alors plus pour entrer dans votre compte. C'est l'une des mesures les plus efficaces pour votre sécurité, et elle ne prend que quelques minutes par compte. Voici comment les principaux types se comparent et comment les activer sans risquer de vous retrouver bloqué.</p>
+
+<h2>L'idée en une phrase</h2>
+<p>Les facteurs d'authentification se répartissent en trois groupes : ce que vous savez (un mot de passe), ce que vous possédez (un téléphone ou une clé matérielle) et ce que vous êtes (une empreinte ou un visage). La 2FA combine deux groupes différents : un attaquant doit donc défaire les deux.</p>
+
+<h2>Les principaux types, du plus faible au plus fort</h2>
+<h3>Codes par message texte (SMS)</h3>
+<p>Un code est envoyé à votre numéro de téléphone. C'est mieux que rien et disponible presque partout, mais cela présente des faiblesses connues. Des attaquants peuvent convaincre un opérateur de transférer votre numéro sur une nouvelle carte SIM (un « SIM swap »), et les messages peuvent parfois être interceptés ou hameçonnés. N'y recourez que si rien de mieux n'est proposé.</p>
+<h3>Codes par application d'authentification</h3>
+<p>Une application sur votre téléphone génère un code à six chiffres qui change environ toutes les 30 secondes, à partir d'un secret partagé et de l'heure courante (la norme s'appelle TOTP). Les codes sont produits sur votre appareil : ils ne peuvent donc pas être interceptés en transit et ne dépendent pas de votre numéro de téléphone. C'est le choix par défaut raisonnable pour la plupart des gens.</p>
+<h3>Validations par notification</h3>
+<p>Certains services envoient une demande sur votre téléphone que vous validez. C'est pratique, mais des attaquants inondent parfois la victime de demandes jusqu'à ce qu'elle appuie sur « approuver » par erreur. Si vous recevez une demande que vous n'avez pas déclenchée, refusez-la et changez votre mot de passe.</p>
+<h3>Clés de sécurité matérielles</h3>
+<p>Un petit appareil physique, branché en USB ou approché en NFC, effectue une vérification cryptographique liée à l'adresse réelle du site. Comme la clé ne répond pas à un faux site, elle déjoue l'hameçonnage. Les clés sont l'option la plus forte pour la messagerie, les comptes financiers et les administrateurs.</p>
+<h3>Clés d'accès</h3>
+<p>Les clés d'accès remplacent le mot de passe par une clé cryptographique stockée sur votre appareil et déverrouillée par votre empreinte, votre visage ou le code PIN de l'appareil. Elles reposent sur la même norme que les clés matérielles et résistent à l'hameçonnage par conception. Là où un site propose des clés d'accès, elles sont généralement un meilleur choix qu'un mot de passe accompagné d'un code.</p>
+
+<h2>Quels comptes protéger en premier</h2>
+<ol>
+<li><strong>Votre messagerie principale.</strong> Elle peut réinitialiser le mot de passe de presque tout le reste.</li>
+<li><strong>Votre gestionnaire de mots de passe.</strong></li>
+<li><strong>Les comptes bancaires, de paiement et marchands.</strong></li>
+<li><strong>Le compte de votre opérateur téléphonique</strong>, pour rendre un SIM swap plus difficile.</li>
+<li><strong>Les comptes de réseaux sociaux et de stockage en ligne</strong> qui contiennent des photos et des documents personnels.</li>
+</ol>
+
+<h2>Comment la mettre en place</h2>
+<ol>
+<li>Ouvrez les réglages de sécurité ou de compte du service et cherchez « validation en deux étapes », « authentification multifacteur » ou « sécurité de connexion ».</li>
+<li>Choisissez la méthode la plus forte proposée. Pour une application d'authentification, scannez le QR code avec l'application, puis saisissez le code à six chiffres pour confirmer que tout fonctionne.</li>
+<li><strong>Enregistrez les codes de récupération.</strong> La plupart des services en fournissent une série à usage unique. Conservez-les dans votre gestionnaire de mots de passe ou imprimez-les et rangez-les en lieu sûr. C'est votre porte de retour si vous perdez votre téléphone.</li>
+<li>Ajoutez une seconde méthode si le service l'autorise, comme une deuxième clé ou une application d'authentification de secours.</li>
+<li>Testez en vous connectant depuis une fenêtre de navigation privée.</li>
+</ol>
+
+<h2>Éviter de vous retrouver bloqué</h2>
+<p>Le désastre le plus courant avec la 2FA est la perte de l'appareil qui contient les codes. Avant de compter sur la 2FA, assurez-vous de pouvoir récupérer :</p>
+<ul>
+<li>Gardez les codes de récupération ailleurs que sur le téléphone qui contient l'application d'authentification.</li>
+<li>Utilisez une application d'authentification qui gère une sauvegarde chiffrée ou peut être configurée sur un second appareil.</li>
+<li>Enregistrez deux clés matérielles et conservez l'une en lieu sûr.</li>
+<li>Vérifiez que votre adresse électronique et votre numéro de téléphone de récupération sont à jour.</li>
+</ul>
+
+<h2>Les erreurs courantes</h2>
+<ul>
+<li>Activer la 2FA en gardant le même mot de passe partout. La 2FA aide, mais elle ne remplace pas des <a href="/fr/guides/how-passwords-get-cracked.html">mots de passe uniques</a>.</li>
+<li>Saisir un code sur une page atteinte par un lien reçu par courriel. Les pages d'hameçonnage peuvent relayer les codes en temps réel. Rendez-vous sur le site par vous-même.</li>
+<li>Communiquer un code à quiconque vous appelle. Aucun service légitime ne vous demandera de lire un code à voix haute.</li>
+</ul>
+
+<h2>En résumé</h2>
+<p>Associez un long mot de passe unique issu de notre <a href="/fr/">générateur</a> à une application d'authentification ou à une clé de sécurité sur chaque compte important. Les deux ensemble arrêtent la grande majorité des prises de contrôle de comptes.</p>
+<h2>Questions fréquentes</h2>
+<h3>Le SMS vaut-il mieux que rien ?</h3>
+<p>Oui. Un code par message arrête encore quelqu'un qui n'a que votre mot de passe. Il est plus faible qu'un code d'application ou qu'une clé de sécurité, car les messages peuvent être interceptés ou détournés par un SIM swap, et une fausse page convaincante peut réclamer le code. Si le SMS est la seule option d'un service, utilisez-le, puis passez à une méthode plus forte dès qu'elle apparaît.</p>
+
+<h3>Que faire si je perds mon téléphone ?</h3>
+<p>Utilisez les codes de récupération enregistrés lors de l'activation. C'est pourquoi l'étape de configuration compte plus que le choix de l'application : imprimez ou notez les codes, rangez-les loin du téléphone et vérifiez que vous savez où ils sont. Sans ces codes, la procédure de récupération du service est la seule voie, et elle peut prendre plusieurs jours.</p>
+
+<h3>Faut-il la double authentification sur tous les comptes ?</h3>
+<p>Commencez par les comptes qui peuvent réinitialiser les autres : messagerie, gestionnaire de mots de passe, banque et connexion principale aux réseaux sociaux ou au travail. Ces quatre ou cinq comptes protègent la plupart des autres. L'activer partout est préférable, mais si vous ne le faites que sur quelques-uns, faites ceux-là d'abord. Le <a href="/fr/guides/passkeys-vs-passwords.html">guide des clés d'accès</a> explique où une clé d'accès peut remplacer les deux facteurs.</p>
+
+<h2>Sources et lectures complémentaires</h2>
+<ul>
+<li>NIST, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Special Publication 800-63B</a>, sur le niveau d'assurance d'authentification et les types d'authentificateurs.</li>
+<li>FIDO Alliance, <a href="https://fidoalliance.org/passkeys/">Passkeys</a>, sur l'authentification résistante à l'hameçonnage.</li>
+</ul>
+</article>
+<div class="cta"><strong>Mettez-le en pratique</strong><p>Générez un mot de passe aléatoire solide dans votre navigateur. Rien n'est envoyé à un serveur.</p><a href="/fr/">Ouvrir le générateur KeyGuard Pro</a></div>
+<h2>Guides liés</h2>
+<a class="card" href="/fr/guides/passkeys-vs-passwords.html"><strong>Clés d'accès ou mots de passe</strong><span>Quand une clé d'accès peut remplacer un mot de passe et un code.</span></a>
+<a class="card" href="/fr/guides/what-to-do-after-a-data-breach.html"><strong>Que faire après une fuite de données</strong><span>Activer la double authentification après une fuite, dans le bon ordre.</span></a>
+<a class="card" href="/fr/guides/password-managers-explained.html"><strong>Les gestionnaires de mots de passe expliqués</strong><span>Où doivent vivre la plupart de vos codes de récupération de second facteur.</span></a>
+<!-- @include site-footer -->
+</main>
+</body>
+</html>

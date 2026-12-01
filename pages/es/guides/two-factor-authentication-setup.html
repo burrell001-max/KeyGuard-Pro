@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310b981'/><path d='M32 18a8 8 0 0 0-8 8v4h-1a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3h-1v-4a8 8 0 0 0-8-8zm-4 12v-4a4 4 0 0 1 8 0v4h-8z' fill='white'/></svg>">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+});
+gtag('consent', 'default', {
+  'ad_storage': 'granted',
+  'ad_user_data': 'granted',
+  'ad_personalization': 'granted',
+  'analytics_storage': 'granted'
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<title>Configurar la autenticación en dos pasos | KeyGuard Pro</title>
+<meta name="description" content="Los principales tipos de autenticación en dos pasos, cómo se comparan, cómo configurarlos y cómo evitar quedarte fuera de tu cuenta.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://keyguard-pro.xyz/es/guides/two-factor-authentication-setup.html">
+<meta property="og:site_name" content="KeyGuard Pro">
+<meta property="og:title" content="Configurar la autenticación en dos pasos | KeyGuard Pro">
+<meta property="og:description" content="Los principales tipos de autenticación en dos pasos, cómo se comparan, cómo configurarlos y cómo evitar quedarte fuera de tu cuenta.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keyguard-pro.xyz/es/guides/two-factor-authentication-setup.html">
+<meta property="og:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KeyGuard Pro — generador de contraseñas y comprobador de fortaleza gratuitos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://keyguard-pro.xyz/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "es",
+  "headline": "Autenticación en dos pasos: tipos, configuración y recuperación",
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-26",
+  "author": {
+    "@type": "Person",
+    "name": "Kent Williams",
+    "url": "https://keyguard-pro.xyz/es/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "KeyGuard Pro"
+  },
+  "mainEntityOfPage": "https://keyguard-pro.xyz/es/guides/two-factor-authentication-setup.html"
+}
+</script>
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+a{color:#7dd3fc}h1{font-size:1.9rem;color:#fff;line-height:1.25}h2{font-size:1.3rem;color:#fff;margin-top:32px}h3{font-size:1.05rem;color:#f1f5f9;margin-top:22px}
+.lede{font-size:1.08rem;color:#cbd5e1}.muted{color:#94a3b8;font-size:.9rem}nav a{margin-right:14px;font-size:.9rem}
+li{margin-bottom:6px}.card{display:block;background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;margin:12px 0;text-decoration:none;color:#e2e8f0}.card span{display:block;color:#94a3b8;font-size:.9rem;margin-top:4px}.card strong{color:#fff}
+.cta{background:#111c33;border:1px solid #1e293b;border-radius:12px;padding:18px;margin:32px 0;text-align:center}
+footer{border-top:1px solid #1e293b;margin-top:36px;padding-top:16px;font-size:.88rem;color:#94a3b8}footer a{margin-right:12px}</style>
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://keyguardpro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<!-- @include site-nav -->
+<article>
+<h1>Autenticación en dos pasos: tipos, configuración y recuperación</h1>
+<p class="muted">Publicado el 8 de noviembre de 2026 &middot; 7 min de lectura &middot; Por <a href="/es/about.html">Kent Williams</a></p>
+
+<p class="lede">La autenticación en dos pasos (2FA) pide algo más que tu contraseña, así que una contraseña robada o adivinada no basta por sí sola para entrar en tu cuenta. Es una de las cosas más eficaces que puedes hacer por tu seguridad, y solo lleva unos minutos por cuenta. Aquí ves cómo se comparan los tipos principales y cómo configurarlos sin arriesgarte a quedarte fuera.</p>
+
+<h2>La idea en una frase</h2>
+<p>Los factores de autenticación se agrupan en tres categorías: algo que sabes (una contraseña), algo que tienes (un teléfono o una llave física) y algo que eres (una huella o la cara). La 2FA combina dos categorías distintas, así que el atacante tiene que superar las dos.</p>
+
+<h2>Los tipos principales, del más débil al más fuerte</h2>
+<h3>Códigos por mensaje de texto (SMS)</h3>
+<p>Se envía un código a tu número de teléfono. Es mejor que nada y está disponible casi en todas partes, pero tiene debilidades conocidas. Los atacantes pueden convencer a una operadora para que traslade tu número a otra tarjeta SIM (un «SIM swap»), y a veces los mensajes se pueden interceptar o pescar. Úsalo solo cuando no se ofrezca nada mejor.</p>
+<h3>Códigos de una aplicación de autenticación</h3>
+<p>Una aplicación en tu teléfono genera un código de seis dígitos que cambia más o menos cada 30 segundos, usando un secreto compartido y la hora actual (el estándar se llama TOTP). Los códigos se producen en tu dispositivo, así que no se pueden interceptar en tránsito y no dependen de tu número de teléfono. Es la opción sensata por defecto para casi todo el mundo.</p>
+<h3>Aprobaciones por notificación</h3>
+<p>Algunos servicios envían a tu teléfono un aviso que tú apruebas. Son cómodas, pero a veces los atacantes inundan a la víctima con avisos hasta que pulsa «aprobar» por error. Si recibes un aviso que no has provocado, recházalo y cambia tu contraseña.</p>
+<h3>Llaves de seguridad físicas</h3>
+<p>Un pequeño dispositivo físico, conectado por USB o acercado por NFC, hace una comprobación criptográfica ligada a la dirección real del sitio web. Como la llave no responde a un sitio falso, derrota el phishing. Las llaves son la opción más fuerte para el correo, las cuentas financieras y los administradores.</p>
+<h3>Claves de acceso</h3>
+<p>Las claves de acceso sustituyen la contraseña por una clave criptográfica guardada en tu dispositivo y desbloqueada con tu huella, tu cara o el PIN del dispositivo. Usan el mismo estándar subyacente que las llaves físicas y son resistentes al phishing por diseño. Cuando un sitio ofrece claves de acceso, suelen ser mejor opción que una contraseña más un código.</p>
+
+<h2>Qué cuentas proteger primero</h2>
+<ol>
+<li><strong>Tu cuenta de correo principal.</strong> Puede restablecer la contraseña de casi todo lo demás.</li>
+<li><strong>Tu gestor de contraseñas.</strong></li>
+<li><strong>Cuentas bancarias, de pago y de compras.</strong></li>
+<li><strong>La cuenta de tu operadora de telefonía</strong>, para dificultar un SIM swap.</li>
+<li><strong>Redes sociales y almacenamiento en la nube</strong> que guardan fotos y documentos personales.</li>
+</ol>
+
+<h2>Cómo configurarla</h2>
+<ol>
+<li>Abre los ajustes de seguridad o de cuenta del servicio y busca «verificación en dos pasos», «autenticación multifactor» o «seguridad de inicio de sesión».</li>
+<li>Elige el método más fuerte que se ofrezca. Para una aplicación de autenticación, escanea el código QR con la aplicación y después escribe el código de seis dígitos para confirmar que funciona.</li>
+<li><strong>Guarda los códigos de recuperación.</strong> Casi todos los servicios te dan un conjunto de códigos de un solo uso. Guárdalos en tu gestor de contraseñas o imprímelos y guárdalos en un lugar seguro. Son tu forma de volver a entrar si pierdes el teléfono.</li>
+<li>Añade un segundo método si el servicio lo permite, como una segunda llave o una aplicación de autenticación de respaldo.</li>
+<li>Pruébalo iniciando sesión desde una ventana privada del navegador.</li>
+</ol>
+
+<h2>Evitar quedarte fuera</h2>
+<p>El desastre más habitual con la 2FA es perder el dispositivo que guarda los códigos. Antes de confiar en la 2FA, asegúrate de que puedes recuperar el acceso:</p>
+<ul>
+<li>Guarda los códigos de recuperación en otro sitio que no sea el teléfono que tiene la aplicación de autenticación.</li>
+<li>Usa una aplicación de autenticación que admita copia de seguridad cifrada o que se pueda configurar en un segundo dispositivo.</li>
+<li>Registra dos llaves físicas y guarda una en un lugar seguro.</li>
+<li>Comprueba que tu correo y tu número de teléfono de recuperación están al día.</li>
+</ul>
+
+<h2>Errores frecuentes</h2>
+<ul>
+<li>Activar la 2FA pero usar la misma contraseña en todas partes. La 2FA ayuda, pero no sustituye a las <a href="/es/guides/how-passwords-get-cracked.html">contraseñas únicas</a>.</li>
+<li>Escribir un código en una página a la que llegaste desde un enlace de un correo. Las páginas de phishing pueden reenviar códigos en tiempo real. Ve al sitio tú mismo.</li>
+<li>Compartir códigos con quien te llame. Ningún servicio legítimo te pedirá que leas un código en voz alta.</li>
+</ul>
+
+<h2>La conclusión</h2>
+<p>Combina una contraseña larga y única de nuestro <a href="/" hreflang="en" title="Contenido en inglés">generador (en)</a> con una aplicación de autenticación o una llave de seguridad en cada cuenta importante. Las dos cosas juntas detienen la gran mayoría de los robos de cuentas.</p>
+<h2>Preguntas que nos hacen</h2>
+<h3>¿Es mejor el SMS que nada?</h3>
+<p>Sí. Un código por mensaje de texto sigue deteniendo a quien solo tiene tu contraseña. Es más débil que un código de aplicación o una llave de seguridad porque los mensajes se pueden interceptar o desviar con un SIM swap, y porque una página falsa convincente puede pedir el código. Si el SMS es la única opción que ofrece un servicio, úsalo, y cambia a un método más fuerte cuando aparezca.</p>
+
+<h3>¿Qué hago si pierdo el teléfono?</h3>
+<p>Usa los códigos de recuperación que guardaste al configurar el factor. Por eso el paso de configuración importa más que la elección de la aplicación: imprime o escribe los códigos, guárdalos lejos del teléfono y confirma que sabes dónde están. Si no tienes códigos, el proceso de recuperación de cuenta del servicio es la única vía, y puede tardar días.</p>
+
+<h3>¿Necesito la 2FA en todas las cuentas?</h3>
+<p>Empieza por las cuentas que pueden restablecer las demás: el correo, tu gestor de contraseñas, la banca y tu inicio de sesión principal en redes sociales o en el trabajo. Esas cuatro o cinco protegen a la mayoría del resto. Añadirla en todas partes es mejor, pero si solo vas a hacer unas pocas, haz esas primero. La <a href="/es/guides/passkeys-vs-passwords.html">guía sobre claves de acceso</a> explica dónde una clave de acceso puede sustituir a los dos factores.</p>
+
+<h2>Fuentes y lecturas relacionadas</h2>
+<ul>
+<li>NIST, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Special Publication 800-63B</a>, sobre el nivel de garantía de autenticación y los tipos de autenticador.</li>
+<li>FIDO Alliance, <a href="https://fidoalliance.org/passkeys/">Passkeys</a>, sobre la autenticación resistente al phishing.</li>
+</ul>
+</article>
+<div class="cta"><strong>Ponlo en práctica</strong><p>Genera una contraseña aleatoria fuerte en tu navegador. Nada se envía a un servidor.</p><a href="/" hreflang="en" title="Contenido en inglés">Abrir el generador de KeyGuard Pro (en)</a></div>
+<h2>Guías relacionadas</h2>
+<a class="card" href="/es/guides/passkeys-vs-passwords.html"><strong>Claves de acceso frente a contraseñas</strong><span>Cuándo una clave de acceso puede sustituir a una contraseña y un código.</span></a>
+<a class="card" href="/es/guides/what-to-do-after-a-data-breach.html"><strong>Qué hacer después de una filtración de datos</strong><span>Activar la autenticación en dos pasos tras una filtración, en el orden correcto.</span></a>
+<a class="card" href="/es/guides/password-managers-explained.html"><strong>Los gestores de contraseñas explicados</strong><span>Dónde deberían vivir la mayoría de tus códigos de recuperación del segundo factor.</span></a>
+<!-- @include site-footer -->
+</main>
+</body>
+</html>

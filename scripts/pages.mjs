@@ -57,6 +57,9 @@ export async function loadLocales() {
     if (!/^\/(?:[a-z0-9-]+\/)?$/.test(locale.path)) {
       throw new Error(`src/locales/${name}: path must be "/" or end with a slash, e.g. "/es/"`);
     }
+    if (locale.dir !== "ltr" && locale.dir !== "rtl") {
+      throw new Error(`src/locales/${name}: dir must be "ltr" or "rtl"`);
+    }
     if (locale[locale.code] || locales.has(code)) throw new Error(`src/locales/${name}: duplicate code`);
 
     locales.set(code, locale);
@@ -240,12 +243,24 @@ function languageEntry(page, site, newline) {
   return `${script}${newline}`;
 }
 
+// <html lang> and dir are taken from src/locales/<code>.json rather than from
+// each page, so a right-to-left language only has to declare "rtl" in its
+// locale file and every page it owns follows.
+function localizeRoot(html, locale) {
+  const match = /<html\b([^>]*)>/i.exec(html);
+  if (!match) return html;
+
+  const rest = match[1].replace(/\s*lang="[^"]*"/i, "").replace(/\s*dir="[^"]*"/i, "");
+  return html.replace(match[0], `<html lang="${locale.htmlLang}" dir="${locale.dir}"${rest}>`);
+}
+
 export function compose(html, partials, file = "(page)", site = { locales: new Map(), pages: new Map() }) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
   const page = site.locales.size > 0 ? pageFor(file, site.locales) : null;
 
   let source = html;
   if (page) {
+    source = localizeRoot(source, page.locale);
     const block = `${alternates(page, site, newline)}${languageEntry(page, site, newline)}`;
     if (block) source = source.replace("</head>", `${block}</head>`);
   }

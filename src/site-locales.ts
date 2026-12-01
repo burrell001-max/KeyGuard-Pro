@@ -33,7 +33,13 @@ export const SITE_LOCALES: SiteLocale[] = [en, es, nl, fr, de, pt, it, ja, ko, a
 );
 
 /** Locales with a built home page. Keep in sync with homes[] in build-pages.mjs. */
-export const HOME_LOCALES = ['en', 'es', 'de'];
+export const HOME_LOCALES = ['en', 'es', 'de', 'nl'];
 
+/** Same order as the language menu on every static page: default first, then by path. */
 export const homeLocales = (): SiteLocale[] =>
-  SITE_LOCALES.filter((locale) => HOME_LOCALES.includes(locale.code));
+  SITE_LOCALES.filter((locale) => HOME_LOCALES.includes(locale.code)).sort((a, b) => {
+    if (a.path === b.path) return 0;
+    if (a.path === '/') return -1;
+    if (b.path === '/') return 1;
+    return a.path.localeCompare(b.path);
+  });

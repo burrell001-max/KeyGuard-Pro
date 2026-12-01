@@ -183,7 +183,6 @@ const homes = [
   {
     dir: "de",
     lang: "de",
-    htmlDir: "ltr",
     title: "Starker Passwortgenerator, kostenlos | KeyGuard Pro",
     description:
       "Kostenloser Zufallsgenerator für Passwörter mit Stärkeprüfung: Erstelle starke Passwörter und miss ihre Entropie live im Browser, ohne Speichern.",
@@ -318,13 +317,171 @@ const homes = [
       </main>
     </div>`,
   },
+  {
+    dir: "nl",
+    lang: "nl",
+    title: "Sterke wachtwoordgenerator, gratis | KeyGuard Pro",
+    description:
+      "Gratis wachtwoordgenerator met sterktecheck: maak sterke wachtwoorden en meet hun entropie direct in je browser, zonder iets op te slaan.",
+    social:
+      "Sterke wachtwoorden en wachtwoordzinnen direct maken en hun sterkte live checken. Alles draait in je browser, niets wordt opgeslagen.",
+    structured:
+      "Gratis wachtwoordgenerator met sterktecheck in realtime die sterke, veilige wachtwoorden volledig in je browser maakt.",
+    fallback: `    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#0f172a;">
+        <nav aria-label="Hoofdnavigatie" style="display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;margin-bottom:16px;">
+          <a href="/nl/">Generator</a>
+          <a href="/nl/breach-check.html">Datalek-check</a>
+          <a href="/nl/guides.html">Gidsen</a>
+          <a href="/nl/faq.html">Veelgestelde vragen</a>
+          <a href="/nl/about.html">Over ons</a>
+          <a href="/nl/contact.html">Contact</a>
+          <a href="/nl/privacy-policy.html">Privacy</a>
+          <a href="/nl/terms.html">Voorwaarden</a>
+        </nav>
+        <select aria-label="Taal" onchange="location.href=this.value" style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;"></select>
+        <header>
+          <h1>KeyGuard Pro: willekeurige wachtwoordgenerator en sterktecheck</h1>
+          <p>Genereer sterke wachtwoorden in je browser en controleer in realtime de entropie van de wachtwoorden die je al gebruikt. Alles draait op je apparaat: noch gegenereerde noch gecontroleerde wachtwoorden worden naar een server gestuurd.</p>
+        </header>
+
+        <section>
+          <h2>Wat je met deze gratis wachtwoordgenerator kunt doen</h2>
+          <p>Dit zijn de vier dingen waarvoor de pagina dient – en geen ervan stuurt iets van je apparaat weg.</p>
+          <ul>
+            <li><strong>Genereer sterke, willekeurige wachtwoorden</strong> in de lengte die je kiest, met hoofdletters, kleine letters, cijfers en symbolen.</li>
+            <li><strong>Controleer de sterkte in realtime</strong> met de ingebouwde check en zie een entropieschatting terwijl je typt.</li>
+            <li><strong>Blijf privé.</strong> Alle verwerking gebeurt op je apparaat met de cryptografische toevalsgenerator van de browser.</li>
+            <li><strong>Gebruik alles gratis</strong>, zonder account en zonder registratie.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Hoe je een sterk wachtwoord maakt</h2>
+          <p>De sterkte van een wachtwoord hangt vooral af van de lengte en van hoe onvoorspelbaar het is. Langere wachtwoorden zijn exponentieel moeilijker te raden, en willekeurig gegenereerde wachtwoorden vermijden de patronen waar aanvallers naar zoeken.</p>
+          <ul>
+            <li>Gebruik minstens 14 tot 16 tekens voor belangrijke accounts.</li>
+            <li>Combineer hoofdletters, kleine letters, cijfers en symbolen.</li>
+            <li>Vermijd namen, geboortedata, toetsenbordpatronen en gangbare woorden.</li>
+            <li>Gebruik voor elk account een ander wachtwoord.</li>
+            <li>Bewaar wachtwoorden in een betrouwbare wachtwoordmanager in plaats van ze te hergebruiken.</li>
+            <li>Zet tweestapsverificatie aan waar die wordt aangeboden.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Veelgestelde vragen</h2>
+
+          <h3>Is KeyGuard Pro veilig?</h3>
+          <p>Ja. Wachtwoorden worden volledig in je browser gegenereerd en beoordeeld. KeyGuard Pro verstuurt en bewaart niets van wat je invoert of genereert. De enige uitzondering is de optionele pagina met de <a href="/nl/breach-check.html">datalek-check</a>: die stuurt alleen de eerste vijf tekens van een eenrichtingshash naar de dienst Have I Been Pwned en vergelijkt het resultaat op je apparaat.</p>
+
+          <h3>Is deze wachtwoordgenerator echt willekeurig?</h3>
+          <p>Ja. KeyGuard Pro gebruikt de cryptografische toevalsgenerator van de browser (window.crypto.getRandomValues), dezelfde bron die browsers voor hun beveiligingsfuncties gebruiken, in plaats van een voorspelbare aanroep van Math.random().</p>
+
+          <h3>Wat is de entropie van een wachtwoord?</h3>
+          <p>Entropie meet hoe onvoorspelbaar een wachtwoord is, uitgedrukt in bits. Hoe meer bits entropie het heeft, hoe meer pogingen een aanvaller nodig heeft om het te kraken.</p>
+
+          <h3>Hoe lang moet mijn wachtwoord zijn?</h3>
+          <p>Voor de meeste accounts zijn 14 willekeurige tekens of meer een goede basis. Gebruik nog langere wachtwoorden voor e-mail, bankieren en het masterwachtwoord van je wachtwoordmanager.</p>
+        </section>
+
+        <section>
+          <h2>Hoe de sterkte van een wachtwoord wordt gemeten</h2>
+          <p>KeyGuard Pro schat de sterkte als entropie in bits. Bij een wachtwoord van willekeurig gekozen tekens is de entropie de lengte maal de logaritme met grondtal 2 van de grootte van de tekenset. Elk extra bit verdubbelt het aantal pogingen dat een aanvaller nodig heeft. De tabel laat zien hoe snel lengte en variatie oplopen.</p>
+          <table style="border-collapse:collapse;width:100%;font-size:.95rem;">
+            <thead>
+              <tr><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Wachtwoord</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Entropie</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Gemiddelde tijd om het te raden</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:6px;">Pincode van 8 cijfers</td><td style="padding:6px;">26,6 bits</td><td style="padding:6px;">Minder dan een seconde</td></tr>
+              <tr><td style="padding:6px;">4 willekeurige woordenboekwoorden</td><td style="padding:6px;">51,7 bits</td><td style="padding:6px;">Ongeveer 2 dagen</td></tr>
+              <tr><td style="padding:6px;">12 willekeurige kleine letters</td><td style="padding:6px;">56,4 bits</td><td style="padding:6px;">Ongeveer 55 dagen</td></tr>
+              <tr><td style="padding:6px;">12 willekeurige letters en cijfers</td><td style="padding:6px;">71,5 bits</td><td style="padding:6px;">Ongeveer 5.000 jaar</td></tr>
+              <tr><td style="padding:6px;">6 willekeurige woordenboekwoorden</td><td style="padding:6px;">77,5 bits</td><td style="padding:6px;">Ongeveer 350.000 jaar</td></tr>
+              <tr><td style="padding:6px;">16 willekeurige tekens, alle soorten</td><td style="padding:6px;">104,9 bits</td><td style="padding:6px;">Tientallen biljoenen jaren</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.9rem;">
+            De tijden zijn een illustratie, geen voorspelling. Ze gaan uit van een aanvaller die een gestolen wachtwoorddatabase met snelle hashing heeft buitgemaakt en tien miljard pogingen per seconde haalt, en nemen de helft van alle mogelijke combinaties als gemiddelde. Goed gebouwde sites gebruiken trage hashing, wat echte aanvallen veel langzamer maakt, en door mensen gekozen wachtwoorden zijn duidelijk zwakker dan willekeurige van dezelfde lengte.
+          </p>
+        </section>
+
+        <section>
+          <h2>Willekeurige wachtwoorden of wachtwoordzinnen</h2>
+          <p>Een willekeurige tekenreeks als <em>vK9#mQ2!xT7p</em> stopt veel entropie in weinig tekens, maar is lastig te typen en te onthouden. Een wachtwoordzin van meerdere willekeurig gekozen woorden is langer, maar makkelijker te onthouden. Zes woorden die willekeurig uit een lijst van 7.776 zijn gekozen, halen ongeveer 77 bits en daarmee ongeveer een wachtwoord van 12 willekeurige letters en cijfers.</p>
+          <p>Beslissend is dat de keuze willekeurig is. Een zelfbedachte zin, een liedregel of een citaat volgt patronen die aanvallers als eerste proberen, en is veel zwakker dan de lengte doet vermoeden.</p>
+        </section>
+
+        <section>
+          <h2>Hoe aanvallers wachtwoorden raden</h2>
+          <ul>
+            <li><strong>Credential stuffing:</strong> een wachtwoord dat op één site lekte, wordt op veel sites geprobeerd. Daarom heeft elk account een eigen wachtwoord nodig.</li>
+            <li><strong>Woordenboek- en regelgebaseerde aanvallen:</strong> gangbare woorden met voorspelbare aanpassingen zoals "P@ssw0rd" of een "1!" erachter worden doorgeprobeerd.</li>
+            <li><strong>Brute force:</strong> alle combinaties worden getest. Alleen lange, willekeurige wachtwoorden houden dat vol.</li>
+            <li><strong>Phishing:</strong> je wordt verleid een wachtwoord op een nagemaakte pagina te typen. Geen wachtwoord voorkomt dat, maar tweestapsverificatie en passkeys helpen.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Wat KeyGuard Pro niet doet</h2>
+          <p>KeyGuard Pro bewaart, synchroniseert en onthoudt je wachtwoorden niet, dus je moet elk gegenereerd wachtwoord zelf veiligstellen, het liefst in een wachtwoordmanager. De sterktebeoordeling is een schatting op basis van lengte en tekenvariatie; ze kan niet weten of een zelfgekozen wachtwoord in een datalek is opgedoken. Biedt een site passkeys aan, dan zijn die meestal veiliger dan welk wachtwoord ook.</p>
+        </section>
+
+        <section>
+          <h2>Waar je verder kunt lezen</h2>
+          <p>De <a href="/nl/guides.html">gidsen over wachtwoordveiligheid</a> leggen entropie, wachtwoordzinnen, wachtwoordmanagers, tweestapsverificatie en wat je na een datalek moet doen uit. Probeer de <a href="/nl/passphrase-generator.html">wachtwoordzin-generator</a> als je een wachtwoord nodig hebt dat je moet onthouden, of de <a href="/nl/breach-check.html">datalek-check</a> voor een wachtwoord dat je al gebruikt.</p>
+        </section>
+
+        <noscript>
+          <p><strong>KeyGuard Pro heeft JavaScript nodig</strong> om wachtwoorden te genereren en hun sterkte te controleren. Zet het aan in je browser en herlaad de pagina.</p>
+        </noscript>
+        <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:.9rem;">
+          <a href="/nl/passphrase-generator.html">Wachtwoordzin-generator</a> &middot;
+          <a href="/nl/breach-check.html">Datalek-check</a> &middot;
+          <a href="/nl/guides.html">Gidsen</a> &middot;
+          <a href="/nl/faq.html">Veelgestelde vragen</a> &middot;
+          <a href="/nl/about.html">Over ons</a> &middot;
+          <a href="/nl/contact.html">Contact</a> &middot;
+          <a href="/nl/privacy-policy.html">Privacy</a> &middot;
+          <a href="/nl/cookies.html">Cookies</a> &middot;
+          <a href="/nl/terms.html">Voorwaarden</a>
+          <div style="margin-top:8px;">&copy; 2026 KeyGuard Pro &middot; Gemaakt door Kent Williams</div>
+        </footer>
+      </main>
+    </div>`,
+  },
 ];
 
 const englishHome = await readFile(path.join(outDir, "index.html"), "utf8");
 
+// The no-JS language select is generated from the locale files and the homes
+// that actually exist, so adding a language never leaves the fallback menus on
+// an old list of options.
+function fallbackLanguageSelect(selectedCode) {
+  // Default first, then by path: the same order as the menu on every page.
+  const entries = [site.locales.get("en"), ...homes.map((home) => site.locales.get(home.lang))].sort(
+    (a, b) => (a.path === "/" ? -1 : b.path === "/" ? 1 : a.path.localeCompare(b.path)),
+  );
+
+  const options = entries
+    .map((locale) => {
+      const selected = locale.code === selectedCode ? " selected" : "";
+      return `<option value="${locale.path}?lang=${locale.code}" lang="${locale.htmlLang}"${selected}>${locale.name}</option>`;
+    })
+    .join("\n          ");
+
+  return (
+    `<select aria-label="${site.locales.get(selectedCode).languageLabel}" onchange="location.href=this.value" ` +
+    `style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;">\n          ${options}\n        </select>`
+  );
+}
+
 for (const home of homes) {
+  const locale = site.locales.get(home.lang);
+  if (!locale) throw new Error(`build-pages: no src/locales/${home.lang}.json for /${home.dir}/`);
+
   const swaps = [
-    ['<html lang="en">', `<html lang="${home.lang}"${home.htmlDir ? ` dir="${home.htmlDir}"` : ""}>`],
+    ['<html lang="en">', `<html lang="${locale.htmlLang}" dir="${locale.dir}">`],
     ["<title>Free Strong Password Generator &amp; Checker | KeyGuard Pro</title>", `<title>${home.title}</title>`],
     ['<meta property="og:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta property="og:title" content="${home.title}" />`],
     ['<meta name="twitter:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta name="twitter:title" content="${home.title}" />`],
@@ -339,7 +496,7 @@ for (const home of homes) {
     ['<link rel="canonical" href="https://keyguard-pro.xyz/" />', `<link rel="canonical" href="https://keyguard-pro.xyz/${home.dir}/" />`],
     ['<meta property="og:url" content="https://keyguard-pro.xyz/" />', `<meta property="og:url" content="https://keyguard-pro.xyz/${home.dir}/" />`],
     ['"url": "https://keyguard-pro.xyz/"', `"url": "https://keyguard-pro.xyz/${home.dir}/"`],
-    ['"@type": "WebApplication",', `"@type": "WebApplication",\n      "inLanguage": "${home.lang}",`],
+    ['"@type": "WebApplication",', `"@type": "WebApplication",\n      "inLanguage": "${locale.htmlLang}",`],
     [
       '"description": "Free random password generator and real-time password strength checker that creates strong, secure passwords entirely in your browser."',
       `"description": "${home.structured}"`,
@@ -349,12 +506,19 @@ for (const home of homes) {
   let html = englishHome;
   for (const [from, to] of swaps) html = html.split(from).join(to);
 
-  const withFallback = html.replace(/<div id="root">[\s\S]*?\r?\n    <\/div>/, home.fallback);
+  // The fallback's own select is replaced wholesale, so each language only
+  // writes its page content and the option list stays in step with homes[].
+  const fallback = home.fallback.replace(/<select[^>]*>[\s\S]*?<\/select>/, fallbackLanguageSelect(home.lang));
+  if (fallback === home.fallback) {
+    throw new Error(`build-pages: no language <select> in the fallback for /${home.dir}/`);
+  }
+
+  const withFallback = html.replace(/<div id="root">[\s\S]*?\r?\n    <\/div>/, fallback);
   if (withFallback === html) {
     throw new Error(`build-pages: could not replace the #root fallback for /${home.dir}/`);
   }
 
   await mkdir(path.join(outDir, home.dir), { recursive: true });
   await writeFile(path.join(outDir, home.dir, "index.html"), withFallback);
-  console.log(`pages: wrote ${home.dir}/index.html (${home.lang})`);
+  console.log(`pages: wrote ${home.dir}/index.html (${locale.htmlLang})`);
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type Lang = 'en' | 'es' | 'de';
+export type Lang = 'en' | 'es' | 'de' | 'nl';
 
 /**
  * The built page declares its own language, so the bundle reads it from the
@@ -632,7 +632,172 @@ const de: Strings = {
   crackCenturies: 'Jahrhunderte',
 };
 
-export const STRINGS: Record<Lang, Strings> = { en, es, de };
+const nl: Strings = {
+  tagline: 'VEILIG • PRIVÉ',
+  navGenerator: 'Generator',
+  navChecker: 'Sterkte checken',
+  navAbout: 'Over ons',
+  navFaq: 'FAQ',
+  navContact: 'Contact',
+  navPrivacy: 'Privacy',
+  ctaGenerate: 'Wachtwoord genereren',
+  mobilePrivacy: 'Privacybeleid',
+  mobileGenerate: 'Veilig wachtwoord genereren',
+  menuLabel: 'Menu',
+
+  heroBadge: '100% IN JE BROWSER • WACHTWOORDEN BLIJVEN BIJ JOU',
+  heroTitle1: 'Genereer wachtwoorden.',
+  heroTitle2: 'Blijf beschermd.',
+  heroSub:
+    'Wachtwoordgenerator en -analyse van professioneel niveau. Alles draait lokaal in je browser – de wachtwoorden die je genereert of controleert, worden nooit naar ons verstuurd.',
+  heroStart: 'Begin met genereren',
+  heroCheck: 'Wachtwoordsterkte checken',
+  heroCrypto: 'Gebruikt veilige',
+
+  tool1: 'TOOL 01',
+  genTitle: 'Wachtwoordgenerator',
+  genBadge: 'CRYPTO VEILIG',
+  showPassword: 'Wachtwoord tonen',
+  hidePassword: 'Wachtwoord verbergen',
+  copy: 'KOPIËREN',
+  copied: '✓ GEKOPIEERD',
+  strengthLabel: 'WACHTWOORDSTERKTE',
+  crackTimeLine: (time, bits) => `KRAAKTIJD: ${time} • ${bits} BITS ENTROPIE`,
+  lengthLabel: 'WACHTWOORDLENGTE',
+  chars: 'TEKENS',
+  typesLabel: 'TEKENTYPES',
+  typeUpper: 'Hoofdletters (A–Z)',
+  typeLower: 'Kleine letters (a–z)',
+  typeNumbers: 'Cijfers (0–9)',
+  typeSymbols: 'Symbolen (!@#$)',
+  excludeTitle: 'Vergelijkbare tekens uitsluiten',
+  excludeDesc: 'Verwijdert i, l, 1, L, o, 0 en O om verwarring te voorkomen',
+  generateBtn: 'NIEUW WACHTWOORD GENEREREN',
+  generateHint: 'Druk op Cmd/Ctrl + G om opnieuw te genereren',
+  recent: 'RECENT GEGENEREERD',
+
+  tool2: 'TOOL 02',
+  checkTitle: 'Sterktecheck',
+  checkSub: 'Directe analyse in realtime. Je wachtwoord wordt nergens naartoe gestuurd.',
+  checkPlaceholder: 'Plak of typ een wachtwoord om te analyseren...',
+  checkAria: 'Wachtwoord om te analyseren',
+  hide: 'VERBERGEN',
+  show: 'TONEN',
+  estCrack: 'GESCHATTE KRAAKTIJD',
+  entropy: 'ENTROPIE',
+  bits: 'bits',
+  variety: 'TEKENVARIATIE',
+  recommendations: 'AANBEVELINGEN',
+  emptyState: 'Vul hierboven een wachtwoord in voor een uitgebreide analyse',
+
+  guideLabel: 'GIDS',
+  guideTitle: 'Zo haal je het meeste uit deze tools',
+  guideParas: [
+    'Begin met de generator hierboven. Een lengte van 16 tekens met alle vier tekentypes is voor de meeste accounts een verstandige standaard, en voor e-mail, bankieren en alles waarmee je je andere accounts kunt herstellen zijn 20 tekens of meer de moeite waard. Moet je het wachtwoord zelf typen in plaats van het door een wachtwoordmanager te laten invullen, gebruik dan de [wachtwoordzin-generator](/nl/passphrase-generator.html): zes willekeurige woorden zijn makkelijker te onthouden en ongeveer even sterk als een willekeurige reeks van twaalf tekens.',
+    'Kopieer het wachtwoord rechtstreeks naar een wachtwoordmanager en niet naar een notitie, document of bericht aan jezelf. Omdat KeyGuard Pro niet opslaat wat het genereert, is de kopieerknop de enige overdracht: zodra je het tabblad sluit, is het wachtwoord weg tenzij je het ergens hebt bewaard. Maak je klembord daarna leeg als anderen het apparaat gebruiken.',
+    'De sterktecheck is bedoeld voor wachtwoorden die je al hebt. Hij telt de aanwezige tekentypes, schat de entropie uit de lengte en de grootte van de tekenset en trekt daarna punten af voor veelvoorkomende woorden, herhaalde tekens en reeksen zoals abc of 123. De getoonde kraaktijd gaat uit van een snelle offlineaanval met tien miljard pogingen per seconde, dus zie die als een ruwe richtlijn en niet als een belofte. Een lang wachtwoord van voorspelbare woorden kan hoger scoren dan het verdient, en daarom biedt de site ook de [datalek-check](/nl/breach-check.html): die laat zien of een wachtwoord dat je al gebruikt in gelekte data is opgedoken, zonder het wachtwoord zelf ergens naartoe te sturen.',
+    'Wil je de redenering erachter nalezen, dan behandelen de [gidsen over wachtwoordveiligheid](/nl/guides.html) [entropie](/nl/guides/password-entropy-explained.html), [wachtwoordzinnen](/nl/guides/passphrases-vs-random-passwords.html), [wachtwoordmanagers](/nl/guides/password-managers-explained.html), [tweestapsverificatie](/nl/guides/two-factor-authentication-setup.html) en wat je moet doen [na een datalek](/nl/guides/what-to-do-after-a-data-breach.html). De [FAQ](/nl/faq.html) beantwoordt de korte vragen, waaronder of de generator echt willekeurig is en of het veilig is een wachtwoord in de check te typen.',
+    'Eén grens is het vermelden waard: geen enkele sterktebeoordeling kan je vertellen of een bepaald account wordt overgenomen. Ze ziet de opslag van de site niet, je apparaat niet en de mensen om je heen niet. Wat ze wel kan, is je helpen de zwaktes te vermijden die aanvallers als eerste proberen, en een lang, uniek wachtwoord te combineren met een tweede factor waar een dienst die aanbiedt.',
+  ],
+
+  missionLabel: 'ONZE MISSIE',
+  aboutTitle: 'Over KeyGuard Pro',
+  aboutParas: [
+    'KeyGuard Pro bestaat om sterke wachtwoorden de makkelijke keuze te maken. De tools zijn gratis, draaien in je browser en vragen geen account, dus er is geen profiel om op te bouwen en niets om je voor aan te melden.',
+    'De site wordt gebouwd en onderhouden door Kent Williams, die de gidsen schrijft en de e-mail beantwoordt. De [pagina Over ons](/nl/about.html) legt uit hoe de tools werken en hoe de inhoud actueel blijft.',
+    'Elk wachtwoord dat je genereert en elke sterkteanalyse gebeurt volledig in je browser. We zien, bewaren of versturen je wachtwoorden nooit – ook niet naar onze servers.',
+    'Gemaakt voor alledaagse gebruikers, journalisten, ontwikkelaars en professionals die het hoogste niveau van veiligheid in de browser eisen.',
+  ],
+
+  faqLabel: 'HELPCENTRUM',
+  faqTitle: 'Veelgestelde vragen',
+  faq: [
+    {
+      q: 'Hoe maak ik een veilig wachtwoord?',
+      a: 'Gebruik minstens 14 tekens. Combineer hoofdletters, kleine letters, cijfers en symbolen. Vermijd woordenboekwoorden, persoonlijke gegevens en herhaalde tekens. De generator op deze pagina doet dat automatisch voor je.',
+    },
+    {
+      q: 'Is KeyGuard Pro echt privé?',
+      a: 'Ja. Het genereren en analyseren van wachtwoorden gebeurt in je browser met JavaScript, en de wachtwoorden die je typt worden nooit naar onze servers gestuurd. De pagina laadt privacyvriendelijke geaggregeerde statistieken die niet kunnen zien wat je invoert. Na het laden werken de tools ook offline.',
+    },
+    {
+      q: 'Waarom zou ik de wachtwoordgenerator gebruiken?',
+      a: 'Mensen zijn slecht in het bedenken van willekeurige wachtwoorden. Onze tool gebruikt cryptografisch veilige toevalsgetallen (window.crypto) om echt onvoorspelbare wachtwoorden te maken die brute-forceaanvallen weerstaan.',
+    },
+    {
+      q: 'Hoe nauwkeurig is de sterktecheck?',
+      a: 'Hij gebruikt entropieberekeningen die in de sector gangbaar zijn en herkent veelvoorkomende patronen. Geen enkele schatter is perfect, maar hij geeft betrouwbare richting die dicht bij moderne kraaktechnieken ligt.',
+    },
+    {
+      q: 'Kan ik deze wachtwoorden overal voor gebruiken?',
+      a: 'Ja – maar we raden sterk een eigen wachtwoordmanager aan (zoals Bitwarden, 1Password en vergelijkbare), zodat je ze nooit hoeft te onthouden. Gebruik voor elk account een eigen wachtwoord.',
+    },
+  ],
+
+  privacyTitle: 'Privacybeleid',
+  privacyUpdated: 'LAATST BIJGEWERKT • 26 NOVEMBER 2026',
+  privacyParas: [
+    '**Wachtwoorden worden in je browser gegenereerd en gecontroleerd.** Ze worden niet naar KeyGuard Pro gestuurd en niet door ons opgeslagen. De korte lijst met recente wachtwoorden leeft alleen in het geheugen van dit open tabblad en verdwijnt bij het herladen.',
+    'De enige uitzondering op de site is de [datalek-check](/nl/breach-check.html), die de eerste vijf tekens van een lokaal berekende hash naar Have I Been Pwned stuurt en het resultaat op je apparaat vergelijkt. Die pagina legt de methode volledig uit.',
+  ],
+  privacyAnalyticsTitle: 'Analyse en advertenties',
+  privacyAnalyticsBody:
+    'De site laadt Google Analytics voor geaggregeerde paginastatistieken en Google AdSense voor advertenties. Google en zijn partners kunnen cookies gebruiken om advertenties te tonen op basis van je eerdere bezoeken aan deze of andere sites. Deze diensten ontvangen niet wat je in de tools typt.',
+  privacyOptOut:
+    'Je kunt gepersonaliseerde advertenties uitzetten in de [Google-advertentie-instellingen](https://adssettings.google.com). Het volledige [privacybeleid](/nl/privacy-policy.html) en het [cookiebeleid](/nl/cookies.html) behandelen toestemming, cookies en verwijderverzoeken.',
+  privacyFooterDate: 'Laatst bijgewerkt: 26 november 2026.',
+  close: 'Sluiten',
+
+  supportLabel: 'SUPPORT',
+  contactTitle: 'Contact',
+  contactSub: 'KeyGuard Pro wordt gerund door Kent Williams, dus e-mail is de snelste manier om hem te bereiken.',
+  contactLead: 'Vragen, foutmeldingen, correcties en verzoeken over privacy of advertenties:',
+  contactReply:
+    'We proberen binnen twee werkdagen te antwoorden. Stuur nooit een echt wachtwoord: we hebben er geen nodig om te helpen en we kunnen er geen herstellen, omdat de site het niet opslaat.',
+  contactNoForm:
+    'Deze pagina heeft geen contactformulier, dus er wordt hier niets van wat je schrijft verzameld. Het [privacybeleid](/nl/privacy-policy.html) legt uit hoe met gegevens wordt omgegaan.',
+
+  footerBlurb: 'Gratis, privé wachtwoordtools in je browser. Gebouwd om je te beschermen.',
+  footerAbout: 'Over ons',
+  footerFaq: 'FAQ',
+  footerContact: 'Contact',
+  footerPrivacy: 'Privacybeleid',
+  footerCookie: 'Cookiebeleid',
+  footerTerms: 'Voorwaarden',
+  footerSummary: 'Privé-overzicht',
+  copyright: 'Alle rechten voorbehouden.',
+  footerBestPractice:
+    '**Beste praktijken voor veiligheid:** gebruik een wachtwoordmanager. Hergebruik wachtwoorden niet op verschillende sites. Zet tweestapsverificatie aan waar dat kan. Een sterk, uniek wachtwoord is je eerste verdediging tegen accountovername.',
+
+  strengthNoPassword: 'Geen wachtwoord',
+  strengthExcellent: 'Uitstekend',
+  strengthStrong: 'Sterk',
+  strengthGood: 'Goed',
+  strengthFair: 'Redelijk',
+  strengthVeryWeak: 'Zeer zwak',
+
+  enterPassword: 'Vul een wachtwoord in om te analyseren',
+  fbLength: 'Gebruik minstens 12 tekens voor meer veiligheid',
+  fbUpper: 'Voeg hoofdletters toe',
+  fbLower: 'Voeg kleine letters toe',
+  fbNumber: 'Gebruik cijfers',
+  fbSymbol: 'Voeg symbolen toe voor meer entropie',
+  fbRepeated: 'Vermijd herhaalde tekens zoals "aaa"',
+  fbSequential: 'Vermijd reeksen (abc, 123)',
+  fbDictionary: 'Vermijd veelvoorkomende woordenboekwoorden',
+  fbExcellent: 'Uitstekend wachtwoord! Denk aan een wachtwoordmanager',
+  fbStrong: 'Sterk wachtwoord – goed gedaan!',
+
+  crackInstant: 'Direct',
+  crackMinute: '< 1 minuut',
+  crackMinutes: (n) => `${n} minuten`,
+  crackHours: (n) => `${n} uur`,
+  crackDays: (n) => `${n} dagen`,
+  crackYears: (n) => `${n} jaar`,
+  crackCenturies: 'Eeuwen',
+};
+
+export const STRINGS: Record<Lang, Strings> = { en, es, de, nl };
 
 /** Turns "text with [a link](/path)" into React nodes, so links survive translation. */
 export function rich(text: string): React.ReactNode[] {

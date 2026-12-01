@@ -583,6 +583,139 @@ const homes = [
       </main>
     </div>`,
   },
+  {
+    dir: "pt",
+    lang: "pt",
+    title: "Gerador de senhas fortes grátis | KeyGuard Pro",
+    description:
+      "Gerador de senhas aleatórias e análise de força gratuitos: crie senhas fortes e meça a entropia no seu navegador, sem guardar nada.",
+    social:
+      "Gere senhas e frases secretas fortes e confira a força em tempo real. Tudo acontece no seu navegador, nada é guardado.",
+    structured:
+      "Gerador de senhas aleatórias e analisador de força em tempo real que cria senhas fortes e seguras inteiramente no seu navegador.",
+    fallback: `    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#0f172a;">
+        <nav aria-label="Navegação principal" style="display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;margin-bottom:16px;">
+          <a href="/pt/">Gerador</a>
+          <a href="/pt/breach-check.html">Verificação de vazamento</a>
+          <a href="/pt/guides.html">Guias</a>
+          <a href="/pt/faq.html">Perguntas frequentes</a>
+          <a href="/pt/about.html">Sobre</a>
+          <a href="/pt/contact.html">Contato</a>
+          <a href="/pt/privacy-policy.html">Privacidade</a>
+          <a href="/pt/terms.html">Termos</a>
+        </nav>
+        <select aria-label="Idioma" onchange="location.href=this.value" style="margin-bottom:16px;padding:3px 6px;border-radius:8px;border:1px solid #cbd5e1;"></select>
+        <header>
+          <h1>KeyGuard Pro: gerador de senhas aleatórias e análise de força</h1>
+          <p>Gere senhas fortes no seu navegador e veja em tempo real a entropia das que você já usa. Tudo roda no seu aparelho: nem as senhas geradas nem as que você analisa são enviadas a um servidor.</p>
+        </header>
+
+        <section>
+          <h2>O que você pode fazer com este gerador gratuito</h2>
+          <p>Estas são as quatro coisas para que esta página serve, e nenhuma delas envia algo para fora do seu aparelho.</p>
+          <ul>
+            <li><strong>Gere senhas fortes e aleatórias</strong> com o comprimento que escolher, maiúsculas, minúsculas, números e símbolos.</li>
+            <li><strong>Confira a força em tempo real</strong> com o analisador integrado e veja uma estimativa da entropia enquanto digita.</li>
+            <li><strong>Fique privado.</strong> Todo o processamento acontece no seu aparelho com o gerador de números aleatórios criptográficos do navegador.</li>
+            <li><strong>Use de graça</strong>, sem conta e sem cadastro.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Como criar uma senha forte</h2>
+          <p>A força de uma senha depende sobretudo do comprimento e da imprevisibilidade. Senhas mais longas são exponencialmente mais difíceis de adivinhar, e as geradas ao acaso evitam os padrões que os atacantes procuram.</p>
+          <ul>
+            <li>Use pelo menos 14 a 16 caracteres nas contas importantes.</li>
+            <li>Combine maiúsculas, minúsculas, números e símbolos.</li>
+            <li>Evite nomes, datas de nascimento, sequências de teclas e palavras comuns.</li>
+            <li>Use uma senha diferente para cada conta.</li>
+            <li>Guarde as senhas em um gerenciador confiável em vez de reutilizá-las.</li>
+            <li>Ative a autenticação em dois fatores onde ela for oferecida.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Perguntas frequentes</h2>
+
+          <h3>O KeyGuard Pro é seguro?</h3>
+          <p>Sim. As senhas são geradas e analisadas inteiramente no seu navegador. O KeyGuard Pro não transmite nem guarda nada do que você digita ou gera. A única exceção é a página opcional de <a href="/pt/breach-check.html">verificação de vazamento</a>: ela envia apenas os cinco primeiros caracteres de um hash de mão única ao serviço Have I Been Pwned e compara o resultado no seu aparelho.</p>
+
+          <h3>Este gerador é realmente aleatório?</h3>
+          <p>Sim. O KeyGuard Pro usa o gerador de números aleatórios criptográficos do navegador (window.crypto.getRandomValues), a mesma fonte que os navegadores usam para seus recursos de segurança, em vez de uma chamada previsível a Math.random().</p>
+
+          <h3>O que é a entropia de uma senha?</h3>
+          <p>A entropia mede a imprevisibilidade de uma senha, em bits. Quanto mais bits de entropia, mais tentativas um atacante precisa para quebrá-la.</p>
+
+          <h3>Qual deve ser o comprimento da minha senha?</h3>
+          <p>Para a maioria das contas, 14 caracteres aleatórios ou mais são uma boa base. Use senhas ainda mais longas para e-mail, banco e a senha principal de um gerenciador de senhas.</p>
+        </section>
+
+        <section>
+          <h2>Como a força de uma senha é medida</h2>
+          <p>O KeyGuard Pro estima a força como entropia, em bits. Para uma senha feita de caracteres escolhidos ao acaso, a entropia é o comprimento multiplicado pelo logaritmo na base 2 do tamanho do conjunto de caracteres. Cada bit extra dobra o número de tentativas de que um atacante precisa. A tabela mostra a rapidez com que comprimento e variedade se acumulam.</p>
+          <table style="border-collapse:collapse;width:100%;font-size:.95rem;">
+            <thead>
+              <tr><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Senha</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Entropia</th><th align="left" style="border-bottom:1px solid #94a3b8;padding:6px;">Tempo médio para adivinhar</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:6px;">PIN de 8 dígitos</td><td style="padding:6px;">26,6 bits</td><td style="padding:6px;">Menos de um segundo</td></tr>
+              <tr><td style="padding:6px;">4 palavras de dicionário aleatórias</td><td style="padding:6px;">51,7 bits</td><td style="padding:6px;">Cerca de 2 dias</td></tr>
+              <tr><td style="padding:6px;">12 minúsculas aleatórias</td><td style="padding:6px;">56,4 bits</td><td style="padding:6px;">Cerca de 55 dias</td></tr>
+              <tr><td style="padding:6px;">12 letras e números aleatórios</td><td style="padding:6px;">71,5 bits</td><td style="padding:6px;">Cerca de 5.000 anos</td></tr>
+              <tr><td style="padding:6px;">6 palavras de dicionário aleatórias</td><td style="padding:6px;">77,5 bits</td><td style="padding:6px;">Cerca de 350.000 anos</td></tr>
+              <tr><td style="padding:6px;">16 caracteres aleatórios, todos os tipos</td><td style="padding:6px;">104,9 bits</td><td style="padding:6px;">Dezenas de trilhões de anos</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.9rem;">
+            Os tempos são uma ilustração, não uma previsão. Eles supõem um atacante que roubou um banco de senhas com hash rápido e consegue testar dez bilhões de tentativas por segundo, e usam metade das combinações possíveis como média. Sites bem projetados usam hash lento, o que torna os ataques reais bem mais lentos, e senhas escolhidas por pessoas são muito mais fracas que senhas aleatórias do mesmo comprimento.
+          </p>
+        </section>
+
+        <section>
+          <h2>Senhas aleatórias ou frases secretas</h2>
+          <p>Uma sequência aleatória como <em>vK9#mQ2!xT7p</em> concentra muita entropia em poucos caracteres, mas é difícil de digitar e de lembrar. Uma frase secreta feita de várias palavras escolhidas ao acaso é mais longa, mas mais fácil de memorizar. Seis palavras sorteadas de uma lista de 7.776 chegam a cerca de 77 bits, comparáveis a uma senha de 12 caracteres aleatórios misturando letras e números.</p>
+          <p>O essencial é que a escolha seja aleatória. Uma frase inventada por você, a letra de uma música ou uma citação seguem padrões que os atacantes tentam primeiro e são bem mais fracas do que o comprimento sugere.</p>
+        </section>
+
+        <section>
+          <h2>Como os atacantes adivinham senhas</h2>
+          <ul>
+            <li><strong>Preenchimento de credenciais:</strong> tentar em muitos sites uma senha vazada em um só. É por isso que cada conta precisa da sua própria senha.</li>
+            <li><strong>Ataques de dicionário e de regras:</strong> testar palavras comuns com mudanças previsíveis como “P@ssw0rd” ou um “1!” no fim.</li>
+            <li><strong>Força bruta:</strong> tentar todas as combinações. Só senhas longas e aleatórias resistem.</li>
+            <li><strong>Phishing:</strong> levar você a digitar uma senha em uma página falsa. Nenhuma senha impede isso, mas a autenticação em dois fatores e as chaves de acesso ajudam.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>O que o KeyGuard Pro não faz</h2>
+          <p>O KeyGuard Pro não guarda, sincroniza nem memoriza suas senhas: portanto, você precisa conservar cada senha gerada, de preferência em um gerenciador de senhas. A nota de força é uma estimativa baseada no comprimento e na variedade de caracteres; ela não consegue saber se uma senha que você escolheu apareceu em um vazamento de dados. Se um site oferece chaves de acesso, elas costumam ser mais seguras que qualquer senha.</p>
+        </section>
+
+        <section>
+          <h2>Onde ler mais</h2>
+          <p>Os <a href="/pt/guides.html">guias de segurança de senhas</a> explicam entropia, frases secretas, gerenciadores de senhas, autenticação em dois fatores e o que fazer depois de um vazamento de dados. Experimente o <a href="/pt/passphrase-generator.html">gerador de frases secretas</a> se precisar de uma senha que você tenha de lembrar, ou a <a href="/pt/breach-check.html">verificação de vazamento</a> para uma senha que você já usa.</p>
+        </section>
+
+        <noscript>
+          <p><strong>O KeyGuard Pro precisa de JavaScript</strong> para gerar senhas e conferir a força delas. Ative o JavaScript no seu navegador e recarregue a página.</p>
+        </noscript>
+        <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:.9rem;">
+          <a href="/pt/passphrase-generator.html">Gerador de frases secretas</a> &middot;
+          <a href="/pt/breach-check.html">Verificação de vazamento</a> &middot;
+          <a href="/pt/guides.html">Guias</a> &middot;
+          <a href="/pt/faq.html">Perguntas frequentes</a> &middot;
+          <a href="/pt/about.html">Sobre</a> &middot;
+          <a href="/pt/contact.html">Contato</a> &middot;
+          <a href="/pt/privacy-policy.html">Privacidade</a> &middot;
+          <a href="/pt/cookies.html">Cookies</a> &middot;
+          <a href="/pt/terms.html">Termos</a>
+          <div style="margin-top:8px;">&copy; 2026 KeyGuard Pro &middot; Criado por Kent Williams</div>
+        </footer>
+      </main>
+    </div>`,
+  },
 ];
 
 const englishHome = await readFile(path.join(outDir, "index.html"), "utf8");

@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type Lang = 'en' | 'es' | 'de' | 'nl' | 'fr';
+export type Lang = 'en' | 'es' | 'de' | 'nl' | 'fr' | 'pt';
 
 /**
  * The built page declares its own language, so the bundle reads it from the
@@ -962,7 +962,172 @@ const fr: Strings = {
   crackCenturies: 'Des siècles',
 };
 
-export const STRINGS: Record<Lang, Strings> = { en, es, de, nl, fr };
+const pt: Strings = {
+  tagline: 'SEGURO • PRIVADO',
+  navGenerator: 'Gerador',
+  navChecker: 'Análise de força',
+  navAbout: 'Sobre',
+  navFaq: 'Perguntas frequentes',
+  navContact: 'Contato',
+  navPrivacy: 'Privacidade',
+  ctaGenerate: 'Gerar senha',
+  mobilePrivacy: 'Política de privacidade',
+  mobileGenerate: 'Gerar senha segura',
+  menuLabel: 'Menu',
+
+  heroBadge: '100% NO SEU NAVEGADOR • AS SENHAS NÃO SAEM DELE',
+  heroTitle1: 'Gere senhas.',
+  heroTitle2: 'Fique protegido.',
+  heroSub:
+    'Gerador e analisador de senhas de nível profissional. Tudo roda localmente no seu navegador — as senhas que você gera ou analisa nunca são enviadas para nós.',
+  heroStart: 'Começar a gerar',
+  heroCheck: 'Analisar a força da senha',
+  heroCrypto: 'Usa',
+
+  tool1: 'FERRAMENTA 01',
+  genTitle: 'Gerador de senhas',
+  genBadge: 'CRIPTO SEGURO',
+  showPassword: 'Mostrar senha',
+  hidePassword: 'Ocultar senha',
+  copy: 'COPIAR',
+  copied: '✓ COPIADA',
+  strengthLabel: 'FORÇA DA SENHA',
+  crackTimeLine: (time, bits) => `TEMPO DE QUEBRA: ${time} • ${bits} BITS DE ENTROPIA`,
+  lengthLabel: 'COMPRIMENTO DA SENHA',
+  chars: 'CARACTERES',
+  typesLabel: 'TIPOS DE CARACTERE',
+  typeUpper: 'Maiúsculas (A–Z)',
+  typeLower: 'Minúsculas (a–z)',
+  typeNumbers: 'Números (0–9)',
+  typeSymbols: 'Símbolos (!@#$)',
+  excludeTitle: 'Excluir caracteres parecidos',
+  excludeDesc: 'Remove i, l, 1, L, o, 0 e O para evitar confusão',
+  generateBtn: 'GERAR NOVA SENHA',
+  generateHint: 'Pressione Cmd/Ctrl + G para gerar de novo',
+  recent: 'GERADAS RECENTEMENTE',
+
+  tool2: 'FERRAMENTA 02',
+  checkTitle: 'Análise de força',
+  checkSub: 'Análise instantânea em tempo real. Sua senha nunca é enviada para lugar nenhum.',
+  checkPlaceholder: 'Cole ou digite uma senha para analisar...',
+  checkAria: 'Senha a analisar',
+  hide: 'OCULTAR',
+  show: 'MOSTRAR',
+  estCrack: 'TEMPO DE QUEBRA ESTIMADO',
+  entropy: 'ENTROPIA',
+  bits: 'bits',
+  variety: 'VARIEDADE DE CARACTERES',
+  recommendations: 'RECOMENDAÇÕES',
+  emptyState: 'Digite uma senha acima para ver uma análise detalhada',
+
+  guideLabel: 'GUIA',
+  guideTitle: 'Como aproveitar ao máximo estas ferramentas',
+  guideParas: [
+    'Comece pelo gerador acima. Um comprimento de 16 caracteres com os quatro tipos selecionados é uma escolha sensata para a maioria das contas, e 20 ou mais valem o comprimento extra para e-mail, banco e tudo que possa redefinir suas outras contas. Se você precisa digitar a senha em vez de deixar um gerenciador preenchê-la, use o [gerador de frases secretas](/pt/passphrase-generator.html): seis palavras aleatórias são mais fáceis de lembrar e quase tão fortes quanto uma sequência aleatória de doze caracteres.',
+    'Copie a senha direto para um gerenciador de senhas, e não para uma nota, um documento ou uma mensagem para você mesmo. Como o KeyGuard Pro não guarda o que gera, o botão de copiar é a única passagem: ao fechar a aba, a senha desaparece, a menos que você a tenha salvado em algum lugar. Limpe a área de transferência depois, se outras pessoas usam o aparelho.',
+    'O analisador de força serve para senhas que você já tem. Ele conta os tipos de caractere presentes, estima a entropia a partir do comprimento e do tamanho do conjunto de caracteres e depois aplica penalidades para palavras comuns, caracteres repetidos e sequências como abc ou 123. O tempo de quebra mostrado ao lado da nota supõe um ataque offline rápido a dez bilhões de tentativas por segundo, então trate-o como uma orientação aproximada e não como uma promessa. Uma senha longa feita de palavras previsíveis pode pontuar mais do que merece, e é por isso que o site também oferece a [verificação de vazamento](/pt/breach-check.html): ela diz se uma senha que você já usa apareceu em dados vazados, sem nunca enviar a senha para lugar nenhum.',
+    'Se quiser o raciocínio por trás disso, os [guias de segurança de senhas](/pt/guides.html) tratam de [entropia](/pt/guides/password-entropy-explained.html), [frases secretas](/pt/guides/passphrases-vs-random-passwords.html), [gerenciadores de senhas](/pt/guides/password-managers-explained.html), [autenticação em dois fatores](/pt/guides/two-factor-authentication-setup.html) e do que fazer [depois de um vazamento de dados](/pt/guides/what-to-do-after-a-data-breach.html). As [perguntas frequentes](/pt/faq.html) respondem às dúvidas curtas, incluindo se o gerador é realmente aleatório e se é seguro digitar uma senha no analisador.',
+    'Um limite que vale dizer com clareza: nenhuma nota de força pode dizer se uma conta específica será comprometida. Ela não vê o armazenamento do site, o seu aparelho nem as pessoas ao seu redor. O que ela pode fazer é ajudar você a evitar as fraquezas que os atacantes tentam primeiro e a combinar uma senha longa e única com um segundo fator em todo lugar onde um serviço o oferece.',
+  ],
+
+  missionLabel: 'NOSSA MISSÃO',
+  aboutTitle: 'Sobre o KeyGuard Pro',
+  aboutParas: [
+    'O KeyGuard Pro existe para fazer das senhas fortes a escolha fácil. As ferramentas são gratuitas, rodam no seu navegador e não exigem conta, o que significa que não há perfil a construir nem nada para se cadastrar.',
+    'Ele é mantido por Kent Williams, que escreve os guias e responde aos e-mails. A [página Sobre](/pt/about.html) explica como as ferramentas funcionam e como o conteúdo é mantido atualizado.',
+    'Cada senha que você gera e cada análise de força acontecem inteiramente no seu navegador. Nunca vemos, guardamos ou transmitimos suas senhas — nem mesmo para nossos servidores.',
+    'Feito para usuários do dia a dia, jornalistas, desenvolvedores e profissionais que exigem o mais alto padrão de segurança no lado do cliente.',
+  ],
+
+  faqLabel: 'CENTRAL DE AJUDA',
+  faqTitle: 'Perguntas frequentes',
+  faq: [
+    {
+      q: 'Como crio uma senha segura?',
+      a: 'Use no mínimo 14 caracteres. Combine maiúsculas, minúsculas, números e símbolos. Evite palavras de dicionário, informações pessoais e caracteres repetidos. O gerador desta página faz tudo isso por você automaticamente.',
+    },
+    {
+      q: 'O KeyGuard Pro é realmente privado?',
+      a: 'Sim. A geração e a análise das senhas acontecem no seu navegador com JavaScript, e as senhas que você digita nunca são enviadas aos nossos servidores. A página carrega estatísticas agregadas que respeitam a privacidade e que não conseguem ver o que você digita. As ferramentas também funcionam sem internet depois que a página carrega.',
+    },
+    {
+      q: 'Por que devo usar o gerador de senhas?',
+      a: 'As pessoas são ruins em criar senhas aleatórias. Nossa ferramenta usa geração de números aleatórios criptograficamente segura (window.crypto) para criar senhas realmente imprevisíveis que resistem a ataques de força bruta.',
+    },
+    {
+      q: 'Qual é a precisão do analisador de força?',
+      a: 'Ele usa cálculos de entropia padrão do setor e detecta padrões comuns. Nenhum estimador é perfeito, mas ele dá uma orientação confiável que se aproxima bastante das técnicas modernas de quebra de senhas.',
+    },
+    {
+      q: 'Posso usar estas senhas em tudo?',
+      a: 'Sim — mas recomendamos fortemente usar um gerenciador de senhas dedicado (como Bitwarden, 1Password etc.) para nunca precisar lembrá-las. Use uma senha diferente para cada conta.',
+    },
+  ],
+
+  privacyTitle: 'Política de privacidade',
+  privacyUpdated: 'ÚLTIMA ATUALIZAÇÃO • 26 DE NOVEMBRO DE 2026',
+  privacyParas: [
+    '**As senhas são geradas e analisadas no seu navegador.** Elas não são enviadas ao KeyGuard Pro e não são guardadas por nós. A pequena lista de senhas recentes existe apenas na memória desta aba aberta e desaparece quando você recarrega.',
+    'A única exceção no site é a [verificação de vazamento](/pt/breach-check.html), que envia os cinco primeiros caracteres de um hash calculado localmente ao Have I Been Pwned e compara o resultado no seu aparelho. Essa página explica o método em detalhe.',
+  ],
+  privacyAnalyticsTitle: 'Análise e publicidade',
+  privacyAnalyticsBody:
+    'O site carrega o Google Analytics para estatísticas agregadas de páginas e o Google AdSense para publicidade. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas anteriores a este ou a outros sites. Esses serviços não recebem o que você digita nas ferramentas.',
+  privacyOptOut:
+    'Você pode desativar a publicidade personalizada nas [configurações de anúncios do Google](https://adssettings.google.com). A [Política de privacidade](/pt/privacy-policy.html) completa e a [Política de cookies](/pt/cookies.html) tratam de consentimento, cookies e pedidos de exclusão.',
+  privacyFooterDate: 'Última atualização: 26 de novembro de 2026.',
+  close: 'Fechar',
+
+  supportLabel: 'SUPORTE',
+  contactTitle: 'Contato',
+  contactSub: 'O KeyGuard Pro é mantido por Kent Williams, então o e-mail é a forma mais rápida de falar com ele.',
+  contactLead: 'Dúvidas, relatos de bugs, correções e pedidos sobre privacidade ou publicidade:',
+  contactReply:
+    'Pretendemos responder em até dois dias úteis. Nunca envie uma senha real: não precisamos dela para ajudar e não conseguimos recuperar senha alguma, porque o site não a guarda.',
+  contactNoForm:
+    'Esta página não tem formulário de contato, então nada do que você escreve é coletado aqui. A [Política de privacidade](/pt/privacy-policy.html) explica como os dados são tratados.',
+
+  footerBlurb: 'Ferramentas de senhas gratuitas, privadas e no seu navegador. Feitas para proteger você.',
+  footerAbout: 'Sobre',
+  footerFaq: 'Perguntas frequentes',
+  footerContact: 'Contato',
+  footerPrivacy: 'Política de privacidade',
+  footerCookie: 'Política de cookies',
+  footerTerms: 'Termos',
+  footerSummary: 'Resumo de privacidade',
+  copyright: 'Todos os direitos reservados.',
+  footerBestPractice:
+    '**Boas práticas de cibersegurança:** use um gerenciador de senhas. Nunca reutilize senhas entre sites. Ative a autenticação em dois fatores sempre que possível. Uma senha forte e única é sua primeira linha de defesa contra a tomada de contas.',
+
+  strengthNoPassword: 'Sem senha',
+  strengthExcellent: 'Excelente',
+  strengthStrong: 'Forte',
+  strengthGood: 'Boa',
+  strengthFair: 'Razoável',
+  strengthVeryWeak: 'Muito fraca',
+
+  enterPassword: 'Digite uma senha para analisar',
+  fbLength: 'Use pelo menos 12 caracteres para mais segurança',
+  fbUpper: 'Adicione letras maiúsculas',
+  fbLower: 'Adicione letras minúsculas',
+  fbNumber: 'Inclua números',
+  fbSymbol: 'Adicione símbolos para mais entropia',
+  fbRepeated: 'Evite caracteres repetidos como “aaa”',
+  fbSequential: 'Evite sequências (abc, 123)',
+  fbDictionary: 'Evite palavras comuns de dicionário',
+  fbExcellent: 'Senha excelente! Considere usar um gerenciador de senhas',
+  fbStrong: 'Senha forte — bom trabalho!',
+
+  crackInstant: 'Imediato',
+  crackMinute: '< 1 minuto',
+  crackMinutes: (n) => `${n} minutos`,
+  crackHours: (n) => `${n} horas`,
+  crackDays: (n) => `${n} dias`,
+  crackYears: (n) => `${n} anos`,
+  crackCenturies: 'Séculos',
+};
+
+export const STRINGS: Record<Lang, Strings> = { en, es, de, nl, fr, pt };
 
 /** Turns "text with [a link](/path)" into React nodes, so links survive translation. */
 export function rich(text: string): React.ReactNode[] {

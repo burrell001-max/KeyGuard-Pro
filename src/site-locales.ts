@@ -43,3 +43,66 @@ export const homeLocales = (): SiteLocale[] =>
     if (b.path === '/') return 1;
     return a.path.localeCompare(b.path);
   });
+
+/**
+ * Guide links in the home page footer. Labels are the card headings already
+ * used on the translated guide pages, so the home page links to the guides in
+ * the same words the guides themselves use. Hrefs carry no locale prefix;
+ * the page adds it.
+ */
+export const GUIDE_LINKS: Record<string, { heading: string; links: { href: string; label: string }[] }> = {
+  en: {
+    heading: 'Guides',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: 'Password Entropy Explained' },
+      { href: '/guides/password-managers-explained.html', label: 'Password Managers Explained' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Two-Factor Authentication Setup' },
+      { href: '/guides/master-password-guide.html', label: 'How to Create a Strong Master Password' },
+    ],
+  },
+  de: {
+    heading: 'Ratgeber',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: 'Passwortentropie erklärt' },
+      { href: '/guides/password-managers-explained.html', label: 'Passwortmanager erklärt' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Zwei-Faktor-Authentifizierung einrichten' },
+      { href: '/guides/master-password-guide.html', label: 'Ein starkes Master-Passwort erstellen' },
+    ],
+  },
+  es: {
+    heading: 'Guías',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: 'La entropía de las contraseñas explicada' },
+      { href: '/guides/password-managers-explained.html', label: 'Los gestores de contraseñas explicados' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Configurar la autenticación en dos pasos' },
+      { href: '/guides/master-password-guide.html', label: 'Cómo crear una contraseña maestra fuerte' },
+    ],
+  },
+  fr: {
+    heading: 'Guides',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: "L'entropie des mots de passe expliquée" },
+      { href: '/guides/password-managers-explained.html', label: 'Les gestionnaires de mots de passe expliqués' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Mettre en place la double authentification' },
+      { href: '/guides/master-password-guide.html', label: 'Comment créer un mot de passe principal solide' },
+    ],
+  },
+  nl: {
+    heading: 'Gidsen',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: 'Wachtwoordentropie uitgelegd' },
+      { href: '/guides/password-managers-explained.html', label: 'Wachtwoordmanagers uitgelegd' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Tweestapsverificatie instellen' },
+      { href: '/guides/master-password-guide.html', label: 'Een sterk masterwachtwoord maken' },
+    ],
+  },
+  pt: {
+    heading: 'Guias',
+    links: [
+      { href: '/guides/password-entropy-explained.html', label: 'A entropia das senhas explicada' },
+      { href: '/guides/password-managers-explained.html', label: 'Gerenciadores de senhas explicados' },
+      { href: '/guides/two-factor-authentication-setup.html', label: 'Como ativar a autenticação em dois fatores' },
+      { href: '/guides/master-password-guide.html', label: 'Como criar uma senha principal forte' },
+    ],
+  },
+};

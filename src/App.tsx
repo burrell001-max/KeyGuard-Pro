@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { STRINGS, getLang, rich, type Strings } from './i18n';
-import { SITE_LOCALES, homeLocales } from './site-locales';
+import { SITE_LOCALES, GUIDE_LINKS, homeLocales } from './site-locales';
 
 // Types
 interface PasswordOptions {
@@ -884,6 +884,16 @@ const KeyGuardPro: React.FC = () => {
             </div>
 
             <div className="flex flex-col md:items-end text-sm">
+              {GUIDE_LINKS[lang] && (
+                <div className="mb-4 md:text-right">
+                  <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">{GUIDE_LINKS[lang].heading}</div>
+                  <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400 md:justify-end max-w-md">
+                    {GUIDE_LINKS[lang].links.map((guide) => (
+                      <a key={guide.href} href={pageHref(guide.href)} className="hover:text-white">{guide.label}</a>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400">
                 <a href={pageHref('/about.html')} className="hover:text-white">{t.footerAbout}</a>
                 <a href={pageHref('/faq.html')} className="hover:text-white">{t.footerFaq}</a>

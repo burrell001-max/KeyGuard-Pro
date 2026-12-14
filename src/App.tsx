@@ -605,7 +605,7 @@ const KeyGuardPro: React.FC = () => {
             <div className="space-y-7">
               {/* Length Slider */}
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-3 max-[359px]:flex-wrap max-[359px]:gap-2">
                   <label className="text-sm font-medium text-slate-300">{t.lengthLabel}</label>
                   <div className="flex items-center gap-3">
                     <input

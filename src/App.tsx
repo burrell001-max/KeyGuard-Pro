@@ -533,7 +533,7 @@ const KeyGuardPro: React.FC = () => {
           {/* PASSWORD GENERATOR — CORE TOOL 1 */}
           <div id="generator" className="lg:col-span-3 min-w-0 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
             <div className="flex items-start justify-between mb-8">
-              <div>
+              <div className="max-[359px]:min-w-0">
                 <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool1}</div>
                 <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter break-words">{t.genTitle}</h2>
               </div>

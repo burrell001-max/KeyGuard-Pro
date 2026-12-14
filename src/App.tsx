@@ -535,7 +535,7 @@ const KeyGuardPro: React.FC = () => {
             <div className="flex items-start justify-between mb-8">
               <div className="max-[359px]:min-w-0">
                 <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool1}</div>
-                <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter break-words">{t.genTitle}</h2>
+                <h2 className="text-2xl sm:text-4xl max-[359px]:text-xl max-[359px]:hyphens-auto font-semibold tracking-tighter break-words">{t.genTitle}</h2>
               </div>
               <div className="hidden md:block px-4 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-emerald-400 font-medium self-start mt-1">
                 {t.genBadge}

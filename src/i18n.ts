@@ -25,6 +25,7 @@ export interface Strings {
   mobilePrivacy: string;
   mobileGenerate: string;
   menuLabel: string;
+  langLabel: string;
 
   heroBadge: string;
   heroTitle1: string;
@@ -60,6 +61,11 @@ export interface Strings {
   checkTitle: string;
   checkSub: string;
   checkPlaceholder: string;
+  checkWarning: string;
+  estimateNote: string;
+  navPassphrase: string;
+  navBreach: string;
+  adLabel: string;
   checkAria: string;
   hide: string;
   show: string;
@@ -149,12 +155,13 @@ const en: Strings = {
   mobilePrivacy: 'Privacy Policy',
   mobileGenerate: 'Generate Secure Password',
   menuLabel: 'Menu',
+  langLabel: 'Language',
 
   heroBadge: '100% CLIENT-SIDE • PASSWORDS STAY IN YOUR BROWSER',
   heroTitle1: 'Generate passwords.',
   heroTitle2: 'Stay protected.',
   heroSub:
-    'Professional-grade password generator and analyzer. Everything runs locally in your browser — the passwords you generate or check are never sent to us.',
+    'Free password generator and analyzer. Everything runs locally in your browser — the passwords you generate or check are never sent to us.',
   heroStart: 'Start Generating',
   heroCheck: 'Check Password Strength',
   heroCrypto: 'Uses secure',
@@ -184,7 +191,14 @@ const en: Strings = {
   tool2: 'TOOL 02',
   checkTitle: 'Strength Checker',
   checkSub: 'Instant real-time analysis. Your password is never sent anywhere.',
-  checkPlaceholder: 'Paste or type a password to analyze...',
+  checkPlaceholder: 'Type a test password, not one you use...',
+  checkWarning:
+    'Test with a made-up password. Never type a password you still use into any website, including this one. The result is an educational estimate, not a security guarantee.',
+  estimateNote:
+    'Entropy and crack time are rough estimates, shown for education only. They assume a fast offline attack and cannot know whether a password has leaked. Do not rely on them to judge a real account.',
+  navPassphrase: 'Passphrase generator',
+  navBreach: 'Breach check',
+  adLabel: 'Advertisement',
   checkAria: 'Password to analyze',
   hide: 'HIDE',
   show: 'SHOW',
@@ -200,7 +214,7 @@ const en: Strings = {
   guideParas: [
     'Start with the generator above. A length of 16 characters with all four character types selected is a sensible default for most accounts, and 20 or more is worth the extra length for email, banking and anything that can reset your other accounts. If you have to type the password yourself rather than letting a password manager fill it in, use the [passphrase generator](/passphrase-generator.html) instead: six random words are easier to remember and about as strong as a twelve-character random string.',
     'Copy the password straight into a password manager rather than a note, a document or a message to yourself. Because KeyGuard Pro does not store what it generates, the copy button is the only handover: once you close the tab, the password is gone unless you have saved it somewhere. Clear your clipboard afterwards if other people use the device.',
-    'The strength checker is for passwords you already have. It counts the character types present, estimates entropy from the length and the size of the character set, and then applies penalties for common words, repeated characters and sequences such as abc or 123. The crack time shown beside the score assumes a fast offline attack at ten billion guesses per second, so treat it as a rough guide rather than a promise. A long password built from predictable words can score higher than it deserves, which is why the site also offers the [breach check](/breach-check.html): it tells you whether a password you already use has appeared in leaked data, while never sending the password itself anywhere.',
+    'The strength checker is for passwords you already have. It counts the character types present, estimates entropy from the length and the size of the character set, and then applies penalties for common words, repeated characters and sequences such as abc or 123. The crack time shown beside the score assumes a fast offline attack at ten billion guesses per second, so treat it as a rough guide rather than a promise. A long password built from predictable words can score higher than it deserves, which is why the site also offers the [breach check](/breach-check.html): it tells you whether an old password you are replacing has appeared in leaked data, while never sending the password itself anywhere.',
     'If you want the reasoning behind any of this, the [password security guides](/guides.html) cover [entropy](/guides/password-entropy-explained.html), [passphrases](/guides/passphrases-vs-random-passwords.html), [password managers](/guides/password-managers-explained.html), [two-factor authentication](/guides/two-factor-authentication-setup.html) and what to do [after a data breach](/guides/what-to-do-after-a-data-breach.html). The [FAQ](/faq.html) answers the short questions, including whether the generator is really random and whether it is safe to type a password into the checker.',
     'One limit worth stating plainly: no password strength score can tell you whether a particular account will be compromised. It cannot see the site\u2019s storage, your device or the people around you. What it can do is help you avoid the weaknesses that attackers try first, and pair a long unique password with a second factor wherever a service offers one.',
   ],
@@ -231,7 +245,7 @@ const en: Strings = {
     },
     {
       q: 'How accurate is the strength checker?',
-      a: 'It uses industry-standard entropy calculations and detects common patterns. While no estimator is perfect, it gives reliable guidance that aligns closely with modern password cracking techniques.',
+      a: 'It is an estimate for education, not a measurement. The score comes from length, character variety and a few pattern checks, and the crack time assumes a fast offline attack. No estimator can know whether a password has appeared in a leak or how a particular website stores it, so treat the result as a rough guide.',
     },
     {
       q: 'Can I use these passwords for everything?',
@@ -314,6 +328,7 @@ const es: Strings = {
   mobilePrivacy: 'Política de privacidad',
   mobileGenerate: 'Generar contraseña segura',
   menuLabel: 'Menú',
+  langLabel: 'Idioma',
 
   heroBadge: '100% EN TU NAVEGADOR • LAS CONTRASEÑAS NO SALEN DE ÉL',
   heroTitle1: 'Genera contraseñas.',
@@ -349,7 +364,14 @@ const es: Strings = {
   tool2: 'HERRAMIENTA 02',
   checkTitle: 'Comprobador de fortaleza',
   checkSub: 'Análisis instantáneo en tiempo real. Tu contraseña no se envía a ningún sitio.',
-  checkPlaceholder: 'Pega o escribe una contraseña para analizarla...',
+  checkPlaceholder: 'Escribe una contraseña de prueba, no una que uses...',
+  checkWarning:
+    'Prueba con una contraseña inventada. Nunca escribas en una web, tampoco en esta, una contraseña que sigas usando. El resultado es una estimación educativa, no una garantía de seguridad.',
+  estimateNote:
+    'La entropía y el tiempo de descifrado son estimaciones aproximadas y solo tienen valor educativo. Suponen un ataque rápido sin conexión y no pueden saber si una contraseña se ha filtrado.',
+  navPassphrase: 'Generador de frases',
+  navBreach: 'Comprobar filtraciones',
+  adLabel: 'Publicidad',
   checkAria: 'Contraseña que quieres analizar',
   hide: 'OCULTAR',
   show: 'MOSTRAR',
@@ -479,6 +501,7 @@ const de: Strings = {
   mobilePrivacy: 'Datenschutzerklärung',
   mobileGenerate: 'Sicheres Passwort erzeugen',
   menuLabel: 'Menü',
+  langLabel: 'Sprache',
 
   heroBadge: '100 % IM BROWSER • PASSWÖRTER BLEIBEN BEI DIR',
   heroTitle1: 'Passwörter erzeugen.',
@@ -514,7 +537,14 @@ const de: Strings = {
   tool2: 'WERKZEUG 02',
   checkTitle: 'Stärkeprüfung',
   checkSub: 'Sofortige Analyse in Echtzeit. Dein Passwort wird nirgendwohin gesendet.',
-  checkPlaceholder: 'Passwort einfügen oder eingeben …',
+  checkPlaceholder: 'Ein Testpasswort eingeben, kein echtes …',
+  checkWarning:
+    'Nutze zum Testen ein erfundenes Passwort. Gib niemals ein Passwort, das du noch verwendest, auf einer Website ein – auch nicht auf dieser. Das Ergebnis ist eine Schätzung zur Veranschaulichung, keine Sicherheitsgarantie.',
+  estimateNote:
+    'Entropie und Knackzeit sind grobe Schätzungen und dienen nur der Veranschaulichung. Sie setzen einen schnellen Offline-Angriff voraus und können nicht wissen, ob ein Passwort bereits aufgetaucht ist.',
+  navPassphrase: 'Passphrasen-Generator',
+  navBreach: 'Datenleck prüfen',
+  adLabel: 'Anzeige',
   checkAria: 'Zu analysierendes Passwort',
   hide: 'VERBERGEN',
   show: 'ANZEIGEN',
@@ -644,6 +674,7 @@ const nl: Strings = {
   mobilePrivacy: 'Privacybeleid',
   mobileGenerate: 'Veilig wachtwoord genereren',
   menuLabel: 'Menu',
+  langLabel: 'Taal',
 
   heroBadge: '100% IN JE BROWSER • WACHTWOORDEN BLIJVEN BIJ JOU',
   heroTitle1: 'Genereer wachtwoorden.',
@@ -679,7 +710,14 @@ const nl: Strings = {
   tool2: 'TOOL 02',
   checkTitle: 'Sterktecheck',
   checkSub: 'Directe analyse in realtime. Je wachtwoord wordt nergens naartoe gestuurd.',
-  checkPlaceholder: 'Plak of typ een wachtwoord om te analyseren...',
+  checkPlaceholder: 'Typ een testwachtwoord, niet een dat je gebruikt...',
+  checkWarning:
+    'Test met een verzonnen wachtwoord. Typ nooit een wachtwoord dat je nog gebruikt op een website, ook niet op deze. De uitslag is een schatting voor uitleg, geen veiligheidsgarantie.',
+  estimateNote:
+    'Entropie en kraaktijd zijn ruwe schattingen en alleen bedoeld als uitleg. Ze gaan uit van een snelle offlineaanval en kunnen niet weten of een wachtwoord is gelekt.',
+  navPassphrase: 'Wachtwoordzin-generator',
+  navBreach: 'Datalek checken',
+  adLabel: 'Advertentie',
   checkAria: 'Wachtwoord om te analyseren',
   hide: 'VERBERGEN',
   show: 'TONEN',
@@ -809,6 +847,7 @@ const fr: Strings = {
   mobilePrivacy: 'Politique de confidentialité',
   mobileGenerate: 'Générer un mot de passe sécurisé',
   menuLabel: 'Menu',
+  langLabel: 'Langue',
 
   heroBadge: '100 % DANS VOTRE NAVIGATEUR • LES MOTS DE PASSE RESTENT CHEZ VOUS',
   heroTitle1: 'Générez des mots de passe.',
@@ -844,7 +883,14 @@ const fr: Strings = {
   tool2: 'OUTIL 02',
   checkTitle: 'Analyseur de force',
   checkSub: 'Analyse instantanée en temps réel. Votre mot de passe n’est jamais envoyé nulle part.',
-  checkPlaceholder: 'Collez ou tapez un mot de passe à analyser...',
+  checkPlaceholder: 'Saisissez un mot de passe de test, pas le vôtre...',
+  checkWarning:
+    'Testez avec un mot de passe inventé. Ne saisissez jamais sur un site, y compris celui-ci, un mot de passe que vous utilisez encore. Le résultat est une estimation pédagogique, pas une garantie de sécurité.',
+  estimateNote:
+    'L’entropie et le temps de cassage sont des estimations approximatives, données à titre pédagogique. Elles supposent une attaque hors ligne rapide et ne peuvent pas savoir si un mot de passe a fuité.',
+  navPassphrase: 'Générateur de phrases',
+  navBreach: 'Vérifier une fuite',
+  adLabel: 'Publicité',
   checkAria: 'Mot de passe à analyser',
   hide: 'MASQUER',
   show: 'AFFICHER',
@@ -974,6 +1020,7 @@ const pt: Strings = {
   mobilePrivacy: 'Política de privacidade',
   mobileGenerate: 'Gerar senha segura',
   menuLabel: 'Menu',
+  langLabel: 'Idioma',
 
   heroBadge: '100% NO SEU NAVEGADOR • AS SENHAS NÃO SAEM DELE',
   heroTitle1: 'Gere senhas.',
@@ -1009,7 +1056,14 @@ const pt: Strings = {
   tool2: 'FERRAMENTA 02',
   checkTitle: 'Análise de força',
   checkSub: 'Análise instantânea em tempo real. Sua senha nunca é enviada para lugar nenhum.',
-  checkPlaceholder: 'Cole ou digite uma senha para analisar...',
+  checkPlaceholder: 'Digite uma senha de teste, não uma que você use...',
+  checkWarning:
+    'Teste com uma senha inventada. Nunca digite em um site, inclusive neste, uma senha que você ainda usa. O resultado é uma estimativa educativa, não uma garantia de segurança.',
+  estimateNote:
+    'Entropia e tempo de quebra são estimativas aproximadas, apenas para fins educativos. Elas supõem um ataque rápido offline e não podem saber se uma senha vazou.',
+  navPassphrase: 'Gerador de frases',
+  navBreach: 'Verificar vazamento',
+  adLabel: 'Publicidade',
   checkAria: 'Senha a analisar',
   hide: 'OCULTAR',
   show: 'MOSTRAR',

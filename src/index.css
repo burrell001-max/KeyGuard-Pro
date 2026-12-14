@@ -48,15 +48,21 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.025em;
 }
 
-/* AdSense slots — clean, policy-compliant, no placeholder text */
+/* AdSense slots — clean, policy-compliant, no placeholder text.
+   The height is fixed, not a minimum, so a late ad cannot push the tools or
+   the copy below it. The React component sets the same value inline. */
 .adsense-slot {
-  background-color: transparent;
+  background-color: rgba(15, 23, 42, 0.45);
+  border: 1px dashed rgba(148, 163, 184, 0.16);
+  height: 90px;
   min-height: 90px;
+  max-height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 12px;
   overflow: hidden;
+  contain: layout paint;
 }
 
 /* Accessibility + smooth details */

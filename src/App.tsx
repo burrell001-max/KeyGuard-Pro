@@ -32,6 +32,20 @@ interface GeneratedHistory {
   timestamp: string;
 }
 
+// Reserved ad space. The height is fixed at every breakpoint, so an ad that
+// loads late cannot push the input fields and buttons around. No <ins> unit is
+// added until the AdSense account is approved.
+const AdSlot: React.FC<{ height: number; label: string }> = ({ height, label }) => (
+  <aside
+    className="adsense-slot"
+    aria-label={label}
+    data-ad-slot=""
+    style={{ height: `${height}px`, minHeight: `${height}px`, maxHeight: `${height}px` }}
+  >
+    <span className="text-[10px] uppercase tracking-[0.18em] text-slate-600">{label}</span>
+  </aside>
+);
+
 const KeyGuardPro: React.FC = () => {
   const lang = getLang();
   const t: Strings = STRINGS[lang];
@@ -344,12 +358,12 @@ const KeyGuardPro: React.FC = () => {
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
       {/* NAVBAR */}
       <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur-lg">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 h-20">
             {/* Logo */}
             <div 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-              className="flex items-center gap-3 cursor-pointer group"
+              className="flex items-center gap-3 cursor-pointer group shrink-0"
             >
               <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -357,13 +371,13 @@ const KeyGuardPro: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <div className="font-semibold text-2xl tracking-tighter">KeyGuard Pro</div>
+                <div className="font-semibold text-xl sm:text-2xl tracking-tighter whitespace-nowrap">KeyGuard Pro</div>
                 <div className="text-[10px] text-emerald-500 -mt-1 font-medium tracking-[2px]">{t.tagline}</div>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-x-9 text-sm font-medium">
+            <div className="hidden md:flex items-center gap-x-4 flex-wrap whitespace-nowrap text-sm font-medium">
               {navItems.map((item) => (
                 <button
                   key={item.id}
@@ -373,19 +387,19 @@ const KeyGuardPro: React.FC = () => {
                   {item.label}
                 </button>
               ))}
-              <button 
-                onClick={() => setShowPrivacy(true)}
+              <a
+                href={pageHref('/guides.html')}
                 className="text-slate-400 hover:text-emerald-400 transition-colors"
               >
-                {t.navPrivacy}
-              </button>
+                {GUIDE_LINKS[lang]?.heading ?? 'Guides'}
+              </a>
             </div>
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
               <button 
                 onClick={() => scrollToSection('generator')}
-                className="px-5 py-2 text-sm rounded-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition font-medium text-white"
+                className="px-5 py-2 text-sm rounded-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition font-medium text-white whitespace-nowrap"
               >
                 {t.ctaGenerate}
               </button>
@@ -394,13 +408,13 @@ const KeyGuardPro: React.FC = () => {
             {/* Language: the page declares its own language in <html lang>, so the
                 control always has two real destinations: this home and its partner. */}
             <select
-              aria-label={t.menuLabel}
+              aria-label={t.langLabel}
               value={currentLocale.code}
               onChange={(e) => {
                 const next = homeLocales().find((locale) => locale.code === e.target.value);
                 if (next) window.location.href = `${next.path}?lang=${next.code}`;
               }}
-              className="lang-select shrink-0 bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer"
+              className="lang-select hidden sm:block shrink-0 bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer"
             >
               {homeLocales().map((locale) => (
                 <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
@@ -438,6 +452,15 @@ const KeyGuardPro: React.FC = () => {
                     {item.label}
                   </button>
                 ))}
+                <a href={pageHref('/passphrase-generator.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                  {t.navPassphrase}
+                </a>
+                <a href={pageHref('/breach-check.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                  {t.navBreach}
+                </a>
+                <a href={pageHref('/guides.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                  {GUIDE_LINKS[lang]?.heading ?? 'Guides'}
+                </a>
                 <button onClick={() => setShowPrivacy(true)} className="text-left px-4 py-3 text-base text-slate-400 hover:bg-slate-900 rounded-lg">
                   {t.mobilePrivacy}
                 </button>
@@ -447,6 +470,27 @@ const KeyGuardPro: React.FC = () => {
                 >
                   {t.mobileGenerate}
                 </button>
+
+                {/* Language picker: the header one is hidden on the narrowest
+                    screens, so the same choice lives here. */}
+                <label htmlFor="mobile-lang" className="px-4 pt-5 pb-1 text-xs uppercase tracking-widest text-slate-500">
+                  {t.langLabel}
+                </label>
+                <select
+                  id="mobile-lang"
+                  value={currentLocale.code}
+                  onChange={(e) => {
+                    const next = homeLocales().find((locale) => locale.code === e.target.value);
+                    if (next) window.location.href = `${next.path}?lang=${next.code}`;
+                  }}
+                  className="mx-4 bg-slate-900 border border-slate-800 text-slate-300 text-base rounded-lg px-3 py-3 focus:outline-none focus:border-emerald-500 cursor-pointer"
+                >
+                  {homeLocales().map((locale) => (
+                    <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
+                      {locale.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           )}
@@ -554,6 +598,7 @@ const KeyGuardPro: React.FC = () => {
               <div className="text-xs text-emerald-400 mt-1.5 px-1 tracking-wide font-mono">
                 {t.crackTimeLine(generatorStrength.crackTime, generatorStrength.entropy)}
               </div>
+              <div className="text-[11px] text-slate-500 mt-1 px-1 leading-relaxed">{t.estimateNote}</div>
             </div>
 
             {/* Controls */}
@@ -678,17 +723,19 @@ const KeyGuardPro: React.FC = () => {
                 value={checkPassword}
                 onChange={(e) => setCheckPassword(e.target.value)}
                 placeholder={t.checkPlaceholder}
-                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 placeholder:text-slate-600 text-lg rounded-2xl py-4 px-5 font-mono pr-12 focus:outline-none transition"
+                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 placeholder:text-slate-600 text-lg rounded-2xl py-4 pl-5 pr-24 sm:pr-16 font-mono focus:outline-none transition"
                 aria-label={t.checkAria}
               />
               <button
                 onClick={() => setShowCheckPassword(!showCheckPassword)}
-                className="absolute right-4 top-4 text-slate-400 hover:text-white p-1"
+                className="absolute right-3 top-4 text-slate-400 hover:text-white p-1"
                 aria-label={t.checkAria}
               >
                 {showCheckPassword ? t.hide : t.show}
               </button>
             </div>
+
+            <p className="text-[11px] leading-relaxed text-amber-400/90 mb-5 px-1">{t.checkWarning}</p>
 
             {/* Analysis Results */}
             {analysis ? (
@@ -710,14 +757,14 @@ const KeyGuardPro: React.FC = () => {
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-2 gap-3 mb-6">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mb-6">
                   <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
                     <div className="text-xs text-slate-500">{t.estCrack}</div>
-                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px">{analysis.crackTime}</div>
+                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px break-words">{analysis.crackTime}</div>
                   </div>
                   <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
                     <div className="text-xs text-slate-500">{t.entropy}</div>
-                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px">{analysis.entropy} <span className="text-sm">{t.bits}</span></div>
+                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px break-words">{analysis.entropy} <span className="text-sm">{t.bits}</span></div>
                   </div>
                 </div>
 
@@ -766,6 +813,11 @@ const KeyGuardPro: React.FC = () => {
       </div>
 
 
+      {/* Ad slot below the tools: fixed height, so nothing above it moves. */}
+      <div className="max-w-7xl mx-auto px-6">
+        <AdSlot height={90} label={t.adLabel} />
+      </div>
+
       {/* HOW TO USE / CONTENT */}
       <div className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-800">
         <div className="text-center mb-8">
@@ -777,6 +829,11 @@ const KeyGuardPro: React.FC = () => {
             <p key={i}>{rich(p)}</p>
           ))}
         </div>
+      </div>
+
+      {/* Ad slot before the About block, again at a fixed height. */}
+      <div className="max-w-4xl mx-auto px-6 pt-10">
+        <AdSlot height={250} label={t.adLabel} />
       </div>
 
       {/* ABOUT SECTION */}
@@ -889,12 +946,21 @@ const KeyGuardPro: React.FC = () => {
                   <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">{GUIDE_LINKS[lang].heading}</div>
                   <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400 md:justify-end max-w-md">
                     {GUIDE_LINKS[lang].links.map((guide) => (
-                      <a key={guide.href} href={pageHref(guide.href)} className="hover:text-white">{guide.label}</a>
+                      <a
+                        key={guide.href}
+                        href={guide.english ? guide.href : pageHref(guide.href)}
+                        hrefLang={guide.english ? 'en' : undefined}
+                        className="hover:text-white"
+                      >
+                        {guide.label}
+                      </a>
                     ))}
                   </div>
                 </div>
               )}
               <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400">
+                <a href={pageHref('/passphrase-generator.html')} className="hover:text-white">{t.navPassphrase}</a>
+                <a href={pageHref('/breach-check.html')} className="hover:text-white">{t.navBreach}</a>
                 <a href={pageHref('/about.html')} className="hover:text-white">{t.footerAbout}</a>
                 <a href={pageHref('/faq.html')} className="hover:text-white">{t.footerFaq}</a>
                 <a href={pageHref('/contact.html')} className="hover:text-white">{t.footerContact}</a>

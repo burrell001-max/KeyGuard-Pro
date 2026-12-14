@@ -49,11 +49,19 @@ export const homeLocales = (): SiteLocale[] =>
  * used on the translated guide pages, so the home page links to the guides in
  * the same words the guides themselves use. Hrefs carry no locale prefix;
  * the page adds it.
+ *
+ * A guide that exists only in English is marked `english: true`. Its label then
+ * carries "(en)" and the link carries hreflang="en", which is what
+ * scripts/check-links.mjs requires of a link that leaves the page's language.
  */
-export const GUIDE_LINKS: Record<string, { heading: string; links: { href: string; label: string }[] }> = {
+export const GUIDE_LINKS: Record<
+  string,
+  { heading: string; links: { href: string; label: string; english?: boolean }[] }
+> = {
   en: {
     heading: 'Guides',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'How to Create a Strong Password' },
       { href: '/guides/password-entropy-explained.html', label: 'Password Entropy Explained' },
       { href: '/guides/password-managers-explained.html', label: 'Password Managers Explained' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Two-Factor Authentication Setup' },
@@ -63,6 +71,7 @@ export const GUIDE_LINKS: Record<string, { heading: string; links: { href: strin
   de: {
     heading: 'Ratgeber',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'Ein starkes Passwort erstellen (en)', english: true },
       { href: '/guides/password-entropy-explained.html', label: 'Passwortentropie erklärt' },
       { href: '/guides/password-managers-explained.html', label: 'Passwortmanager erklärt' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Zwei-Faktor-Authentifizierung einrichten' },
@@ -72,6 +81,7 @@ export const GUIDE_LINKS: Record<string, { heading: string; links: { href: strin
   es: {
     heading: 'Guías',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'Cómo crear una contraseña fuerte (en)', english: true },
       { href: '/guides/password-entropy-explained.html', label: 'La entropía de las contraseñas explicada' },
       { href: '/guides/password-managers-explained.html', label: 'Los gestores de contraseñas explicados' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Configurar la autenticación en dos pasos' },
@@ -81,6 +91,7 @@ export const GUIDE_LINKS: Record<string, { heading: string; links: { href: strin
   fr: {
     heading: 'Guides',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'Comment créer un mot de passe solide (en)', english: true },
       { href: '/guides/password-entropy-explained.html', label: "L'entropie des mots de passe expliquée" },
       { href: '/guides/password-managers-explained.html', label: 'Les gestionnaires de mots de passe expliqués' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Mettre en place la double authentification' },
@@ -90,6 +101,7 @@ export const GUIDE_LINKS: Record<string, { heading: string; links: { href: strin
   nl: {
     heading: 'Gidsen',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'Een sterk wachtwoord maken (en)', english: true },
       { href: '/guides/password-entropy-explained.html', label: 'Wachtwoordentropie uitgelegd' },
       { href: '/guides/password-managers-explained.html', label: 'Wachtwoordmanagers uitgelegd' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Tweestapsverificatie instellen' },
@@ -99,6 +111,7 @@ export const GUIDE_LINKS: Record<string, { heading: string; links: { href: strin
   pt: {
     heading: 'Guias',
     links: [
+      { href: '/guides/how-to-create-a-strong-password.html', label: 'Como criar uma senha forte (en)', english: true },
       { href: '/guides/password-entropy-explained.html', label: 'A entropia das senhas explicada' },
       { href: '/guides/password-managers-explained.html', label: 'Gerenciadores de senhas explicados' },
       { href: '/guides/two-factor-authentication-setup.html', label: 'Como ativar a autenticação em dois fatores' },

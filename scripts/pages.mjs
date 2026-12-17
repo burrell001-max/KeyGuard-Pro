@@ -198,7 +198,7 @@ function languageMenu(page, site) {
 
   if (options.length === 0) return "";
 
-  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#111c33;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle">${options.join("")}</select>`;
+  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#ffffff;color:#0f172a;border:1px solid #64748b;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle">${options.join("")}</select>`;
 }
 
 // Reciprocal <link rel="alternate"> for every locale that has this page.

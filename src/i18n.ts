@@ -1190,7 +1190,7 @@ export function rich(text: string): React.ReactNode[] {
     if (link) {
       return React.createElement(
         'a',
-        { key: i, href: link[2], className: 'text-emerald-400 underline' },
+        { key: i, href: link[2], className: 'text-emerald-700 underline' },
         link[1]
       );
     }

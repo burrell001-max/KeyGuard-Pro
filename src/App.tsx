@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { STRINGS, getLang, rich, type Strings } from './i18n';
 import { SITE_LOCALES, GUIDE_LINKS, homeLocales } from './site-locales';
 
@@ -32,19 +32,48 @@ interface GeneratedHistory {
   timestamp: string;
 }
 
-// Reserved ad space. The height is fixed at every breakpoint, so an ad that
-// loads late cannot push the input fields and buttons around. No <ins> unit is
-// added until the AdSense account is approved.
-const AdSlot: React.FC<{ height: number; label: string }> = ({ height, label }) => (
-  <aside
-    className="adsense-slot"
-    aria-label={label}
-    data-ad-slot=""
-    style={{ height: `${height}px`, minHeight: `${height}px`, maxHeight: `${height}px` }}
-  >
-    <span className="text-[10px] uppercase tracking-[0.18em] text-slate-600">{label}</span>
-  </aside>
-);
+// Adsterra 300x250 banner. The box keeps a fixed 300x250 size so a late ad
+// cannot push the tools above or the guide below. The script markup is put
+// inside the box on mount because React does not run <script> tags in JSX;
+// each script is then rebuilt so the browser fetches and runs the banner.
+const AD_SCRIPT = `<script>
+  atOptions = {
+    'key' : '3f5b6bf454bc990fe26b396357743a96',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3f5b6bf454bc990fe26b396357743a96"></script>`;
+
+const AdSlot: React.FC<{ label: string }> = ({ label }) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+
+    box.innerHTML = AD_SCRIPT;
+    box.querySelectorAll('script').forEach((old) => {
+      const fresh = document.createElement('script');
+      Array.from(old.attributes).forEach((attr) => fresh.setAttribute(attr.name, attr.value));
+      fresh.text = old.text;
+      old.replaceWith(fresh);
+    });
+
+    return () => {
+      box.innerHTML = '';
+    };
+  }, []);
+
+  return (
+    <aside className="ad-slot" aria-label={label}>
+      <span className="ad-slot-label">{label}</span>
+      <div className="ad-slot-box" ref={boxRef} data-ad-slot="below-tools" />
+    </aside>
+  );
+};
 
 const KeyGuardPro: React.FC = () => {
   const lang = getLang();
@@ -123,7 +152,7 @@ const KeyGuardPro: React.FC = () => {
       return {
         score: 0,
         label: t.strengthNoPassword,
-        color: '#64748b',
+        color: '#475569',
         crackTime: '—',
         entropy: 0,
         feedback: [t.enterPassword],
@@ -181,12 +210,12 @@ const KeyGuardPro: React.FC = () => {
 
     // Determine label + color
     let label = t.strengthVeryWeak;
-    let color = '#ef4444';
+    let color = '#b91c1c';
 
-    if (score >= 85) { label = t.strengthExcellent; color = '#10b981'; }
-    else if (score >= 70) { label = t.strengthStrong; color = '#22c55e'; }
-    else if (score >= 50) { label = t.strengthGood; color = '#eab308'; }
-    else if (score >= 30) { label = t.strengthFair; color = '#f97316'; }
+    if (score >= 85) { label = t.strengthExcellent; color = '#047857'; }
+    else if (score >= 70) { label = t.strengthStrong; color = '#15803d'; }
+    else if (score >= 50) { label = t.strengthGood; color = '#a16207'; }
+    else if (score >= 30) { label = t.strengthFair; color = '#c2410c'; }
 
     // Crack time estimation (very conservative)
     const guessesPerSecond = 1e10; // 10 billion guesses/sec (offline, GPU cluster)
@@ -355,9 +384,9 @@ const KeyGuardPro: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur-lg">
+      <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between gap-3 sm:gap-4 h-20">
             {/* Logo */}
@@ -365,14 +394,14 @@ const KeyGuardPro: React.FC = () => {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
               className="flex items-center gap-3 cursor-pointer group shrink-0"
             >
-              <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V9a4 4 0 00-8 0v4" />
                 </svg>
               </div>
               <div>
                 <div className="font-semibold text-xl sm:text-2xl tracking-tighter whitespace-nowrap">KeyGuard Pro</div>
-                <div className="text-[10px] text-emerald-500 -mt-1 font-medium tracking-[2px]">{t.tagline}</div>
+                <div className="text-[10px] text-emerald-700 -mt-1 font-medium tracking-[2px]">{t.tagline}</div>
               </div>
             </div>
 
@@ -382,14 +411,14 @@ const KeyGuardPro: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`transition-colors hover:text-emerald-400 ${activeSection === item.id ? 'text-emerald-400' : 'text-slate-400'}`}
+                  className={`transition-colors hover:text-emerald-700 ${activeSection === item.id ? 'text-emerald-700' : 'text-slate-600'}`}
                 >
                   {item.label}
                 </button>
               ))}
               <a
                 href={pageHref('/guides.html')}
-                className="text-slate-400 hover:text-emerald-400 transition-colors"
+                className="text-slate-600 hover:text-emerald-700 transition-colors"
               >
                 {GUIDE_LINKS[lang]?.heading ?? 'Guides'}
               </a>
@@ -399,7 +428,7 @@ const KeyGuardPro: React.FC = () => {
             <div className="hidden md:flex items-center gap-3">
               <button 
                 onClick={() => scrollToSection('generator')}
-                className="px-5 py-2 text-sm rounded-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition font-medium text-white whitespace-nowrap"
+                className="px-5 py-2 text-sm rounded-full bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 transition font-medium text-white whitespace-nowrap"
               >
                 {t.ctaGenerate}
               </button>
@@ -414,7 +443,7 @@ const KeyGuardPro: React.FC = () => {
                 const next = homeLocales().find((locale) => locale.code === e.target.value);
                 if (next) window.location.href = `${next.path}?lang=${next.code}`;
               }}
-              className="lang-select hidden sm:block shrink-0 bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer"
+              className="lang-select hidden sm:block shrink-0 bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-600 cursor-pointer"
             >
               {homeLocales().map((locale) => (
                 <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
@@ -441,39 +470,39 @@ const KeyGuardPro: React.FC = () => {
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden border-t border-slate-800 py-4 px-1">
+            <div className="md:hidden border-t border-slate-200 py-4 px-1">
               <div className="flex flex-col gap-y-1">
                 {navItems.map((item) => (
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className="text-left px-4 py-3 text-base hover:bg-slate-900 rounded-lg transition"
+                    className="text-left px-4 py-3 text-base hover:bg-slate-100 rounded-lg transition"
                   >
                     {item.label}
                   </button>
                 ))}
-                <a href={pageHref('/passphrase-generator.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                <a href={pageHref('/passphrase-generator.html')} className="px-4 py-3 text-base hover:bg-slate-100 rounded-lg">
                   {t.navPassphrase}
                 </a>
-                <a href={pageHref('/breach-check.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                <a href={pageHref('/breach-check.html')} className="px-4 py-3 text-base hover:bg-slate-100 rounded-lg">
                   {t.navBreach}
                 </a>
-                <a href={pageHref('/guides.html')} className="px-4 py-3 text-base hover:bg-slate-900 rounded-lg">
+                <a href={pageHref('/guides.html')} className="px-4 py-3 text-base hover:bg-slate-100 rounded-lg">
                   {GUIDE_LINKS[lang]?.heading ?? 'Guides'}
                 </a>
-                <button onClick={() => setShowPrivacy(true)} className="text-left px-4 py-3 text-base text-slate-400 hover:bg-slate-900 rounded-lg">
+                <button onClick={() => setShowPrivacy(true)} className="text-left px-4 py-3 text-base text-slate-600 hover:bg-slate-100 rounded-lg">
                   {t.mobilePrivacy}
                 </button>
                 <button 
                   onClick={() => scrollToSection('generator')} 
-                  className="mt-3 mx-4 py-3 rounded-full bg-emerald-500 text-center text-sm font-medium"
+                  className="mt-3 mx-4 py-3 rounded-full bg-emerald-700 text-center text-sm font-medium"
                 >
                   {t.mobileGenerate}
                 </button>
 
                 {/* Language picker: the header one is hidden on the narrowest
                     screens, so the same choice lives here. */}
-                <label htmlFor="mobile-lang" className="px-4 pt-5 pb-1 text-xs uppercase tracking-widest text-slate-500">
+                <label htmlFor="mobile-lang" className="px-4 pt-5 pb-1 text-xs uppercase tracking-widest text-slate-600">
                   {t.langLabel}
                 </label>
                 <select
@@ -483,7 +512,7 @@ const KeyGuardPro: React.FC = () => {
                     const next = homeLocales().find((locale) => locale.code === e.target.value);
                     if (next) window.location.href = `${next.path}?lang=${next.code}`;
                   }}
-                  className="mx-4 bg-slate-900 border border-slate-800 text-slate-300 text-base rounded-lg px-3 py-3 focus:outline-none focus:border-emerald-500 cursor-pointer"
+                  className="mx-4 bg-white border border-slate-200 text-slate-700 text-base rounded-lg px-3 py-3 focus:outline-none focus:border-emerald-600 cursor-pointer"
                 >
                   {homeLocales().map((locale) => (
                     <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
@@ -499,52 +528,52 @@ const KeyGuardPro: React.FC = () => {
 
       {/* HERO */}
       <div className="max-w-5xl mx-auto px-6 pt-16 pb-10 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs tracking-widest text-emerald-400 mb-6">
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs tracking-widest text-emerald-700 mb-6">
           {t.heroBadge}
         </div>
         <h1 className="text-[clamp(2rem,12.5vw,3.6rem)] sm:text-6xl md:text-7xl font-semibold tracking-tighter leading-none mb-4">
           {t.heroTitle1}<br />{t.heroTitle2}
         </h1>
-        <p className="max-w-xl mx-auto text-xl text-slate-400 mb-9">
+        <p className="max-w-xl mx-auto text-xl text-slate-600 mb-9">
           {t.heroSub}
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <button 
             onClick={() => scrollToSection('generator')}
-            className="px-8 py-4 bg-white text-slate-950 rounded-2xl font-semibold text-lg hover:bg-slate-100 active:scale-[0.985] transition flex items-center justify-center gap-3"
+            className="px-8 py-4 bg-emerald-700 text-white rounded-2xl font-semibold text-lg hover:bg-emerald-800 active:scale-[0.985] transition flex items-center justify-center gap-3"
           >
             {t.heroStart} <span className="text-xl">→</span>
           </button>
           <button 
             onClick={() => scrollToSection('checker')}
-            className="px-8 py-4 border border-slate-700 hover:border-slate-500 rounded-2xl font-medium text-lg transition"
+            className="px-8 py-4 border border-slate-300 hover:border-slate-400 rounded-2xl font-medium text-lg transition"
           >
             {t.heroCheck}
           </button>
         </div>
-        <div className="mt-6 text-xs text-slate-500">{t.heroCrypto} <span className="font-mono">window.crypto.getRandomValues()</span></div>
+        <div className="mt-6 text-xs text-slate-600">{t.heroCrypto} <span className="font-mono">window.crypto.getRandomValues()</span></div>
       </div>
 
 
       {/* CORE TOOLS SECTION */}
-      <div className="max-w-7xl mx-auto px-6 pb-20">
+      <div className="max-w-7xl mx-auto px-6 pb-0">
         <div className="grid lg:grid-cols-5 gap-6">
           
           {/* PASSWORD GENERATOR — CORE TOOL 1 */}
-          <div id="generator" className="lg:col-span-3 min-w-0 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
+          <div id="generator" className="lg:col-span-3 min-w-0 bg-white border border-slate-200 rounded-3xl p-8 md:p-10 shadow-sm">
             <div className="flex items-start justify-between mb-8">
               <div className="max-[359px]:min-w-0">
-                <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool1}</div>
+                <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-700 mb-1">{t.tool1}</div>
                 <h2 className="text-2xl sm:text-4xl max-[359px]:text-xl max-[359px]:hyphens-auto font-semibold tracking-tighter break-words">{t.genTitle}</h2>
               </div>
-              <div className="hidden md:block px-4 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-emerald-400 font-medium self-start mt-1">
+              <div className="hidden md:block px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-medium self-start mt-1">
                 {t.genBadge}
               </div>
             </div>
 
             {/* Password Display */}
             <div className="relative mb-8">
-              <div className="bg-slate-950 border border-slate-700 rounded-2xl p-6 pr-6 md:pr-48 font-mono text-xl sm:text-2xl md:text-3xl tracking-[2px] md:tracking-[3px] break-all min-h-[92px] flex items-center justify-between select-all">
+              <div className="bg-slate-50 border border-slate-300 rounded-2xl p-6 pr-6 md:pr-48 font-mono text-xl sm:text-2xl md:text-3xl tracking-[2px] md:tracking-[3px] break-all min-h-[92px] flex items-center justify-between select-all">
                 {showPassword ? (
                   password || '••••••••••••••••'
                 ) : (
@@ -555,7 +584,7 @@ const KeyGuardPro: React.FC = () => {
               <div className="mt-3 flex items-center gap-1.5 md:mt-0 md:absolute md:top-4 md:right-4">
                 <button 
                   onClick={() => setShowPassword(!showPassword)}
-                  className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white transition"
+                  className="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-900 transition"
                   aria-label={showPassword ? t.hidePassword : t.showPassword}
                 >
                   {showPassword ? (
@@ -567,7 +596,7 @@ const KeyGuardPro: React.FC = () => {
                 
                 <button 
                   onClick={() => copyToClipboard(password)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${copied ? 'bg-emerald-500 text-white' : 'bg-white text-slate-900 hover:bg-emerald-50'}`}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all border ${copied ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'}`}
                 >
                   {copied ? (
                     <>{t.copied}</>
@@ -584,21 +613,21 @@ const KeyGuardPro: React.FC = () => {
             {/* Strength Indicator (Generator) */}
             <div className="mb-8">
               <div className="flex justify-between items-center text-xs mb-2 px-1">
-                <span className="text-slate-400">{t.strengthLabel}</span>
+                <span className="text-slate-600">{t.strengthLabel}</span>
                 <span style={{ color: generatorStrength.color }} className="font-semibold tracking-wider">
                   {generatorStrength.label} — {generatorStrength.score}%
                 </span>
               </div>
-              <div className="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div className="h-2.5 bg-slate-200 rounded-full overflow-hidden">
                 <div 
                   className="h-full rounded-full transition-all duration-300" 
                   style={{ width: `${generatorStrength.score}%`, backgroundColor: generatorStrength.color }}
                 />
               </div>
-              <div className="text-xs text-emerald-400 mt-1.5 px-1 tracking-wide font-mono">
+              <div className="text-xs text-emerald-700 mt-1.5 px-1 tracking-wide font-mono">
                 {t.crackTimeLine(generatorStrength.crackTime, generatorStrength.entropy)}
               </div>
-              <div className="text-[11px] text-slate-500 mt-1 px-1 leading-relaxed">{t.estimateNote}</div>
+              <div className="text-[11px] text-slate-600 mt-1 px-1 leading-relaxed">{t.estimateNote}</div>
             </div>
 
             {/* Controls */}
@@ -606,16 +635,16 @@ const KeyGuardPro: React.FC = () => {
               {/* Length Slider */}
               <div>
                 <div className="flex items-center justify-between mb-3 max-[359px]:flex-wrap max-[359px]:gap-2">
-                  <label className="text-sm font-medium text-slate-300">{t.lengthLabel}</label>
+                  <label className="text-sm font-medium text-slate-700">{t.lengthLabel}</label>
                   <div className="flex items-center gap-3">
                     <input
                       type="number"
                       value={options.length}
                       onChange={(e) => handleLengthChange(parseInt(e.target.value) || 8)}
-                      className="w-16 bg-slate-950 text-center border border-slate-700 text-lg font-mono rounded-xl py-1 focus:outline-none focus:border-emerald-500"
+                      className="w-16 bg-slate-50 text-center border border-slate-300 text-lg font-mono rounded-xl py-1 focus:outline-none focus:border-emerald-600"
                       min="8" max="64"
                     />
-                    <span className="font-mono text-xs text-slate-500">{t.chars}</span>
+                    <span className="font-mono text-xs text-slate-600">{t.chars}</span>
                   </div>
                 </div>
                 <input 
@@ -624,7 +653,7 @@ const KeyGuardPro: React.FC = () => {
                   max="64" 
                   value={options.length} 
                   onChange={(e) => handleLengthChange(parseInt(e.target.value))}
-                  className="w-full accent-emerald-500" 
+                  className="w-full accent-emerald-700" 
                 />
                 <div className="flex justify-between text-xs text-slate-600 mt-1 px-0.5 font-mono">
                   <div>8</div><div>64</div>
@@ -633,7 +662,7 @@ const KeyGuardPro: React.FC = () => {
 
               {/* Character Type Checkboxes */}
               <div>
-                <div className="text-sm font-medium text-slate-300 mb-3">{t.typesLabel}</div>
+                <div className="text-sm font-medium text-slate-700 mb-3">{t.typesLabel}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
                     { key: 'uppercase' as const, label: t.typeUpper, desc: 'ABC' },
@@ -641,16 +670,16 @@ const KeyGuardPro: React.FC = () => {
                     { key: 'numbers' as const, label: t.typeNumbers, desc: '123' },
                     { key: 'symbols' as const, label: t.typeSymbols, desc: '@#$' },
                   ].map((item) => (
-                    <label key={item.key} className="flex items-center gap-3 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-2xl px-5 py-3.5 cursor-pointer transition group">
+                    <label key={item.key} className="flex items-center gap-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 cursor-pointer transition group">
                       <input
                         type="checkbox"
                         checked={options[item.key]}
                         onChange={(e) => updateOption(item.key, e.target.checked)}
-                        className="w-4 h-4 accent-emerald-500 rounded"
+                        className="w-4 h-4 accent-emerald-700 rounded"
                       />
                       <div className="flex-1">
                         <div className="text-sm">{item.label}</div>
-                        <div className="text-[10px] font-mono text-slate-500">{item.desc}</div>
+                        <div className="text-[10px] font-mono text-slate-600">{item.desc}</div>
                       </div>
                     </label>
                   ))}
@@ -659,16 +688,16 @@ const KeyGuardPro: React.FC = () => {
 
               {/* Advanced Options */}
               <div>
-                <label className="flex items-center gap-3 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4 cursor-pointer transition">
+                <label className="flex items-center gap-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-2xl px-5 py-4 cursor-pointer transition">
                   <input
                     type="checkbox"
                     checked={options.excludeSimilar}
                     onChange={(e) => updateOption('excludeSimilar', e.target.checked)}
-                    className="w-4 h-4 accent-emerald-500"
+                    className="w-4 h-4 accent-emerald-700"
                   />
                   <div className="flex-1">
                     <div className="text-sm font-medium">{t.excludeTitle}</div>
-                    <div className="text-xs text-slate-500">{t.excludeDesc}</div>
+                    <div className="text-xs text-slate-600">{t.excludeDesc}</div>
                   </div>
                 </label>
               </div>
@@ -677,26 +706,26 @@ const KeyGuardPro: React.FC = () => {
             {/* Generate Button */}
             <button 
               onClick={updateGeneratedPassword}
-              className="mt-8 w-full py-4 text-lg font-semibold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition rounded-2xl text-white flex items-center justify-center gap-3"
+              className="mt-8 w-full py-4 text-lg font-semibold bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 transition rounded-2xl text-white flex items-center justify-center gap-3"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7-7 7m-4 0l7-7-7-7" /></svg>
               {t.generateBtn}
             </button>
-            <div className="text-center text-[10px] text-slate-500 mt-3">{t.generateHint}</div>
+            <div className="text-center text-[10px] text-slate-600 mt-3">{t.generateHint}</div>
 
             {/* History */}
             {history.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-slate-800">
-                <div className="text-xs uppercase tracking-widest text-slate-500 mb-3 px-1">{t.recent}</div>
+              <div className="mt-8 pt-6 border-t border-slate-200">
+                <div className="text-xs uppercase tracking-widest text-slate-600 mb-3 px-1">{t.recent}</div>
                 <div className="space-y-1.5">
                   {history.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between px-4 py-2 bg-slate-950 rounded-xl text-sm font-mono group">
-                      <span className="truncate pr-4 text-emerald-400/90">{item.password}</span>
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <div key={index} className="flex items-center justify-between px-4 py-2 bg-slate-50 rounded-xl text-sm font-mono group">
+                      <span className="truncate pr-4 text-emerald-700">{item.password}</span>
+                      <div className="flex items-center gap-2 text-xs text-slate-600">
                         <span>{item.timestamp}</span>
                         <button 
                           onClick={() => copyToClipboard(item.password, true)} 
-                          className="opacity-60 hover:opacity-100 px-2 py-1 transition hover:text-emerald-400"
+                          className="opacity-60 hover:opacity-100 px-2 py-1 transition hover:text-emerald-700"
                         >
                           {t.copy}
                         </button>
@@ -709,11 +738,11 @@ const KeyGuardPro: React.FC = () => {
           </div>
 
           {/* PASSWORD STRENGTH CHECKER — CORE TOOL 2 */}
-          <div id="checker" className="lg:col-span-2 min-w-0 bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-9 flex flex-col">
+          <div id="checker" className="lg:col-span-2 min-w-0 bg-white border border-slate-200 rounded-3xl p-8 md:p-9 flex flex-col shadow-sm">
             <div className="mb-7">
-              <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-1">{t.tool2}</div>
+              <div className="uppercase tracking-[3px] text-xs font-semibold text-emerald-700 mb-1">{t.tool2}</div>
               <h2 className="text-3xl font-semibold tracking-tighter">{t.checkTitle}</h2>
-              <p className="text-slate-400 text-sm mt-1">{t.checkSub}</p>
+              <p className="text-slate-600 text-sm mt-1">{t.checkSub}</p>
             </div>
 
             {/* Input Field */}
@@ -723,19 +752,19 @@ const KeyGuardPro: React.FC = () => {
                 value={checkPassword}
                 onChange={(e) => setCheckPassword(e.target.value)}
                 placeholder={t.checkPlaceholder}
-                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 placeholder:text-slate-600 text-lg rounded-2xl py-4 pl-5 pr-24 sm:pr-16 font-mono focus:outline-none transition"
+                className="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 placeholder:text-slate-600 text-lg rounded-2xl py-4 pl-5 pr-24 sm:pr-16 font-mono focus:outline-none transition"
                 aria-label={t.checkAria}
               />
               <button
                 onClick={() => setShowCheckPassword(!showCheckPassword)}
-                className="absolute right-3 top-4 text-slate-400 hover:text-white p-1"
+                className="absolute right-3 top-4 text-slate-600 hover:text-slate-900 p-1"
                 aria-label={t.checkAria}
               >
                 {showCheckPassword ? t.hide : t.show}
               </button>
             </div>
 
-            <p className="text-[11px] leading-relaxed text-amber-400/90 mb-5 px-1">{t.checkWarning}</p>
+            <p className="text-[11px] leading-relaxed text-amber-700 mb-5 px-1">{t.checkWarning}</p>
 
             {/* Analysis Results */}
             {analysis ? (
@@ -747,30 +776,30 @@ const KeyGuardPro: React.FC = () => {
                       <span className="text-5xl font-semibold tabular-nums tracking-tighter" style={{ color: analysis.color }}>
                         {analysis.score}
                       </span>
-                      <span className="text-lg text-slate-500">/100</span>
+                      <span className="text-lg text-slate-600">/100</span>
                     </div>
                     <div style={{ color: analysis.color }} className="font-semibold text-xl tracking-tight">{analysis.label}</div>
                   </div>
-                  <div className="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div className="h-2.5 bg-slate-200 rounded-full overflow-hidden">
                     <div className="h-2.5 rounded-full transition-all" style={{ width: `${analysis.score}%`, backgroundColor: analysis.color }} />
                   </div>
                 </div>
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mb-6">
-                  <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
-                    <div className="text-xs text-slate-500">{t.estCrack}</div>
-                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px break-words">{analysis.crackTime}</div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-4">
+                    <div className="text-xs text-slate-600">{t.estCrack}</div>
+                    <div className="font-semibold text-2xl text-emerald-700 tracking-tight mt-px break-words">{analysis.crackTime}</div>
                   </div>
-                  <div className="bg-slate-950 border border-slate-800 rounded-2xl px-4 py-4">
-                    <div className="text-xs text-slate-500">{t.entropy}</div>
-                    <div className="font-semibold text-2xl text-emerald-400 tracking-tight mt-px break-words">{analysis.entropy} <span className="text-sm">{t.bits}</span></div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-4">
+                    <div className="text-xs text-slate-600">{t.entropy}</div>
+                    <div className="font-semibold text-2xl text-emerald-700 tracking-tight mt-px break-words">{analysis.entropy} <span className="text-sm">{t.bits}</span></div>
                   </div>
                 </div>
 
                 {/* Character Variety */}
                 <div className="mb-5">
-                  <div className="text-xs font-medium tracking-widest text-slate-500 mb-2.5 px-1">{t.variety}</div>
+                  <div className="text-xs font-medium tracking-widest text-slate-600 mb-2.5 px-1">{t.variety}</div>
                   <div className="grid grid-cols-4 gap-2 text-center">
                     {[
                       { label: 'A-Z', active: analysis.variety.uppercase },
@@ -778,7 +807,7 @@ const KeyGuardPro: React.FC = () => {
                       { label: '0-9', active: analysis.variety.numbers },
                       { label: 'SYM', active: analysis.variety.symbols },
                     ].map((v, idx) => (
-                      <div key={idx} className={`rounded-xl py-[9px] text-xs font-medium border ${v.active ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-slate-950 border-slate-800 text-slate-500'}`}>
+                      <div key={idx} className={`rounded-xl py-[9px] text-xs font-medium border ${v.active ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                         {v.label}
                       </div>
                     ))}
@@ -787,11 +816,11 @@ const KeyGuardPro: React.FC = () => {
 
                 {/* Feedback */}
                 <div className="flex-1">
-                  <div className="text-xs uppercase tracking-widest text-slate-500 mb-2 px-1">{t.recommendations}</div>
+                  <div className="text-xs uppercase tracking-widest text-slate-600 mb-2 px-1">{t.recommendations}</div>
                   <ul className="space-y-[5px] text-sm">
                     {analysis.feedback.map((fb, i) => (
-                      <li key={i} className="flex items-start gap-2 px-1 text-slate-300">
-                        <span className="mt-1.5 block w-1 h-1 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                      <li key={i} className="flex items-start gap-2 px-1 text-slate-700">
+                        <span className="mt-1.5 block w-1 h-1 rounded-full bg-emerald-600 flex-shrink-0"></span>
                         <span>{fb}</span>
                       </li>
                     ))}
@@ -800,12 +829,12 @@ const KeyGuardPro: React.FC = () => {
               </div>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
-                <div className="w-14 h-14 mb-4 rounded-2xl border border-slate-800 flex items-center justify-center">
-                  <svg className="w-7 h-7 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 mb-4 rounded-2xl border border-slate-200 flex items-center justify-center">
+                  <svg className="w-7 h-7 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 8.944 11.922" />
                   </svg>
                 </div>
-                <p className="text-slate-400 max-w-[220px]">{t.emptyState}</p>
+                <p className="text-slate-600 max-w-[220px]">{t.emptyState}</p>
               </div>
             )}
           </div>
@@ -813,58 +842,53 @@ const KeyGuardPro: React.FC = () => {
       </div>
 
 
-      {/* Ad slot below the tools: fixed height, so nothing above it moves. */}
+      {/* Ad slot below the tools: centred 300x250 box, 24px clear above and below. */}
       <div className="max-w-7xl mx-auto px-6">
-        <AdSlot height={90} label={t.adLabel} />
+        <AdSlot label={t.adLabel} />
       </div>
 
       {/* HOW TO USE / CONTENT */}
-      <div className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-800">
+      <div className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-200">
         <div className="text-center mb-8">
-          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">{t.guideLabel}</div>
+          <div className="text-emerald-700 font-medium tracking-[3px] text-sm mb-3">{t.guideLabel}</div>
           <h2 className="text-3xl tracking-tight font-semibold">{t.guideTitle}</h2>
         </div>
-        <div className="text-slate-300 space-y-4 leading-relaxed">
+        <div className="text-slate-700 space-y-4 leading-relaxed">
           {t.guideParas.map((p, i) => (
             <p key={i}>{rich(p)}</p>
           ))}
         </div>
       </div>
 
-      {/* Ad slot before the About block, again at a fixed height. */}
-      <div className="max-w-4xl mx-auto px-6 pt-10">
-        <AdSlot height={250} label={t.adLabel} />
-      </div>
-
       {/* ABOUT SECTION */}
-      <div id="about" className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-800">
+      <div id="about" className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-200">
         <div className="text-center mb-8">
-          <div className="text-emerald-400 font-medium tracking-[3px] text-sm mb-3">{t.missionLabel}</div>
+          <div className="text-emerald-700 font-medium tracking-[3px] text-sm mb-3">{t.missionLabel}</div>
           <h2 className="text-4xl tracking-tight font-semibold">{t.aboutTitle}</h2>
         </div>
-        <div className="max-w-2xl mx-auto text-lg text-slate-300 space-y-6 leading-relaxed text-center">
+        <div className="max-w-2xl mx-auto text-lg text-slate-700 space-y-6 leading-relaxed text-center">
           {t.aboutParas.map((p, i) => (
-            <p key={i} className={i === t.aboutParas.length - 1 ? "text-sm text-slate-400 pt-1" : undefined}>{rich(p)}</p>
+            <p key={i} className={i === t.aboutParas.length - 1 ? "text-sm text-slate-600 pt-1" : undefined}>{rich(p)}</p>
           ))}
         </div>
       </div>
 
       {/* FAQ SECTION */}
-      <div id="faq" className="bg-slate-900 border-y border-slate-800">
+      <div id="faq" className="bg-slate-50 border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-6 py-14">
           <div className="text-center mb-10">
-            <div className="uppercase tracking-[2px] text-xs text-emerald-400 mb-1">{t.faqLabel}</div>
+            <div className="uppercase tracking-[2px] text-xs text-emerald-700 mb-1">{t.faqLabel}</div>
             <h3 className="font-semibold text-4xl tracking-tight">{t.faqTitle}</h3>
           </div>
 
           <div className="space-y-3 max-w-3xl mx-auto">
             {t.faq.map((faq, index) => (
-              <details key={index} className="group bg-slate-950 border border-slate-800 rounded-2xl px-6 py-1 open:py-4 transition">
+              <details key={index} className="group bg-white border border-slate-200 rounded-2xl px-6 py-1 open:py-4 transition">
                 <summary className="cursor-pointer list-none py-4 font-medium flex justify-between items-center text-lg">
                   {faq.q}
-                  <span className="text-emerald-500 group-open:rotate-45 transition text-3xl leading-none font-light">+</span>
+                  <span className="text-emerald-700 group-open:rotate-45 transition text-3xl leading-none font-light">+</span>
                 </summary>
-                <div className="pb-4 pr-9 text-slate-300 text-[15px] leading-relaxed">
+                <div className="pb-4 pr-9 text-slate-700 text-[15px] leading-relaxed">
                   {faq.a}
                 </div>
               </details>
@@ -875,35 +899,35 @@ const KeyGuardPro: React.FC = () => {
 
       {/* PRIVACY POLICY MODAL */}
       {showPrivacy && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4" onClick={() => setShowPrivacy(false)}>
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 p-4" onClick={() => setShowPrivacy(false)}>
           <div 
-            className="bg-slate-900 border border-slate-700 max-w-2xl w-full rounded-3xl p-8 md:p-10 max-h-[85vh] overflow-y-auto" 
+            className="bg-white border border-slate-300 max-w-2xl w-full rounded-3xl p-8 md:p-10 max-h-[85vh] overflow-y-auto" 
             onClick={e => e.stopPropagation()}
           >
             <div className="flex justify-between items-start mb-6">
               <div>
                 <h3 className="text-3xl font-semibold tracking-tight">{t.privacyTitle}</h3>
-                <p className="text-emerald-400 text-xs tracking-[2px] mt-1">{t.privacyUpdated}</p>
+                <p className="text-emerald-700 text-xs tracking-[2px] mt-1">{t.privacyUpdated}</p>
               </div>
-              <button onClick={() => setShowPrivacy(false)} className="text-4xl text-slate-500 hover:text-white leading-none">&times;</button>
+              <button onClick={() => setShowPrivacy(false)} className="text-4xl text-slate-600 hover:text-slate-900 leading-none">&times;</button>
             </div>
 
-            <div className="text-sm leading-relaxed text-slate-300 space-y-5">
+            <div className="text-sm leading-relaxed text-slate-700 space-y-5">
               <p>{rich(t.privacyParas[0])}</p>
 
               <p>{rich(t.privacyParas[1])}</p>
 
               <div>
-                <div className="font-semibold text-slate-200 mb-1">{t.privacyAnalyticsTitle}</div>
+                <div className="font-semibold text-slate-900 mb-1">{t.privacyAnalyticsTitle}</div>
                 <p>{t.privacyAnalyticsBody}</p>
               </div>
 
               <p>{rich(t.privacyOptOut)}</p>
 
-              <p className="text-xs text-slate-400 pt-3">{t.privacyFooterDate}</p>
+              <p className="text-xs text-slate-600 pt-3">{t.privacyFooterDate}</p>
             </div>
 
-            <button onClick={() => setShowPrivacy(false)} className="mt-8 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">{t.close}</button>
+            <button onClick={() => setShowPrivacy(false)} className="mt-8 w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-sm font-medium text-slate-900">{t.close}</button>
           </div>
         </div>
       )}
@@ -911,46 +935,46 @@ const KeyGuardPro: React.FC = () => {
       {/* CONTACT SECTION */}
       <div id="contact" className="max-w-3xl mx-auto px-6 py-16">
         <div className="text-center mb-9">
-          <div className="text-emerald-400 text-sm tracking-[2px] mb-1">{t.supportLabel}</div>
+          <div className="text-emerald-700 text-sm tracking-[2px] mb-1">{t.supportLabel}</div>
           <h3 className="font-semibold text-4xl tracking-tight">{t.contactTitle}</h3>
-          <p className="text-slate-400 mt-2">{t.contactSub}</p>
+          <p className="text-slate-600 mt-2">{t.contactSub}</p>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10 text-center">
-          <p className="text-slate-300 mb-3">{t.contactLead}</p>
-          <a href="mailto:keyguard-pro@outlook.com" className="text-emerald-400 text-lg font-medium underline break-all max-[359px]:[word-break:normal] max-[359px]:[overflow-wrap:break-word]">keyguard-<wbr />pro@<wbr />outlook.com</a>
-          <p className="text-slate-400 text-sm mt-5 max-w-xl mx-auto">{t.contactReply}</p>
-          <p className="text-slate-500 text-xs mt-4 max-w-xl mx-auto">{rich(t.contactNoForm)}</p>
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10 text-center shadow-sm">
+          <p className="text-slate-700 mb-3">{t.contactLead}</p>
+          <a href="mailto:keyguard-pro@outlook.com" className="text-emerald-700 text-lg font-medium underline break-all max-[359px]:[word-break:normal] max-[359px]:[overflow-wrap:break-word]">keyguard-<wbr />pro@<wbr />outlook.com</a>
+          <p className="text-slate-600 text-sm mt-5 max-w-xl mx-auto">{t.contactReply}</p>
+          <p className="text-slate-600 text-xs mt-4 max-w-xl mx-auto">{rich(t.contactNoForm)}</p>
         </div>
       </div>
 
 
 
       {/* FOOTER */}
-      <footer className="border-t border-slate-800 bg-slate-950">
+      <footer className="border-t border-slate-200 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6 pt-12 pb-9">
           <div className="grid md:grid-cols-2 gap-y-10">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-emerald-700 flex items-center justify-center">
                   <svg className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V9a4 4 0 00-8 0v4" /></svg>
                 </div>
                 <span className="font-semibold tracking-tight text-xl">KeyGuard Pro</span>
               </div>
-              <p className="text-sm text-slate-400 max-w-xs">{t.footerBlurb}</p>
+              <p className="text-sm text-slate-600 max-w-xs">{t.footerBlurb}</p>
             </div>
 
             <div className="flex flex-col md:items-end text-sm">
               {GUIDE_LINKS[lang] && (
                 <div className="mb-4 md:text-right">
-                  <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">{GUIDE_LINKS[lang].heading}</div>
-                  <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400 md:justify-end max-w-md">
+                  <div className="text-xs uppercase tracking-wider text-slate-600 mb-1">{GUIDE_LINKS[lang].heading}</div>
+                  <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-600 md:justify-end max-w-md">
                     {GUIDE_LINKS[lang].links.map((guide) => (
                       <a
                         key={guide.href}
                         href={guide.english ? guide.href : pageHref(guide.href)}
                         hrefLang={guide.english ? 'en' : undefined}
-                        className="hover:text-white"
+                        className="hover:text-slate-900"
                       >
                         {guide.label}
                       </a>
@@ -958,23 +982,23 @@ const KeyGuardPro: React.FC = () => {
                   </div>
                 </div>
               )}
-              <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400">
-                <a href={pageHref('/passphrase-generator.html')} className="hover:text-white">{t.navPassphrase}</a>
-                <a href={pageHref('/breach-check.html')} className="hover:text-white">{t.navBreach}</a>
-                <a href={pageHref('/about.html')} className="hover:text-white">{t.footerAbout}</a>
-                <a href={pageHref('/faq.html')} className="hover:text-white">{t.footerFaq}</a>
-                <a href={pageHref('/contact.html')} className="hover:text-white">{t.footerContact}</a>
-                <a href={pageHref('/privacy-policy.html')} className="hover:text-white">{t.footerPrivacy}</a>
-                <a href={pageHref('/cookies.html')} className="hover:text-white">{t.footerCookie}</a>
-                <a href={pageHref('/terms.html')} className="hover:text-white">{t.footerTerms}</a>
-                <button onClick={() => setShowPrivacy(true)} className="hover:text-white">{t.footerSummary}</button>
+              <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-600">
+                <a href={pageHref('/passphrase-generator.html')} className="hover:text-slate-900">{t.navPassphrase}</a>
+                <a href={pageHref('/breach-check.html')} className="hover:text-slate-900">{t.navBreach}</a>
+                <a href={pageHref('/about.html')} className="hover:text-slate-900">{t.footerAbout}</a>
+                <a href={pageHref('/faq.html')} className="hover:text-slate-900">{t.footerFaq}</a>
+                <a href={pageHref('/contact.html')} className="hover:text-slate-900">{t.footerContact}</a>
+                <a href={pageHref('/privacy-policy.html')} className="hover:text-slate-900">{t.footerPrivacy}</a>
+                <a href={pageHref('/cookies.html')} className="hover:text-slate-900">{t.footerCookie}</a>
+                <a href={pageHref('/terms.html')} className="hover:text-slate-900">{t.footerTerms}</a>
+                <button onClick={() => setShowPrivacy(true)} className="hover:text-slate-900">{t.footerSummary}</button>
               </div>
               <div className="mt-auto pt-6 md:pt-8 text-xs text-slate-600">© {new Date().getFullYear()} KeyGuard Pro. {t.copyright}</div>
             </div>
           </div>
 
           {/* Educational Footer Block — SEO + Value */}
-          <div className="mt-12 pt-7 border-t border-slate-900 text-xs leading-relaxed text-slate-400 max-w-3xl">
+          <div className="mt-12 pt-7 border-t border-slate-200 text-xs leading-relaxed text-slate-600 max-w-3xl">
             {rich(t.footerBestPractice)}
           </div>
         </div>

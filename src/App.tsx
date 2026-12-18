@@ -375,6 +375,12 @@ const KeyGuardPro: React.FC = () => {
   const localeBase = currentLocale.path === '/' ? '' : currentLocale.path.replace(/\/$/, '');
   const pageHref = (href: string) => `${localeBase}${href}`;
 
+  // Both language pickers (desktop header and mobile drawer) use this.
+  const changeLanguage = (code: string) => {
+    const next = homeLocales().find((locale) => locale.code === code);
+    if (next) window.location.href = `${next.path}?lang=${next.code}`;
+  };
+
   const navItems = [
     { label: t.navGenerator, id: 'generator' },
     { label: t.navChecker, id: 'checker' },
@@ -439,11 +445,8 @@ const KeyGuardPro: React.FC = () => {
             <select
               aria-label={t.langLabel}
               value={currentLocale.code}
-              onChange={(e) => {
-                const next = homeLocales().find((locale) => locale.code === e.target.value);
-                if (next) window.location.href = `${next.path}?lang=${next.code}`;
-              }}
-              className="lang-select hidden sm:block shrink-0 bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-600 cursor-pointer"
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="lang-select hidden md:block shrink-0 bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:border-emerald-600 cursor-pointer"
             >
               {homeLocales().map((locale) => (
                 <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
@@ -455,7 +458,7 @@ const KeyGuardPro: React.FC = () => {
             {/* Mobile Menu Button */}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-              className="md:hidden p-2"
+              className="md:hidden p-2.5"
               aria-label="Toggle menu"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -508,10 +511,7 @@ const KeyGuardPro: React.FC = () => {
                 <select
                   id="mobile-lang"
                   value={currentLocale.code}
-                  onChange={(e) => {
-                    const next = homeLocales().find((locale) => locale.code === e.target.value);
-                    if (next) window.location.href = `${next.path}?lang=${next.code}`;
-                  }}
+                  onChange={(e) => changeLanguage(e.target.value)}
                   className="mx-4 bg-white border border-slate-200 text-slate-700 text-base rounded-lg px-3 py-3 focus:outline-none focus:border-emerald-600 cursor-pointer"
                 >
                   {homeLocales().map((locale) => (

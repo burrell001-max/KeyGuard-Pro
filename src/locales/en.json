@@ -5,5 +5,6 @@
   "path": "/",
   "name": "English",
   "languageLabel": "Language",
+  "menuLabel": "Menu",
   "notTranslated": "not translated yet"
 }

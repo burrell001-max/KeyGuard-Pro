@@ -11,9 +11,10 @@
 // A page under pages/<locale>/ automatically uses that locale's partials and
 // falls back to the English ones it does not have yet.
 //
-// A partial may use two tokens:
+// A partial may use three tokens:
 //   {{attrs}}            the include's attribute, with a leading space ("" when absent)
 //   {{languageMenu}}    the language dropdown, identical on every page
+//   {{menuLabel}}       the translated name of the mobile menu button
 //
 // Partials are stored with LF endings and rewritten to match each page's own
 // line endings, so composing a page never changes bytes the partial did not
@@ -32,6 +33,35 @@ export const defaultLocale = "en";
 // Absolute origin for the hreflang alternates, which must be fully qualified.
 export const siteOrigin = "https://keyguard-pro.xyz";
 
+// Shared by every static page. On desktop the wrappers in the nav partial
+// disappear (display:contents), so the inline row and the language select look
+// exactly as before. Below 768px the nav becomes a menu button with a drawer:
+// its links and the language picker get 44px touch targets. The same select
+// styles also cover the language picker on the 404 pages.
+const mobileNavCss = `<style>
+.lang-select{width:auto;margin-left:8px;background:#ffffff;color:#0f172a;border:1px solid #64748b;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle}
+.kg-nav-top,.kg-nav-menu,.kg-lang-field{display:contents}
+.kg-nav-toggle,.kg-lang-label{display:none}
+@media (max-width:767px){
+  .kg-nav-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
+  .kg-nav-home{display:inline-flex;align-items:center;min-height:44px;margin-right:0;font-size:1rem;font-weight:600;text-decoration:none;color:#0f172a}
+  .kg-nav-toggle{display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;color:#0f172a;cursor:pointer}
+  .kg-nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .15s ease,opacity .15s ease}
+  .kg-nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .kg-nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .kg-nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .kg-nav-menu{display:none;flex-direction:column;gap:2px;padding-top:8px}
+  .kg-nav-menu.is-open{display:flex}
+  .kg-nav-menu a{display:flex;align-items:center;min-height:44px;margin-right:0;padding:8px 10px;font-size:1rem;border-radius:8px;text-decoration:none}
+  .kg-nav-menu a:hover,.kg-nav-menu a:focus-visible{background:#f1f5f9}
+  .kg-lang-field{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}
+  .kg-lang-label{display:block;margin-bottom:4px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#475569}
+  .lang-select{display:block;width:100%;max-width:none;min-height:44px;margin:0;padding:8px 10px;font-size:16px;border-radius:10px;box-sizing:border-box}
+}
+</style>`;
+
+const mobileNavScript = `<script>(function(){var toggles=document.querySelectorAll(".kg-nav-toggle");for(var i=0;i<toggles.length;i++){(function(btn){var menu=document.getElementById(btn.getAttribute("aria-controls"));if(!menu)return;btn.addEventListener("click",function(){var open=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",open?"false":"true");menu.classList.toggle("is-open",!open);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&btn.getAttribute("aria-expanded")==="true"){btn.setAttribute("aria-expanded","false");menu.classList.remove("is-open");btn.focus();}});})(toggles[i]);}})();</script>`;
+
 const includeLine = /^([ \t]*)<!--\s*@include\s+([a-z0-9][a-z0-9-]*)(?:\s+(class="[^"\r\n]*"))?\s*-->/;
 
 function escapeHtml(value) {
@@ -49,7 +79,7 @@ export async function loadLocales() {
     if (locale.code !== code) {
       throw new Error(`src/locales/${name}: code "${locale.code}" must match the file name`);
     }
-    for (const field of ["htmlLang", "dir", "path", "name", "languageLabel", "notTranslated"]) {
+    for (const field of ["htmlLang", "dir", "path", "name", "languageLabel", "menuLabel", "notTranslated"]) {
       if (typeof locale[field] !== "string" || locale[field] === "") {
         throw new Error(`src/locales/${name}: missing "${field}"`);
       }
@@ -198,7 +228,7 @@ function languageMenu(page, site) {
 
   if (options.length === 0) return "";
 
-  return `<select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value" style="width:auto;margin-left:8px;background:#ffffff;color:#0f172a;border:1px solid #64748b;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle">${options.join("")}</select>`;
+  return `<span class="kg-lang-field"><span class="kg-lang-label" aria-hidden="true">${escapeHtml(page.locale.languageLabel)}</span><select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value">${options.join("")}</select></span>`;
 }
 
 // Reciprocal <link rel="alternate"> for every locale that has this page.
@@ -288,6 +318,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
 
     const body = partial
       .replace(/\{\{languageMenu\}\}/g, menu)
+      .replace(/\{\{menuLabel\}\}/g, page ? escapeHtml(page.locale.menuLabel) : "")
       .replace("{{attrs}}", attrs ? ` ${attrs}` : "")
       .replace(/\r\n/g, "\n")
       .replace(/\n+$/, "")
@@ -299,7 +330,15 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
   }
 
   // Pages without a nav include, such as 404.html, can carry the token too.
-  return out.join(newline).replace(/\{\{languageMenu\}\}/g, menu);
+  const composed = out
+    .join(newline)
+    .replace(/\{\{languageMenu\}\}/g, menu)
+    .replace(/\{\{menuLabel\}\}/g, page ? escapeHtml(page.locale.menuLabel) : "");
+
+  if (!page) return composed;
+  return composed
+    .replace("</head>", `${mobileNavCss}${newline}</head>`)
+    .replace("</body>", `${mobileNavScript}${newline}</body>`);
 }
 
 // Serves pages/ during `vite dev`, which otherwise only serves public/.

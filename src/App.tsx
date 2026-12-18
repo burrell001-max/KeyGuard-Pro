@@ -462,7 +462,7 @@ const KeyGuardPro: React.FC = () => {
                 aria-label={t.langLabel}
                 value={currentLocale.code}
                 onChange={(e) => changeLanguage(e.target.value)}
-                className="lang-select shrink-0 max-w-[5.2em] min-h-[44px] bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-base rounded-lg px-2 py-2 focus:outline-none focus:border-emerald-600 cursor-pointer"
+                className="lang-select shrink-0 max-w-[6.5em] max-[399px]:max-w-[6.2em] max-[359px]:max-w-[5.2em] min-h-[44px] bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-base rounded-lg px-2 py-2 focus:outline-none focus:border-emerald-600 cursor-pointer"
               >
                 {homeLocales().map((locale) => (
                   <option key={locale.code} value={locale.code} lang={locale.htmlLang}>

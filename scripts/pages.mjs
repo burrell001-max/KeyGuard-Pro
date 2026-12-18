@@ -45,7 +45,7 @@ const mobileNavCss = `<style>
 @media (max-width:767px){
   .kg-nav-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
   .kg-nav-home{display:inline-flex;align-items:center;min-height:44px;margin-right:0;font-size:1rem;font-weight:600;text-decoration:none;color:#0f172a}
-  .lang-select-mobile{display:block;flex:none;margin-left:auto;width:auto;max-width:5.2em;min-height:44px;padding:6px 8px;font:inherit;font-size:16px;line-height:1.2;color:#0f172a;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
+  .lang-select-mobile{display:block;flex:none;margin-left:auto;width:auto;max-width:6.5em;min-height:44px;padding:6px 8px;font:inherit;font-size:16px;line-height:1.2;color:#0f172a;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
   .kg-nav-toggle{display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;color:#0f172a;cursor:pointer}
   .kg-nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .15s ease,opacity .15s ease}
   .kg-nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
@@ -59,6 +59,8 @@ const mobileNavCss = `<style>
   .kg-lang-label{display:block;margin-bottom:4px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#475569}
   .lang-select{display:block;width:100%;max-width:none;min-height:44px;margin:0;padding:8px 10px;font-size:16px;border-radius:10px;box-sizing:border-box}
 }
+@media (max-width:399px){.lang-select-mobile{max-width:6.2em}}
+@media (max-width:359px){.lang-select-mobile{max-width:5.2em}}
 </style>`;
 
 const mobileNavScript = `<script>(function(){var toggles=document.querySelectorAll(".kg-nav-toggle");for(var i=0;i<toggles.length;i++){(function(btn){var menu=document.getElementById(btn.getAttribute("aria-controls"));if(!menu)return;btn.addEventListener("click",function(){var open=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",open?"false":"true");menu.classList.toggle("is-open",!open);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&btn.getAttribute("aria-expanded")==="true"){btn.setAttribute("aria-expanded","false");menu.classList.remove("is-open");btn.focus();}});})(toggles[i]);}})();</script>`;

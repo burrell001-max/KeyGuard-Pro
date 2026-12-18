@@ -393,20 +393,20 @@ const KeyGuardPro: React.FC = () => {
     <div className="min-h-screen bg-white text-slate-900 font-sans">
       {/* NAVBAR */}
       <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 max-[359px]:px-3 sm:px-6">
           <div className="flex items-center justify-between gap-3 sm:gap-4 h-20">
             {/* Logo */}
             <div 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-              className="flex items-center gap-3 cursor-pointer group shrink-0"
+              className="flex items-center gap-3 max-[359px]:gap-2 cursor-pointer group shrink-0"
             >
-              <div className="w-10 h-10 rounded-xl bg-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 max-[359px]:w-9 max-[359px]:h-9 rounded-xl bg-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V9a4 4 0 00-8 0v4" />
                 </svg>
               </div>
               <div>
-                <div className="font-semibold text-xl sm:text-2xl tracking-tighter whitespace-nowrap">KeyGuard Pro</div>
+                <div className="font-semibold text-xl max-[359px]:text-base sm:text-2xl tracking-tighter whitespace-nowrap">KeyGuard Pro</div>
                 <div className="text-[10px] text-emerald-700 -mt-1 font-medium tracking-[2px]">{t.tagline}</div>
               </div>
             </div>
@@ -455,20 +455,35 @@ const KeyGuardPro: React.FC = () => {
               ))}
             </select>
 
-            {/* Mobile Menu Button */}
-            <button 
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-              className="md:hidden p-2.5"
-              aria-label="Toggle menu"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {mobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
+            {/* Mobile language picker + menu button: the picker stays visible
+                next to the button so the language choice needs no extra tap. */}
+            <div className="flex items-center gap-2 md:hidden">
+              <select
+                aria-label={t.langLabel}
+                value={currentLocale.code}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="lang-select shrink-0 max-w-[5.2em] min-h-[44px] bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-base rounded-lg px-2 py-2 focus:outline-none focus:border-emerald-600 cursor-pointer"
+              >
+                {homeLocales().map((locale) => (
+                  <option key={locale.code} value={locale.code} lang={locale.htmlLang}>
+                    {locale.name}
+                  </option>
+                ))}
+              </select>
+              <button 
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+                className="p-2.5"
+                aria-label="Toggle menu"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {mobileMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
 
           {/* Mobile Menu */}

@@ -41,10 +41,11 @@ export const siteOrigin = "https://keyguard-pro.xyz";
 const mobileNavCss = `<style>
 .lang-select{width:auto;margin-left:8px;background:#ffffff;color:#0f172a;border:1px solid #64748b;border-radius:8px;padding:3px 6px;font:inherit;font-size:.85rem;max-width:6.5em;vertical-align:middle}
 .kg-nav-top,.kg-nav-menu,.kg-lang-field{display:contents}
-.kg-nav-toggle,.kg-lang-label{display:none}
+.kg-nav-toggle,.kg-lang-label,.lang-select-mobile{display:none}
 @media (max-width:767px){
-  .kg-nav-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
+  .kg-nav-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
   .kg-nav-home{display:inline-flex;align-items:center;min-height:44px;margin-right:0;font-size:1rem;font-weight:600;text-decoration:none;color:#0f172a}
+  .lang-select-mobile{display:block;flex:none;margin-left:auto;width:auto;max-width:5.2em;min-height:44px;padding:6px 8px;font:inherit;font-size:16px;line-height:1.2;color:#0f172a;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
   .kg-nav-toggle{display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;color:#0f172a;cursor:pointer}
   .kg-nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .15s ease,opacity .15s ease}
   .kg-nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
@@ -211,7 +212,7 @@ function languageTarget(locale, pagePath, site) {
   return null;
 }
 
-function languageMenu(page, site) {
+function languageOptions(page, site) {
   const options = [];
 
   for (const locale of orderedLocales(site.locales)) {
@@ -226,9 +227,23 @@ function languageMenu(page, site) {
     );
   }
 
+  return options;
+}
+
+function languageMenu(page, site) {
+  const options = languageOptions(page, site);
   if (options.length === 0) return "";
 
   return `<span class="kg-lang-field"><span class="kg-lang-label" aria-hidden="true">${escapeHtml(page.locale.languageLabel)}</span><select class="lang-select" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value">${options.join("")}</select></span>`;
+}
+
+// Compact picker in the mobile header, next to the menu button, so the language
+// choice stays visible without opening the menu.
+function languageMenuCompact(page, site) {
+  const options = languageOptions(page, site);
+  if (options.length === 0) return "";
+
+  return `<select class="lang-select-mobile" aria-label="${escapeHtml(page.locale.languageLabel)}" onchange="location.href=this.value">${options.join("")}</select>`;
 }
 
 // Reciprocal <link rel="alternate"> for every locale that has this page.
@@ -296,6 +311,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
   }
 
   const menu = page ? languageMenu(page, site) : "";
+  const menuCompact = page ? languageMenuCompact(page, site) : "";
   const out = [];
 
   for (const [index, line] of source.split(/\r?\n/).entries()) {
@@ -318,6 +334,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
 
     const body = partial
       .replace(/\{\{languageMenu\}\}/g, menu)
+      .replace(/\{\{languageMenuCompact\}\}/g, menuCompact)
       .replace(/\{\{menuLabel\}\}/g, page ? escapeHtml(page.locale.menuLabel) : "")
       .replace("{{attrs}}", attrs ? ` ${attrs}` : "")
       .replace(/\r\n/g, "\n")
@@ -333,6 +350,7 @@ export function compose(html, partials, file = "(page)", site = { locales: new M
   const composed = out
     .join(newline)
     .replace(/\{\{languageMenu\}\}/g, menu)
+    .replace(/\{\{languageMenuCompact\}\}/g, menuCompact)
     .replace(/\{\{menuLabel\}\}/g, page ? escapeHtml(page.locale.menuLabel) : "");
 
   if (!page) return composed;

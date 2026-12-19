@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   submit-sitemap:
@@ -22,8 +23,10 @@ jobs:
       keyLocation: https://keyguard-pro.xyz/${{ secrets.INDEX_NOW_API_KEY }}.txt
     steps:
       - name: Submit sitemap URLs to IndexNow
+        id: submit
         run: |
-          python3 - <<'PY'
+          set -o pipefail
+          python3 - <<'PY' 2>&1 | tee "$RUNNER_TEMP/indexnow.log"
           import json
           import os
           import sys
@@ -247,3 +250,49 @@ jobs:
                       )
                       time.sleep(delay)
           PY
+      - name: Write success summary
+        if: success()
+        run: |
+          {
+            echo "## IndexNow submission succeeded"
+            echo ""
+            echo "- Trigger: ${{ github.event_name }}"
+            echo "- Sitemap: https://keyguard-pro.xyz/sitemap.xml"
+            echo ""
+            echo '```'
+            tail -n 20 "$RUNNER_TEMP/indexnow.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue and write failure summary
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/indexnow.log"
+          title="IndexNow submission failed"
+          report="$RUNNER_TEMP/indexnow-issue.md"
+          {
+            echo "The IndexNow workflow failed."
+            echo ""
+            echo "- Run: $RUN_URL"
+            echo "- Branch: $GITHUB_REF_NAME"
+            echo "- Trigger: $TRIGGER"
+            echo ""
+            echo "Last log lines:"
+            echo '```'
+            tail -n 40 "$log" 2>/dev/null || true
+            echo '```'
+            echo ""
+            echo "If the log says INDEX_NOW_API_KEY is empty, add the secret in Settings -> Secrets and variables -> Actions, then re-run the workflow."
+          } > "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+            echo "Added a comment to open issue #$existing."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
+          fi

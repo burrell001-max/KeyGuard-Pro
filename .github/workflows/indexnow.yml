@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 6 1 * *"
+  workflow_run:
+    workflows: ["Deploy Vite site to Pages"]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
   submit-sitemap:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       INDEX_NOW_API_KEY: ${{ secrets.INDEX_NOW_API_KEY }}

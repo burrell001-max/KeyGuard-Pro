@@ -1,0 +1,163 @@
+name: Submit Sitemap URLs to IndexNow
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  submit-sitemap:
+    runs-on: ubuntu-latest
+    env:
+      INDEX_NOW_API_KEY: ${{ secrets.INDEX_NOW_API_KEY }}
+      SITE_HOST: keyguard-pro.xyz
+      SITEMAP_URL: https://keyguard-pro.xyz/sitemap.xml
+      KEY_LOCATION: https://keyguard-pro.xyz/${{ secrets.INDEX_NOW_API_KEY }}.txt
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          api_key = os.environ.get("INDEX_NOW_API_KEY", "").strip()
+          site_host = os.environ.get("SITE_HOST", "").strip().lower()
+          sitemap_url = os.environ.get("SITEMAP_URL", "").strip()
+          key_location = os.environ.get("KEY_LOCATION", "").strip()
+          user_agent = "KeyGuard-Pro-IndexNow/1.0 (+https://keyguard-pro.xyz/)"
+
+          if not api_key:
+              print(
+                  "ERROR: INDEX_NOW_API_KEY is empty. Add it in Settings -> "
+                  "Secrets and variables -> Actions.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          if not site_host or not sitemap_url:
+              print("ERROR: SITE_HOST and SITEMAP_URL must be set.", file=sys.stderr)
+              sys.exit(1)
+          expected_location = f"https://{site_host}/{api_key}.txt"
+          if not key_location:
+              key_location = expected_location
+          elif key_location != expected_location:
+              print(
+                  f"WARNING: KEY_LOCATION is {key_location!r}; expected {expected_location!r}.",
+                  file=sys.stderr,
+              )
+
+
+          def fetch(url):
+              request = urllib.request.Request(url, headers={"User-Agent": user_agent})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return response.read()
+
+
+          def local_name(tag):
+              return tag.rsplit("}", 1)[-1]
+
+
+          def collect_urls(url, seen):
+              if url in seen:
+                  return []
+              seen.add(url)
+              try:
+                  data = fetch(url)
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", errors="replace")
+                  print(
+                      f"ERROR: GET {url} failed: HTTP {error.code} {error.reason}: {body}",
+                      file=sys.stderr,
+                  )
+                  raise
+              root = ET.fromstring(data)
+              root_name = local_name(root.tag)
+              locs = [
+                  node.text.strip()
+                  for node in root.iter()
+                  if local_name(node.tag) == "loc" and node.text and node.text.strip()
+              ]
+              if root_name == "urlset":
+                  return locs
+              if root_name == "sitemapindex":
+                  urls = []
+                  for child in locs:
+                      urls.extend(collect_urls(child, seen))
+                  return urls
+              print(
+                  f"ERROR: unexpected sitemap root element <{root_name}> at {url}.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+
+          all_urls = collect_urls(sitemap_url, set())
+          urls = []
+          seen_urls = set()
+          skipped = []
+          for url in all_urls:
+              if url in seen_urls:
+                  continue
+              seen_urls.add(url)
+              host = (urllib.parse.urlsplit(url).hostname or "").lower()
+              if host != site_host:
+                  skipped.append((url, host))
+                  continue
+              urls.append(url)
+
+          for url, host in skipped:
+              print(
+                  f"WARNING: skipped URL with host {host!r} (expected {site_host!r}): {url}"
+              )
+
+          print(
+              f"Found {len(urls)} URL(s) for {site_host} and skipped {len(skipped)} "
+              f"URL(s) with another host in {sitemap_url}."
+          )
+          if not urls:
+              print("ERROR: no URLs to submit.", file=sys.stderr)
+              sys.exit(1)
+
+          batch_size = 10000
+          for batch_number, start in enumerate(range(0, len(urls), batch_size), start=1):
+              batch = urls[start : start + batch_size]
+              payload = json.dumps(
+                  {
+                      "host": site_host,
+                      "key": api_key,
+                      "keyLocation": key_location,
+                      "urlList": batch,
+                  }
+              ).encode("utf-8")
+              request = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=payload,
+                  headers={
+                      "Content-Type": "application/json; charset=utf-8",
+                      "User-Agent": user_agent,
+                  },
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      body = response.read().decode("utf-8", errors="replace")
+                      print(
+                          f"Batch {batch_number} ({len(batch)} URLs): "
+                          f"HTTP {response.status} {response.reason}: {body}"
+                      )
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", errors="replace")
+                  print(
+                      f"ERROR: batch {batch_number} ({len(batch)} URLs) failed: "
+                      f"HTTP {error.code} {error.reason}: {body}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+          PY

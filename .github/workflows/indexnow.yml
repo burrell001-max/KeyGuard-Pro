@@ -19,7 +19,7 @@ jobs:
       INDEX_NOW_API_KEY: ${{ secrets.INDEX_NOW_API_KEY }}
       SITE_HOST: keyguard-pro.xyz
       SITEMAP_URL: https://keyguard-pro.xyz/sitemap.xml
-      KEY_LOCATION: https://keyguard-pro.xyz/${{ secrets.INDEX_NOW_API_KEY }}.txt
+      keyLocation: https://keyguard-pro.xyz/${{ secrets.INDEX_NOW_API_KEY }}.txt
     steps:
       - name: Submit sitemap URLs to IndexNow
         run: |
@@ -36,7 +36,7 @@ jobs:
           api_key = os.environ.get("INDEX_NOW_API_KEY", "").strip()
           site_host = os.environ.get("SITE_HOST", "").strip().lower()
           sitemap_url = os.environ.get("SITEMAP_URL", "").strip()
-          key_location = os.environ.get("KEY_LOCATION", "").strip()
+          key_location = os.environ.get("keyLocation", "").strip()
           user_agent = "KeyGuard-Pro-IndexNow/1.0 (+https://keyguard-pro.xyz/)"
 
           if not api_key:
@@ -54,7 +54,7 @@ jobs:
               key_location = expected_location
           elif key_location != expected_location:
               print(
-                  f"WARNING: KEY_LOCATION is {key_location!r}; expected {expected_location!r}.",
+                  f"WARNING: keyLocation is {key_location!r}; expected {expected_location!r}.",
                   file=sys.stderr,
               )
 

@@ -30,10 +30,12 @@ const rules = [
 // <lastmod> comes from scripts/sitemap-lastmod.json: a map of content hash to
 // the date that content was first built. The hash is taken from the finished
 // page in dist/, so it covers the page source, its partials and its locale
-// strings. A stored map works in a shallow checkout, where git history cannot
-// tell when a file last changed. When a page's content changes it gets a new
-// hash and today's UTC date; commit the updated map so later builds keep that
-// date instead of moving it forward on every deploy.
+// strings, with CR characters ignored so Windows and Linux builds produce the
+// same hash. A stored map works in a shallow checkout,
+// where git history cannot tell when a file last changed. When a page's
+// content changes it gets a new hash and today's UTC date; commit the updated
+// map so later builds keep that date instead of moving it forward on every
+// deploy.
 async function loadLastmodMap() {
   try {
     const map = JSON.parse(await readFile(lastmodFile, "utf8"));
@@ -107,8 +109,8 @@ let newHashes = 0;
 
 for (const entry of entries) {
   const built = path.join(root, "dist", entry.locale.path, entry.pagePath);
-  const content = await readFile(built);
-  const hash = createHash("sha256").update(content).digest("hex");
+  const content = (await readFile(built, "utf8")).replace(/\r/g, "");
+  const hash = createHash("sha256").update(content, "utf8").digest("hex");
 
   if (!lastmodMap[hash]) {
     lastmodMap[hash] = today;

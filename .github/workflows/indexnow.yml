@@ -102,6 +102,29 @@ jobs:
               sys.exit(1)
 
 
+          # Confirm the public key file is reachable and matches the key before
+          # sending any URLs to IndexNow.
+          try:
+              key_body = fetch(key_location).decode("utf-8", errors="replace")
+          except urllib.error.HTTPError as error:
+              body = error.read().decode("utf-8", errors="replace")
+              print(
+                  f"ERROR: key file at {key_location} is missing or not reachable: "
+                  f"HTTP {error.code} {error.reason}: {body}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          if key_body.strip() != api_key:
+              print(
+                  f"ERROR: key file at {key_location} does not match the key. "
+                  f"Expected {api_key!r} but got {key_body[:200]!r}.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          print(f"Confirmed key file at {key_location} matches the key.")
+
           all_urls = collect_urls(sitemap_url, set())
           urls = []
           seen_urls = set()

@@ -27,6 +27,7 @@ jobs:
           import json
           import os
           import sys
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -81,6 +82,12 @@ jobs:
                       file=sys.stderr,
                   )
                   raise
+              except (urllib.error.URLError, TimeoutError, OSError) as error:
+                  print(
+                      f"ERROR: GET {url} failed: network error: {error}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
               root = ET.fromstring(data)
               root_name = local_name(root.tag)
               locs = [
@@ -111,6 +118,13 @@ jobs:
               print(
                   f"ERROR: key file at {key_location} is missing or not reachable: "
                   f"HTTP {error.code} {error.reason}: {body}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          except (urllib.error.URLError, TimeoutError, OSError) as error:
+              print(
+                  f"ERROR: key file at {key_location} could not be reached: "
+                  f"network error: {error}",
                   file=sys.stderr,
               )
               sys.exit(1)
@@ -153,6 +167,8 @@ jobs:
               sys.exit(1)
 
           batch_size = 10000
+          max_attempts = 4
+          retry_delays = (2, 5, 10)
           for batch_number, start in enumerate(range(0, len(urls), batch_size), start=1):
               batch = urls[start : start + batch_size]
               payload = json.dumps(
@@ -163,28 +179,71 @@ jobs:
                       "urlList": batch,
                   }
               ).encode("utf-8")
-              request = urllib.request.Request(
-                  "https://api.indexnow.org/indexnow",
-                  data=payload,
-                  headers={
-                      "Content-Type": "application/json; charset=utf-8",
-                      "User-Agent": user_agent,
-                  },
-                  method="POST",
-              )
-              try:
-                  with urllib.request.urlopen(request, timeout=60) as response:
-                      body = response.read().decode("utf-8", errors="replace")
-                      print(
-                          f"Batch {batch_number} ({len(batch)} URLs): "
-                          f"HTTP {response.status} {response.reason}: {body}"
-                      )
-              except urllib.error.HTTPError as error:
-                  body = error.read().decode("utf-8", errors="replace")
-                  print(
-                      f"ERROR: batch {batch_number} ({len(batch)} URLs) failed: "
-                      f"HTTP {error.code} {error.reason}: {body}",
-                      file=sys.stderr,
+              last_http = None
+              for attempt in range(1, max_attempts + 1):
+                  request = urllib.request.Request(
+                      "https://api.indexnow.org/indexnow",
+                      data=payload,
+                      headers={
+                          "Content-Type": "application/json; charset=utf-8",
+                          "User-Agent": user_agent,
+                      },
+                      method="POST",
                   )
-                  sys.exit(1)
+                  try:
+                      with urllib.request.urlopen(request, timeout=60) as response:
+                          status = response.status
+                          reason = response.reason
+                          body = response.read().decode("utf-8", errors="replace")
+                          print(
+                              f"Batch {batch_number} ({len(batch)} URLs): "
+                              f"HTTP {status} {reason}: {body}"
+                          )
+                          break
+                  except urllib.error.HTTPError as error:
+                      body = error.read().decode("utf-8", errors="replace")
+                      last_http = (error.code, error.reason, body)
+                      retryable = error.code == 429 or 500 <= error.code <= 599
+                      if not retryable or attempt == max_attempts:
+                          attempts_note = (
+                              f" after {max_attempts} attempts" if retryable else ""
+                          )
+                          print(
+                              f"ERROR: batch {batch_number} ({len(batch)} URLs) "
+                              f"failed{attempts_note}: final HTTP {error.code} "
+                              f"{error.reason}: {body}",
+                              file=sys.stderr,
+                          )
+                          sys.exit(1)
+                      delay = retry_delays[attempt - 1]
+                      print(
+                          f"WARNING: batch {batch_number} ({len(batch)} URLs) got "
+                          f"HTTP {error.code} {error.reason} "
+                          f"(attempt {attempt}/{max_attempts}); retrying in {delay}s.",
+                          file=sys.stderr,
+                      )
+                      time.sleep(delay)
+                  except (urllib.error.URLError, TimeoutError, OSError) as error:
+                      if attempt == max_attempts:
+                          print(
+                              f"ERROR: batch {batch_number} ({len(batch)} URLs) "
+                              f"failed after {max_attempts} attempts: network error: {error}",
+                              file=sys.stderr,
+                          )
+                          if last_http is not None:
+                              code, reason, last_body = last_http
+                              print(
+                                  f"ERROR: batch {batch_number} last HTTP response: "
+                                  f"HTTP {code} {reason}: {last_body}",
+                                  file=sys.stderr,
+                              )
+                          sys.exit(1)
+                      delay = retry_delays[attempt - 1]
+                      print(
+                          f"WARNING: batch {batch_number} ({len(batch)} URLs) hit a "
+                          f"network error: {error} "
+                          f"(attempt {attempt}/{max_attempts}); retrying in {delay}s.",
+                          file=sys.stderr,
+                      )
+                      time.sleep(delay)
           PY

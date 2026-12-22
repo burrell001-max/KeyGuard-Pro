@@ -65,7 +65,6 @@ export interface Strings {
   estimateNote: string;
   navPassphrase: string;
   navBreach: string;
-  adLabel: string;
   checkAria: string;
   hide: string;
   show: string;
@@ -198,7 +197,6 @@ const en: Strings = {
     'Entropy and crack time are rough estimates, shown for education only. They assume a fast offline attack and cannot know whether a password has leaked. Do not rely on them to judge a real account.',
   navPassphrase: 'Passphrase generator',
   navBreach: 'Breach check',
-  adLabel: 'Advertisement',
   checkAria: 'Password to analyze',
   hide: 'HIDE',
   show: 'SHOW',
@@ -371,7 +369,6 @@ const es: Strings = {
     'La entropía y el tiempo de descifrado son estimaciones aproximadas y solo tienen valor educativo. Suponen un ataque rápido sin conexión y no pueden saber si una contraseña se ha filtrado.',
   navPassphrase: 'Generador de frases',
   navBreach: 'Comprobar filtraciones',
-  adLabel: 'Publicidad',
   checkAria: 'Contraseña que quieres analizar',
   hide: 'OCULTAR',
   show: 'MOSTRAR',
@@ -544,7 +541,6 @@ const de: Strings = {
     'Entropie und Knackzeit sind grobe Schätzungen und dienen nur der Veranschaulichung. Sie setzen einen schnellen Offline-Angriff voraus und können nicht wissen, ob ein Passwort bereits aufgetaucht ist.',
   navPassphrase: 'Passphrasen-Generator',
   navBreach: 'Datenleck prüfen',
-  adLabel: 'Anzeige',
   checkAria: 'Zu analysierendes Passwort',
   hide: 'VERBERGEN',
   show: 'ANZEIGEN',
@@ -717,7 +713,6 @@ const nl: Strings = {
     'Entropie en kraaktijd zijn ruwe schattingen en alleen bedoeld als uitleg. Ze gaan uit van een snelle offlineaanval en kunnen niet weten of een wachtwoord is gelekt.',
   navPassphrase: 'Wachtwoordzin-generator',
   navBreach: 'Datalek checken',
-  adLabel: 'Advertentie',
   checkAria: 'Wachtwoord om te analyseren',
   hide: 'VERBERGEN',
   show: 'TONEN',
@@ -890,7 +885,6 @@ const fr: Strings = {
     'L’entropie et le temps de cassage sont des estimations approximatives, données à titre pédagogique. Elles supposent une attaque hors ligne rapide et ne peuvent pas savoir si un mot de passe a fuité.',
   navPassphrase: 'Générateur de phrases',
   navBreach: 'Vérifier une fuite',
-  adLabel: 'Publicité',
   checkAria: 'Mot de passe à analyser',
   hide: 'MASQUER',
   show: 'AFFICHER',
@@ -1063,7 +1057,6 @@ const pt: Strings = {
     'Entropia e tempo de quebra são estimativas aproximadas, apenas para fins educativos. Elas supõem um ataque rápido offline e não podem saber se uma senha vazou.',
   navPassphrase: 'Gerador de frases',
   navBreach: 'Verificar vazamento',
-  adLabel: 'Publicidade',
   checkAria: 'Senha a analisar',
   hide: 'OCULTAR',
   show: 'MOSTRAR',

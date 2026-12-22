@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { STRINGS, getLang, rich, type Strings } from './i18n';
 import { SITE_LOCALES, GUIDE_LINKS, homeLocales } from './site-locales';
 
@@ -31,49 +31,6 @@ interface GeneratedHistory {
   password: string;
   timestamp: string;
 }
-
-// Adsterra 300x250 banner. The box keeps a fixed 300x250 size so a late ad
-// cannot push the tools above or the guide below. The script markup is put
-// inside the box on mount because React does not run <script> tags in JSX;
-// each script is then rebuilt so the browser fetches and runs the banner.
-const AD_SCRIPT = `<script>
-  atOptions = {
-    'key' : '3f5b6bf454bc990fe26b396357743a96',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/3f5b6bf454bc990fe26b396357743a96"></script>`;
-
-const AdSlot: React.FC<{ label: string }> = ({ label }) => {
-  const boxRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-
-    box.innerHTML = AD_SCRIPT;
-    box.querySelectorAll('script').forEach((old) => {
-      const fresh = document.createElement('script');
-      Array.from(old.attributes).forEach((attr) => fresh.setAttribute(attr.name, attr.value));
-      fresh.text = old.text;
-      old.replaceWith(fresh);
-    });
-
-    return () => {
-      box.innerHTML = '';
-    };
-  }, []);
-
-  return (
-    <aside className="ad-slot" aria-label={label}>
-      <span className="ad-slot-label">{label}</span>
-      <div className="ad-slot-box" ref={boxRef} data-ad-slot="below-tools" />
-    </aside>
-  );
-};
 
 const KeyGuardPro: React.FC = () => {
   const lang = getLang();
@@ -856,11 +813,6 @@ const KeyGuardPro: React.FC = () => {
         </div>
       </div>
 
-
-      {/* Ad slot below the tools: centred 300x250 box, 24px clear above and below. */}
-      <div className="max-w-7xl mx-auto px-6">
-        <AdSlot label={t.adLabel} />
-      </div>
 
       {/* HOW TO USE / CONTENT */}
       <div className="max-w-4xl mx-auto px-6 py-14 border-t border-slate-200">

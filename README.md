@@ -22,7 +22,7 @@ pages/                the static pages, composed into dist/ by the build — edi
   passphrase-generator.html, breach-check.html
   guides/*.html       the eight password-security guides
   es/                 the Spanish pages written so far: about, contact, faq, guides, 404, privacy-policy, terms
-src/partials/         site-nav.html, site-footer.html and ad-slot.html — shared by every page
+src/partials/         site-nav.html and site-footer.html — shared by every page
 scripts/              pages.mjs composes partials; build-pages.mjs and build-sitemap.mjs write dist/; check-links.mjs verifies the cross-language marks
 public/               copied as-is into dist/: ads.txt, robots.txt, og-image.png
 CNAME                 custom domain
@@ -82,7 +82,7 @@ Node 20 or newer is expected, matching the Actions workflow.
 - Consent defaults are set before every Google script: denied for the EEA, UK and Switzerland, granted elsewhere; Google's own consent message collects the choice.
 - Google Analytics 4 is loaded through `gtag.js` (`G-N473YVT4LP`). Google Tag Manager was removed to avoid duplicate pageviews.
 - GoatCounter (`keyguardpro.goatcounter.com`) counts page views on every page and sets no cookies. It is the last tag in the `<head>`, after the Google scripts, so it never delays consent defaults. Both the Privacy Policy and the Cookie Policy disclose it; update them together if the account changes.
-- Do not add `<ins class="adsbygoogle">` units until the AdSense account is approved. The height-locked containers are already in place: the React home uses `.adsense-slot` from `src/index.css` (90px and 250px, set inline as well), and the English content pages include `src/partials/ad-slot.html`, a 90px `<aside>` with inline styles. Put the unit inside one and nothing around it moves.
+- Do not add `<ins class="adsbygoogle">` units until the AdSense account is approved.
 - Social sharing uses `public/og-image.png` (1200×630). Every page points at it with `og:image` and `twitter:image`; replace that one file to restyle link previews.
 
 ## Search engines

@@ -909,7 +909,7 @@ const KeyGuardPro: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10 text-center shadow-sm">
           <p className="text-slate-700 mb-3">{t.contactLead}</p>
-          <a href="mailto:keyguard-pro@outlook.com" className="text-emerald-700 text-lg font-medium underline break-all max-[359px]:[word-break:normal] max-[359px]:[overflow-wrap:break-word]">keyguard-<wbr />pro@<wbr />outlook.com</a>
+          <a href="mailto:info@keyguard-pro.xyz" className="text-emerald-700 text-lg font-medium underline break-all max-[359px]:[word-break:normal] max-[359px]:[overflow-wrap:break-word]">keyguard-<wbr />pro@<wbr />outlook.com</a>
           <p className="text-slate-600 text-sm mt-5 max-w-xl mx-auto">{t.contactReply}</p>
           <p className="text-slate-600 text-xs mt-4 max-w-xl mx-auto">{rich(t.contactNoForm)}</p>
         </div>

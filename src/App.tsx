@@ -503,10 +503,10 @@ const KeyGuardPro: React.FC = () => {
         <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs tracking-widest text-emerald-700 mb-6">
           {t.heroBadge}
         </div>
-        <h1 className="text-[clamp(2rem,12.5vw,3.6rem)] sm:text-6xl md:text-7xl font-semibold tracking-tighter leading-none mb-4">
-          {t.heroTitle1}<br />{t.heroTitle2}
+        <h1 className="max-w-4xl mx-auto text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-tight mb-4">
+          {t.heroTitle1}{t.heroTitle2 && <><br />{t.heroTitle2}</>}
         </h1>
-        <p className="max-w-xl mx-auto text-xl text-slate-600 mb-9">
+        <p className="max-w-2xl mx-auto text-lg sm:text-xl text-slate-600 mb-9">
           {t.heroSub}
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">

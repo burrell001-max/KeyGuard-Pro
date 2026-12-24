@@ -748,23 +748,23 @@ for (const home of homes) {
 
   const swaps = [
     ['<html lang="en">', `<html lang="${locale.htmlLang}" dir="${locale.dir}">`],
-    ["<title>Free Strong Password Generator &amp; Checker | KeyGuard Pro</title>", `<title>${home.title}</title>`],
-    ['<meta property="og:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta property="og:title" content="${home.title}" />`],
-    ['<meta name="twitter:title" content="Free Strong Password Generator &amp; Checker | KeyGuard Pro" />', `<meta name="twitter:title" content="${home.title}" />`],
+    ["<title>KeyGuard Pro: Free Browser Password Generator, Passphrase &amp; Breach Checker</title>", `<title>${home.title}</title>`],
+    ['<meta property="og:title" content="KeyGuard Pro: Free Browser Password Generator, Passphrase &amp; Breach Checker" />', `<meta property="og:title" content="${home.title}" />`],
+    ['<meta name="twitter:title" content="KeyGuard Pro: Free Browser Password Generator, Passphrase &amp; Breach Checker" />', `<meta name="twitter:title" content="${home.title}" />`],
     [
-      'content="Free random password generator and strength checker. Create strong, secure passwords and check entropy in real time. Runs in your browser, nothing stored."',
+      'content="KeyGuard Pro gives everyday users, developers, journalists, and professionals free browser-based security tools: a random password generator, passphrase generator, strength checker, and breach check tool. Everything runs locally in your browser."',
       `content="${home.description}"`,
     ],
     [
-      'content="Free strong password generator and password strength checker. Create random, secure passwords instantly. 100% client-side. No data stored."',
+      'content="KeyGuard Pro gives everyday users, developers, journalists, and professionals free browser-based security tools: a random password generator, passphrase generator, strength checker, and breach check tool. Everything runs locally in your browser."',
       `content="${home.social}"`,
     ],
     ['<link rel="canonical" href="https://keyguard-pro.xyz/" />', `<link rel="canonical" href="https://keyguard-pro.xyz/${home.dir}/" />`],
     ['<meta property="og:url" content="https://keyguard-pro.xyz/" />', `<meta property="og:url" content="https://keyguard-pro.xyz/${home.dir}/" />`],
-    ['"url": "https://keyguard-pro.xyz/"', `"url": "https://keyguard-pro.xyz/${home.dir}/"`],
+    ['"url": "https://keyguard-pro.xyz"', `"url": "https://keyguard-pro.xyz/${home.dir}/"`],
     ['"@type": "WebApplication",', `"@type": "WebApplication",\n      "inLanguage": "${locale.htmlLang}",`],
     [
-      '"description": "Free random password generator and real-time password strength checker that creates strong, secure passwords entirely in your browser."',
+      '"description": "Free client-side web tools and guides, including a password generator, passphrase generator, strength checker, and breach check tool, designed to help everyday users, journalists, developers, and professionals create and manage secure passwords safely in their browser."',
       `"description": "${home.structured}"`,
     ],
   ];

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { STRINGS, getLang, rich, type Strings } from './i18n';
 import { SITE_LOCALES, GUIDE_LINKS, homeLocales } from './site-locales';
 
+const CONTACT_EMAIL = 'info@keyguard-pro.xyz';
+
 // Types
 interface PasswordOptions {
   length: number;
@@ -909,7 +911,7 @@ const KeyGuardPro: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10 text-center shadow-sm">
           <p className="text-slate-700 mb-3">{t.contactLead}</p>
-          <a href="mailto:info@keyguard-pro.xyz" className="text-emerald-700 text-lg font-medium underline break-all max-[359px]:[word-break:normal] max-[359px]:[overflow-wrap:break-word]">keyguard-<wbr />pro@<wbr />outlook.com</a>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-emerald-700 text-lg font-medium underline">{CONTACT_EMAIL}</a>
           <p className="text-slate-600 text-sm mt-5 max-w-xl mx-auto">{t.contactReply}</p>
           <p className="text-slate-600 text-xs mt-4 max-w-xl mx-auto">{rich(t.contactNoForm)}</p>
         </div>

@@ -71,7 +71,7 @@ Node 20 or newer is expected, matching the Actions workflow.
 
 1. Copy an existing file in `pages/guides/`, for example `passkeys-vs-passwords.html`.
 2. Give it a unique `<title>` under 60 characters and a unique description of 110–155 characters.
-3. Update the byline (`By <a href="/about.html">Kent Williams</a>`), the `datePublished` / `dateModified` values in the Article JSON-LD, and the visible date.
+3. Update the byline (`By <a href="/about.html">Kent Williams</a>`), the `datePublished` / `dateModified` values in the Article JSON-LD, the visible date, and the `Last reviewed: ...` line just above `<!-- @include site-footer -->`. Bump `dateModified` and that line whenever you revise a guide.
 4. Add three or more internal links and a related-guides block.
 5. Nothing for the sitemap: it is generated from `pages/`, so the new guide is listed automatically.
 6. Add a card to `pages/guides.html`.
